@@ -1,0 +1,23 @@
+# DEADHOLD v0.48 · Pre-Alpha Playtest 1
+
+## Survival and defense
+
+- Day 1 begins with 3, 6 or 9 scattered infected on Easy, Normal or Hard. From Day 2 new spawns use the outer five tiles. Existing infected stay in the world.
+- Towers and the Town Center suppress spawns inside their light radius. Turrets can fire over water.
+- The Town Center lights a radius of 5, 7, 9, 11 or 13 tiles. It restores 0.5 to 2.5 health, hunger and hydration per second before upkeep. Outposts still work.
+- Endurance now explicitly shows its reduction to both hunger and thirst drain. Loot on the ground expires after six in-game hours.
+
+## Gathering and crafting
+
+- Basic drills yield 2 stone and 3 scrap. Higher tiers add 1 scrap per cycle.
+- Manual ore harvesting can award one extra scrap. Stone through Diamond roll 4%, 8%, 12%, 16% and 20%.
+- Select 1×, 2×, 5×, 10× or 50× for repeatable consumables. Costs scale with quantity. Unique upgrades and repairs remain single actions.
+- Platinum is now Diamond. The sword is now the Katana. Warehouse tiers, equipment and crafting stations have updated artwork. The Pit Cooker replaces the spit roast.
+
+## Salvage
+
+Explore for Steamcycles, Iron Rovers, Iron Crawlers, Iron Behemoths, Steam Wasps, Iron Hornets and Steam Titans. Wrecks block movement until fully salvaged. Their positions and remaining salvage persist in saves.
+
+Loot includes scrap, fuel, metals, components, power cores and blueprints. Technology items can be stockpiled for future updates. They have no crafting uses in this build. Spawn counts, salvage values and regeneration rates are playtest settings.
+
+Horde waves and bosses remain planned for a later patch.
