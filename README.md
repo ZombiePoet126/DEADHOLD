@@ -1,4 +1,4 @@
-# DEADHOLD · v0.48
+# DEADHOLD · v0.48.1
 
 **Pre-Alpha Playtest 1**
 
@@ -23,6 +23,7 @@ Defend the Town Center and explore a world of ruined settlements and abandoned m
 | Attack, place or inspect | Left click |
 | Rotate a rectangular structure | Mouse wheel |
 | Cancel placement | Right click or Q |
+| Toggle lantern | L |
 | Inventory and hotbar setup | I |
 | Use a hotbar slot | 1–9 |
 | Deposit near Town Center | R |

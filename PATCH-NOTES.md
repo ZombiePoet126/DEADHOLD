@@ -1,3 +1,10 @@
+# Hotfix v0.48.1 · Lantern
+
+- Press L to switch the lantern on or off. New games start with it in slot 6. Existing hotbars keep their layout. Use Inventory > Hotbar to assign it.
+- At night the lantern lights a circle around the survivor. Walls, gates, cliffs, ruins and wrecks cast shadows. Light does not prevent spawns.
+- Crafting > Tools offers four upgrades once you have a workbench. Radius grows from 3 to 5 tiles. The night slow grows from 8% to 16%. Watchtower light takes priority and overlapping slows do not stack.
+- Your lantern costs no fuel. Its tier and switch state persist in saves.
+
 # DEADHOLD v0.48 · Pre-Alpha Playtest 1
 
 ## Survival and defense
