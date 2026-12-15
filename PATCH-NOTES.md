@@ -1,3 +1,7 @@
+# Hotfix v0.48.2 · Scrap storage
+
+Harvesting, wreck salvage, ore bonuses, pickups and zombie kills now send scrap to main storage first. Other gathered materials still use the backpack. Production stops for each full resource independently. The last cycle fills only the remaining space. Excess scrap never spills into your backpack or onto the ground. Existing items are preserved.
+
 # Hotfix v0.48.1 · Lantern
 
 - Press L to switch the lantern on or off. New games start with it in slot 6. Existing hotbars keep their layout. Use Inventory > Hotbar to assign it.

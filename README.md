@@ -1,4 +1,4 @@
-# DEADHOLD · v0.48.1
+# DEADHOLD · v0.48.2
 
 **Pre-Alpha Playtest 1**
 
