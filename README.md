@@ -1,10 +1,27 @@
-# DEADHOLD · v0.48.3
+# DEADHOLD · v0.49 — Challenge
 
 **Pre-Alpha Playtest 1**
 
-[Play in your browser](https://zombiepoet126.github.io/DEADHOLD/) · [Patch notes](PATCH-NOTES.md) · [Report a bug](https://github.com/ZombiePoet126/DEADHOLD/issues/new)
+[Public playtest (may be an older build)](https://zombiepoet126.github.io/DEADHOLD/) · [Patch notes](PATCH-NOTES.md) · [Report a bug](https://github.com/ZombiePoet126/DEADHOLD/issues/new)
 
 Defend the Town Center and explore a world of ruined settlements and abandoned machines. Start with a desktop browser and a keyboard and mouse. To play offline, download index.html and open it locally.
+
+**Local review build.** Extract the ZIP and open index.html in a desktop browser. This package needs no installation or network connection. Use a separate browser profile for testing. Export a copy of your stable save before importing it into this version.
+
+## The Challenge update
+
+The first siege begins on Day 5 at 19:00. Watch for a warning one in-game day in advance. Waves arrive every two days. Gates can fall, Climbers can scale walls and the first boss hunts you on Day 13. Clear the whole wave for a crate at your feet. Loot the boss where it fell.
+
+Open **Construction → Technology** to check station requirements. A lightning warning means a building has dropped to 25% efficiency. Add capacity or bring it inside a distribution circle.
+
+| Structure | Town Center required | Plan source |
+|---|---|---|
+| Power Station | Diamond | No plan required |
+| Radar Station | Gold or better | The Revenant |
+| Automatic Repair Station | Diamond | The Stalker |
+| Shield Generator | Diamond | The Behemoth |
+
+See [patch notes](PATCH-NOTES.md) for mechanics and [local testing](TESTING.md) for migration, performance and design choices.
 
 ## Your first day
 
@@ -22,6 +39,7 @@ Defend the Town Center and explore a world of ruined settlements and abandoned m
 | Harvest, salvage or collect | Space |
 | Attack, place or inspect | Left click |
 | Rotate a rectangular structure | Mouse wheel |
+| Build a line of walls, sandbags or wire | Hold left click and drag along one axis. Release to place up to 100 segments. Escape cancels the drag. |
 | Cancel placement | Right click or Q |
 | Toggle lantern | L |
 | Inventory and hotbar setup | I |
@@ -38,6 +56,6 @@ Deposit All keeps bread and berry pies in your backpack. Use Store and Take at t
 
 ## Saves and feedback
 
-Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring your v0.47 or v0.48.2 world into the playtest. Keep the original copy for rollback.
+Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring a copy of your v0.48.3 world into the playtest. Keep the original copy for rollback. Migration schedules the first future horde with no catch-up spawns. Check your day and power capacity before continuing.
 
 Please include the seed, difficulty, day, build version and steps to reproduce any issue. GitHub issues are public. Keep personal details out of reports.

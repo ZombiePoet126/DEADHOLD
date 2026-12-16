@@ -159,7 +159,7 @@
 @media(max-width:1000px){#rightDock.plans #buildSidebar{width:calc(100vw - 152px)}#rightDock.plans .planTile{font-size:12px;padding:2px 4px;gap:4px}#rightDock.plans .planTile .bicon{width:20px;height:20px}}
 @media(max-width:830px),(max-height:600px){#rightDock.plans #buildSidebar{right:5px;width:calc(100vw - 10px);height:calc(100vh - 10px);padding:7px;gap:4px}#rightDock.plans #buildList{grid-auto-rows:max(34px,calc((100% - 40px)/9))}#rightDock.plans #buildCategories button{font-size:10px}#rightDock.plans #buildNote{font:11px/14px system-ui}#rightDock.plans .planTile small{display:none}}
 @media(max-width:560px){#rightDock.plans #buildList{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max(32px,calc((100% - 65px)/14))}#rightDock.plans .planTile{font-size:11px}#rightDock.plans #buildFooter{font-size:10px}}
-#cargo #lampUse{width:100%;display:flex;align-items:center;gap:10px;background:#332b20;border:1px solid #786340;padding:4px 10px;margin-bottom:6px;text-align:left}#lampUse svg{width:36px;height:36px}#lampUse b{margin-left:auto;color:#ffcf78;white-space:nowrap}</style></head><body><dialog id="buildingInfo" aria-label="Building upgrades"></dialog><div id="game"><canvas id="world" tabindex="0"></canvas><div id="hud"><div class="top"><div class="right"><button id="full">Fullscreen</button><button id="controlsBtn">Keybinds</button><button id="pause">Pause</button></div></div><div id="planningStatus" class="planning-status" hidden>PLANNING PAUSED</div><div id="map"><canvas id="minimap" width="154" height="114"></canvas></div><div id="resourceDock"><div class="box resourceRail" id="resources"></div></div><div id="progressHud" aria-label="Day and experience"><div class="box clock" id="clock"></div><div class="vital"><div class="vital-label"><span id="lvl">LEVEL 1</span><span id="sp">0 SP</span></div><div class="vital-track"><div id="xpbar" class="fill"></div></div></div></div><div id="playerHud" aria-label="Player status"><div class="vitals"><div class="vital"><div class="vital-label"><span>HUNGER</span><span id="food">100</span></div><div class="vital-track" role="presentation"><div id="foodbar" class="fill"></div></div></div><button class="vital" id="waterControl"><div class="vital-label"><span id="waterLabel">WATER</span><span id="hydration">100</span></div><div class="vital-track"><div id="waterbar" class="fill"></div></div></button><div class="vital health"><div class="vital-label"><span>HEALTH</span><span id="hp">100</span></div><div class="vital-track"><div id="hpbar" class="fill"></div></div></div><div class="vital armor-vital"><div class="vital-label"><span id="armorLabel">ARMOR · NONE</span><span id="armorValue">0 / 0</span></div><div class="vital-track"><div id="armorbar" class="fill"></div></div></div></div><div id="pieBuff" hidden></div><div id="kills"></div></div><div class="bottom"><div class="notice" id="notice">Gather supplies before nightfall.</div><div class="hint" id="hint"></div><nav id="quickbar" aria-label="Hotbar"></nav></div><div id="rightDock"><nav id="menuButtons" aria-label="Planning menus"><div class="panel"><div class="tabs"><button data-tab="craft">Crafting</button><button data-tab="build">Construction</button><button data-tab="skills">Skills</button><button id="packButton">Backpack</button><button id="townStatus">Town Center</button><button id="collapse" title="Open or close planning menu" hidden>Menu</button></div></div></nav><aside id="buildSidebar" class="panel" hidden aria-label="Construction menu"><div class="build-head"><div><strong id="sidebarTitle">Construction</strong><small>WORLD PAUSED</small></div><button id="closeBuild" aria-label="Close menu and resume" title="Close menu and resume">×</button></div><div class="build-categories" id="buildCategories"></div><div class="build-note" id="buildNote"></div><div class="build-list" id="buildList"></div><div class="build-footer" id="buildFooter"></div></aside></div><div id="touch"><div class="dpad"><span></span><button data-move="up">↑</button><span></span><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><div class="actions"><button data-action="gather">Gather</button><button data-action="attack">Attack</button><button data-action="eat">Eat</button></div></div></div><div id="menu" class="overlay"><div class="modal center foundation"><div class="subtitle">PRE-ALPHA PLAYTEST 1 • TOWN CENTER • v0.48.3</div><h1 id="menutitle">DEADHOLD</h1><p id="menutext">L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.</p><div id="saveInfo" class="save-info" role="status">Checking local save…</div><div class="menu-main"><button class="primary" id="start">New world</button><button id="continue">Continue saved world</button><button id="saveNow" hidden>Save world</button><button id="saveExit" hidden>Save &amp; Exit to Menu (Shift+M)</button><button id="exportExit" hidden>Export Save &amp; Exit to Menu</button><button id="quitGame">Exit Game</button><button id="restart" hidden>New world setup</button></div><div id="newSetup" class="new-setup" hidden><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Relaxed survival</option><option value="normal" selected>Normal survival</option><option value="hard">Hardcore survival</option></select><label for="worldSeed">World seed</label><div class="seed-row"><input id="worldSeed" maxlength="64" value="2187" spellcheck="false" autocomplete="off"><button id="randomSeed">Random</button></div><small>Use the same seed to generate the same world. Your current save is replaced only when you confirm.</small><div class="seed-row"><button id="cancelSetup">Back</button><button class="primary" id="createWorld">Create world</button></div></div><div class="menu-links"><button id="menuFull">Fullscreen</button><button id="menuControls">Keybinds</button><button id="showChanges">Changelog</button><button id="showCredits">Credits</button><button id="showBug">Report a bug</button><button id="exportSave">Export save</button><button id="importSave">Import save</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div><p class="menu-foot">Local saves • Single player • Offline capable</p></div></div><div id="infoOverlay" class="overlay" hidden><div class="modal info-modal"><div class="info-head"><h2 id="infoTitle"></h2><button id="closeInfo" aria-label="Close information">×</button></div><div id="infoContent"></div></div></div><div class="overlay" id="settings" hidden><div class="modal"><h2>Keyboard & mouse</h2><p>Select a key binding, then press the new key. Conflicting bindings are swapped automatically. Escape cancels rebinding. Keys 1-9 are reserved for the hotbar.</p><div class="controls" id="bindlist"></div><p>Left-click to attack by default. Click structures for upgrades or the Town Center to deposit or click a building site to place a selected structure. Scroll to rotate rectangular buildings. Right-click cancels placement. To bind Mouse 1, click the attack binding twice. Crafting, construction and skills pause the world. Close the panel to resume. Browser-reserved keys may not be available.</p><div class="modalfooter"><button id="defaults">Restore defaults</button><button class="primary" id="closeSettings">Done</button></div></div></div></div><script>
+#cargo #lampUse{width:100%;display:flex;align-items:center;gap:10px;background:#332b20;border:1px solid #786340;padding:4px 10px;margin-bottom:6px;text-align:left}#lampUse svg{width:36px;height:36px}#lampUse b{margin-left:auto;color:#ffcf78;white-space:nowrap}</style></head><body><dialog id="buildingInfo" aria-label="Building upgrades"></dialog><div id="game"><canvas id="world" tabindex="0"></canvas><div id="hud"><div class="top"><div class="right"><button id="full">Fullscreen</button><button id="controlsBtn">Keybinds</button><button id="pause">Pause</button></div></div><div id="planningStatus" class="planning-status" hidden>PLANNING PAUSED</div><div id="map"><canvas id="minimap" width="154" height="114"></canvas></div><div id="resourceDock"><div class="box resourceRail" id="resources"></div></div><div id="progressHud" aria-label="Day and experience"><div class="box clock" id="clock"></div><div class="vital"><div class="vital-label"><span id="lvl">LEVEL 1</span><span id="sp">0 SP</span></div><div class="vital-track"><div id="xpbar" class="fill"></div></div></div></div><div id="playerHud" aria-label="Player status"><div class="vitals"><div class="vital"><div class="vital-label"><span>HUNGER</span><span id="food">100</span></div><div class="vital-track" role="presentation"><div id="foodbar" class="fill"></div></div></div><button class="vital" id="waterControl"><div class="vital-label"><span id="waterLabel">WATER</span><span id="hydration">100</span></div><div class="vital-track"><div id="waterbar" class="fill"></div></div></button><div class="vital health"><div class="vital-label"><span>HEALTH</span><span id="hp">100</span></div><div class="vital-track"><div id="hpbar" class="fill"></div></div></div><div class="vital armor-vital"><div class="vital-label"><span id="armorLabel">ARMOR · NONE</span><span id="armorValue">0 / 0</span></div><div class="vital-track"><div id="armorbar" class="fill"></div></div></div></div><div id="pieBuff" hidden></div><div id="kills"></div></div><div class="bottom"><div class="notice" id="notice">Gather supplies before nightfall.</div><div class="hint" id="hint"></div><nav id="quickbar" aria-label="Hotbar"></nav></div><div id="rightDock"><nav id="menuButtons" aria-label="Planning menus"><div class="panel"><div class="tabs"><button data-tab="craft">Crafting</button><button data-tab="build">Construction</button><button data-tab="skills">Skills</button><button id="packButton">Backpack</button><button id="townStatus">Town Center</button><button id="collapse" title="Open or close planning menu" hidden>Menu</button></div></div></nav><aside id="buildSidebar" class="panel" hidden aria-label="Construction menu"><div class="build-head"><div><strong id="sidebarTitle">Construction</strong><small>WORLD PAUSED</small></div><button id="closeBuild" aria-label="Close menu and resume" title="Close menu and resume">×</button></div><div class="build-categories" id="buildCategories"></div><div class="build-note" id="buildNote"></div><div class="build-list" id="buildList"></div><div class="build-footer" id="buildFooter"></div></aside></div><div id="touch"><div class="dpad"><span></span><button data-move="up">↑</button><span></span><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><div class="actions"><button data-action="gather">Gather</button><button data-action="attack">Attack</button><button data-action="eat">Eat</button></div></div></div><div id="menu" class="overlay"><div class="modal center foundation"><div class="subtitle">PRE-ALPHA PLAYTEST 1 • TOWN CENTER • v0.49</div><h1 id="menutitle">DEADHOLD</h1><p id="menutext">L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.</p><div id="saveInfo" class="save-info" role="status">Checking local save…</div><div class="menu-main"><button class="primary" id="start">New world</button><button id="continue">Continue saved world</button><button id="saveNow" hidden>Save world</button><button id="saveExit" hidden>Save &amp; Exit to Menu (Shift+M)</button><button id="exportExit" hidden>Export Save &amp; Exit to Menu</button><button id="quitGame">Exit Game</button><button id="restart" hidden>New world setup</button></div><div id="newSetup" class="new-setup" hidden><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Relaxed survival</option><option value="normal" selected>Normal survival</option><option value="hard">Hardcore survival</option></select><label for="worldSeed">World seed</label><div class="seed-row"><input id="worldSeed" maxlength="64" value="2187" spellcheck="false" autocomplete="off"><button id="randomSeed">Random</button></div><small>Use the same seed to generate the same world. Your current save is replaced only when you confirm.</small><div class="seed-row"><button id="cancelSetup">Back</button><button class="primary" id="createWorld">Create world</button></div></div><div class="menu-links"><button id="menuFull">Fullscreen</button><button id="menuControls">Keybinds</button><button id="showChanges">Changelog</button><button id="showCredits">Credits</button><button id="showBug">Report a bug</button><button id="exportSave">Export save</button><button id="importSave">Import save</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div><p class="menu-foot">Local saves • Single player • Offline capable</p></div></div><div id="infoOverlay" class="overlay" hidden><div class="modal info-modal"><div class="info-head"><h2 id="infoTitle"></h2><button id="closeInfo" aria-label="Close information">×</button></div><div id="infoContent"></div></div></div><div class="overlay" id="settings" hidden><div class="modal"><h2>Keyboard & mouse</h2><p>Select a key binding, then press the new key. Conflicting bindings are swapped automatically. Escape cancels rebinding. Keys 1-9 are reserved for the hotbar.</p><div class="controls" id="bindlist"></div><p>Left-click to attack by default. Click structures for upgrades or the Town Center to deposit or click a building site to place a selected structure. Scroll to rotate rectangular buildings. Right-click cancels placement. To bind Mouse 1, click the attack binding twice. Crafting, construction and skills pause the world. Close the panel to resume. Browser-reserved keys may not be available.</p><div class="modalfooter"><button id="defaults">Restore defaults</button><button class="primary" id="closeSettings">Done</button></div></div></div></div><script>
 'use strict';(()=>{
 document.body.insertAdjacentHTML('beforeend','<dialog id="cargo" aria-label="Inventory"><header><h2>Inventory</h2><button id="shutPack">Close · Esc</button></header><div id="weight"><strong id="carry"></strong><progress id="loadBar"></progress></div><button id="lampUse"></button><button id="flaskUse"></button><nav id="pockets"><button data-page="pack">Backpack</button><button data-page="base">Base</button><button data-page="loot">Nearby</button><button data-page="gear">Equipment</button><button data-page="bar">Hotbar</button></nav><div id="invBody"><section id="cells"></section><aside id="inspect"></aside></div><p id="trip" role="status"></p><footer><span id="loc"></span><button id="unload">Deposit all</button></footer></dialog>');const $=id=>document.getElementById(id),c=$('world'),ctx=c.getContext('2d'),mc=$('minimap').getContext('2d');const W=160,H=110,T=32,SX=80.5,SY=55.5;let vw=innerWidth,vh=innerHeight,cam={x:0,y:0};function resize(){vw=c.clientWidth;vh=c.clientHeight;const d=Math.min(devicePixelRatio||1,2);c.width=Math.round(vw*d);c.height=Math.round(vh*d);ctx.setTransform(d,0,0,d,0,0);ctx.imageSmoothingEnabled=false}addEventListener('resize',resize);resize();
 const defaults={lamp:'KeyL',drink:'KeyG',pack:'KeyI',unload:'KeyR',up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',gather:'Space',attack:'Mouse1',eat:'KeyF',craft:'KeyC',build:'KeyB',skills:'KeyK',pause:'Escape',fullscreen:'KeyP',panel:'Tab',cancel:'KeyQ'};const labels={lamp:'Toggle lantern',drink:'Drink / refill canteen',pack:'Inventory',unload:'Deposit at Town Center',up:'Move up',down:'Move down',left:'Move left',right:'Move right',gather:'Gather / harvest',attack:'Attack equipped weapon',eat:'Eat bread / pie',craft:'Crafting menu',build:'Construction menu',skills:'Skills menu',pause:'Pause / resume',fullscreen:'Toggle fullscreen',panel:'Toggle panel',cancel:'Cancel construction'};let binds={...defaults};try{let saved=JSON.parse(localStorage.getItem('deadhold.keys.v3'));if(!saved){saved=JSON.parse(localStorage.getItem('deadhold.keys.v2'));if(saved){const other=Object.keys(saved).find(k=>!['attack','gather'].includes(k)&&saved[k]==='Space');if(other)saved[other]=saved.gather;saved.gather='Space';saved.attack='Mouse1'}}if(saved){for(const k of Object.keys(defaults))if(/^Digit[1-9]$/.test(saved[k]))saved[k]=[defaults[k],...Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',v=>'Key'+v)].find(v=>!Object.values(saved).includes(v));for(const k of ['pack','unload','drink','lamp'])if(!saved[k])saved[k]=[defaults[k],'KeyJ','KeyU','KeyL','KeyO','KeyN','KeyM','KeyX','KeyZ','KeyV','KeyH','KeyG','KeyY','KeyT','KeyD','KeyS','KeyA','KeyW'].find(v=>!Object.values(saved).includes(v))}if(saved&&Object.keys(defaults).every(k=>typeof saved[k]==='string')&&new Set(Object.keys(defaults).map(k=>saved[k])).size===Object.keys(defaults).length)binds=Object.fromEntries(Object.keys(defaults).map(k=>[k,saved[k]]))}catch(e){}let capture=null,keys=new Set(),touch=new Set(),settingsOpen=false,wasPaused=false;
@@ -252,20 +252,20 @@ const defenses={
 const towerKeys=Object.keys(defenses);
 function towerPower(type,i){
  const r=p.skills.ballistics;
- if(type==='flametower'){const f=flameTurretPower(i,r);return {damage:2*f.damage,range:f.range+1.5,delay:f.delay*1.6}}
+ if(type==='flametower'){const f=flameTurretPower(i,r);return {damage:2*f.damage,range:f.range*1.5,delay:f.delay*1.6}}
  if(type==='flameturret')return flameTurretPower(i,r);
  const a=turretPower(i,r),d=defenses[type];if(!d)return a;
- return {damage:Math.ceil(a.damage*d.power),delay:a.delay*d.delay,range:a.range+d.range}
+ if(heavy(type))return {damage:a.damage*2,range:a.range*1.5,delay:a.delay*d.delay};return {damage:Math.ceil(a.damage*d.power),delay:a.delay*d.delay,range:a.range+d.range}
 }
 function towerText(type,i){
  const a=towerPower(type,i);return defenses[type].style+(lightRadius(type,i)?' · Night light '+lightRadius(type,i)+' tiles':'')+' · '+a.damage+(type==='flametower'?' burn DPS':' damage')+' · '+a.range.toFixed(1)+' tiles · '+a.delay.toFixed(2)+'s'
 }
 function towerFire(b){
  if(b.cool>0||!zombies.length)return;
- const origin=centerOf(b),a=towerPower(b.type,b.tier),d=defenses[b.type];
+ const origin=centerOf(b),a=towerPower(b.type,b.tier),d=defenses[b.type],pool=localTargets(origin,a.range+5);
  if(b.type==='flametower'){
  if(inv.fuel<2)return;
- const targets=zombies.filter(z=>dist(origin,z)<=a.range&&(!(z.burnLeft>0)||z.burnDps<a.damage||z.burnLeft<=a.delay)&&clearShot(z,origin,b))
+ const targets=pool.filter(z=>dist(origin,z)<=a.range&&(!(z.burnLeft>0)||z.burnDps<a.damage||z.burnLeft<=a.delay)&&defensiveSight(z,origin,b))
  .sort((x,y)=>Number(x.burnLeft>0)-Number(y.burnLeft>0)||dist(origin,x)-dist(origin,y)).slice(0,5);
  if(!targets.length)return;
  b.cool=a.delay;inv.fuel-=2;
@@ -273,17 +273,17 @@ function towerFire(b){
  return
  }
  let target=null,closest=Infinity;
- for(const z of zombies){
- const range=dist(origin,z);if(range>a.range)continue;
+ for(const z of pool){
+ const range=dist(origin,z);if(range>a.range||!defensiveSight(z,origin,b))continue;
  if(!target||(b.type==='ballistic'&&target.hp!==z.hp?z.hp>target.hp:range<closest)){target=z;closest=range}
  }
  if(!target)return;
  b.angle=Math.atan2(target.y-origin.y,target.x-origin.x);b.cool=a.delay;
  const hits=[target];
- if(b.type==='blast'){for(const z of zombies)if(z!==target&&dist(target,z)<=1.5)hits.push(z)}
+ if(b.type==='blast'){for(const z of pool)if(z!==target&&dist(target,z)<=1.5)hits.push(z)}
  if(b.type==='arc')while(hits.length<3){
  let next=null,best=2.5;
- for(const z of zombies){if(hits.includes(z))continue;const n=dist(hits.at(-1),z);if(n<=best){best=n;next=z}}
+ for(const z of pool){if(hits.includes(z))continue;const n=dist(hits.at(-1),z);if(n<=best&&defensiveSight(z,origin,b)){best=n;next=z}}
  if(!next)break;hits.push(next)
  }
  let from=origin;
@@ -306,7 +306,7 @@ for(const type of towerKeys){
  }}
 for(const r of [...craft,...builds]){if(!['bread','pie'].includes(r.id))names[r.id]=r.title;for(const k in r.cost)if(!r.cost[k])delete r.cost[k]}
 const skills=[{id:'gather',title:'Gathering',nodes:['Forager','Scavenger','Master Forager','Harvester','Trail Scavenger','Resource Hunter','Expert Harvester','Wasteland Forager','Supply Specialist','Harvest Master'],benefit:r=>'+'+r+' resources / harvest'},{id:'combat',title:'Combat',nodes:['Brawler','Fighter','Veteran','Skirmisher','Guardian','Duelist','Elite Fighter','Champion','Wasteland Warrior','Combat Master'],benefit:r=>'+'+(r*11)+' player weapon damage'},{id:'speed',title:'Endurance',nodes:['Trail Runner','Conditioning','Survivalist','Ranger','Pathfinder','Marathoner','Nomad','Iron Will','Untiring','Endurance Master'],benefit:r=>'+'+Math.round(r*.55/4.4*100)+'% speed · −'+Math.round((1-1/(1+r*.22))*100)+'% hunger and thirst drain'},{id:'build',title:'Engineering',nodes:['Builder','Fortifier','Engineer','Master Engineer','Structural Specialist','Reinforcement Expert','Architect','Stronghold Designer','Citadel Builder','Fortress Master'],benefit:r=>'+'+(r*25)+'% structure HP'},{id:'ballistics',title:'Ballistics',nodes:['Stone defense','Bronze defense','Silver defense','Gold defense','Diamond defense','Defense Specialist','Advanced Defense','Elite Defense','Stronghold Defense','Defense Master'],benefit:r=>(r<=5?'Unlocks '+(r===1?'Stone':tiers[r-1].name)+' turret tiers · ':'')+'+'+(r*10)+'% damage · +'+(r*10)+'% fire rate · +'+(r*.3).toFixed(1)+' tiles range'}];
-let p,tiles,objects,buildings,zombies,particles,shots,inv,gainFx,landmarks,resourceGrid,reachable,miniTerrain,miniResource=null,miniDirty=true,worldSeed="2187",seed=2187,started=false,paused=false,dead=false,mode='normal',elapsed=0,spawnTime=0,nightBefore=false,tab='craft',buildMode=null,target=null,hover=null,noticeTime=0,last=0,uiTime=0,attackFx=0,collapsed=true,nights=0;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);function message(s){$('notice').textContent=s;noticeTime=4}function gainResource(k,n){if(!gainFx[k])gainFx[k]={amt:0,t:0};gainFx[k].amt+=n;gainFx[k].t=1.15}function resourceIcon(k){if(['components','cores','blueprints'].includes(k))return '<svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="4" fill="'+({components:'#43866c',cores:'#bf7445',blueprints:'#437cad'})[k]+'"/><circle cx="18" cy="18" r="8" fill="none" stroke="#f1dbac" stroke-width="2"/><path d="M8 18h20M18 6v24" stroke="white"/></svg>';if(k==='pie')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M4 19h28l-5 10H9z' fill='#a87540'/><ellipse cx='18' cy='19' rx='14' ry='7' fill='#dca66d'/><ellipse cx='18' cy='19' rx='10' ry='4' fill='#a64d72'/><path d='M10 16l13 7m-7-9l12 7m-15 2l11-8m-15 5l7-5' stroke='#f2ca8c' stroke-width='2'/></svg>`;if(k==='fuel')return `<svg viewBox='0 0 36 36' aria-hidden='true'><rect x='8' y='10' width='20' height='21' rx='3' fill='#c97636'/><path d='M13 10V6h11v4' stroke='#d9b77b' stroke-width='3' fill='none'/><path d='M18 14q8 8 0 13-8-5 0-13' fill='#ffd278'/></svg>`;if(k==='grain')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M11 30L24 6M18 30L18 8' stroke='#a18b46' stroke-width='2'/><g fill='#e5c96d'><ellipse cx='17' cy='9' rx='3' ry='6'/><ellipse cx='13' cy='15' rx='3' ry='5' transform='rotate(-40 13 15)'/><ellipse cx='22' cy='13' rx='3' ry='5' transform='rotate(40 22 13)'/><ellipse cx='14' cy='22' rx='3' ry='5' transform='rotate(-40 14 22)'/><ellipse cx='24' cy='20' rx='3' ry='5' transform='rotate(40 24 20)'/></g></svg>`;if(k==='bread')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M4 24Q2 9 15 8Q29 5 32 18L31 26Q18 31 6 27Z' fill='#ad6d35'/><path d='M5 21Q4 9 16 9Q28 7 31 19Q23 26 5 21Z' fill='#e7b66a'/><path d='M12 12l4 7M19 10l4 7M25 12l3 5' stroke='#f7dc99' stroke-width='2.5' stroke-linecap='round'/></svg>`;if(metals.includes(k))return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M5 23L11 11H26L32 23L26 28H10Z' fill='${colors[k]}'/><path d='M11 11H26L30 20H7Z' fill='#fff' opacity='.26'/><path d='M7 23H30L26 28H10Z' fill='#000' opacity='.25'/><path d='M12 15H23' stroke='#fff' stroke-opacity='.5' stroke-width='2'/></svg>`;return k==='wood'?`<svg viewBox='0 0 36 36' aria-hidden='true'><ellipse cx='14' cy='18' rx='8.5' ry='6.5' fill='#d7ae76'/><ellipse cx='14' cy='18' rx='6.3' ry='4.8' fill='#bc8750'/><ellipse cx='14' cy='18' rx='3.2' ry='2.5' fill='#9a6538'/><rect x='13' y='11' width='15' height='14' rx='6' fill='#8f5f34'/><rect x='16' y='13' width='9' height='10' rx='4' fill='#9f7044'/><path d='M11 14c-1 2-1 6 0 8' stroke='#7a4f2d' stroke-width='2' fill='none'/></svg>`:k==='stone'?`<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M8 24l2-9 8-6 8 2 4 8-2 8-8 3-9-1z' fill='#8f969a'/><path d='M13 15l5-4 6 1 3 5-1 4-5 2-6-1-4-3z' fill='#b9bec2'/><path d='M13 25l5-2 8 1' stroke='#72787d' stroke-width='2' fill='none'/></svg>`:k==='food'?`<svg viewBox='0 0 36 36' aria-hidden='true'><circle cx='13' cy='20' r='4.4' fill='#bf4a66'/><circle cx='18' cy='16' r='4.5' fill='#cf5672'/><circle cx='23' cy='20' r='4.4' fill='#b8445f'/><circle cx='18' cy='23.5' r='4.5' fill='#de6a84'/><path d='M18 9c0 3-2 5-5 6' stroke='#6fa05d' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M18 10c1 3 3 5 5 6' stroke='#85b76d' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M18 8l2-2' stroke='#4d7f3f' stroke-width='2.2' stroke-linecap='round'/></svg>`:k==='scrap'?`<svg viewBox='0 0 36 36' aria-hidden='true'><rect x='8' y='10' width='9' height='16' rx='2' fill='#9aa3ad' transform='rotate(-15 12 18)'/><rect x='18' y='12' width='10' height='13' rx='2' fill='#777f89' transform='rotate(18 23 18.5)'/><rect x='10' y='20' width='16' height='5' rx='2' fill='#bd8b56'/></svg>`:`<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M10 25c3-7 5-10 8-14 2 5 4 8 8 14' stroke='#9dc06d' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M14 25c1-5 2-8 4-12M20 25c1-5 2-8 4-12' stroke='#c7d993' stroke-width='2' fill='none' stroke-linecap='round'/></svg>`}function tile(x,y){if(x<0||x>=W||y<0||y>=H)return null;return tiles[Math.floor(y)*W+Math.floor(x)]}function hour(){return(8+elapsed/5)%24}function night(){return hour()>=19||hour()<6}function blockedTerrain(x,y){let t=tile(x,y);return !t||['water','cliff','ruin','vehicle'].includes(t.kind)}
+let p,tiles,objects,buildings,zombies,particles,shots,inv,gainFx,landmarks,resourceGrid,reachable,miniTerrain,miniResource=null,miniDirty=true,worldSeed="2187",seed=2187,started=false,paused=false,dead=false,mode='normal',elapsed=0,spawnTime=0,nightBefore=false,tab='craft',buildMode=null,target=null,hover=null,noticeTime=0,last=0,uiTime=0,attackFx=0,collapsed=true,nights=0;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);function message(s){$('notice').textContent=s;noticeTime=4}function gainResource(k,n){if(!gainFx[k])gainFx[k]={amt:0,t:0};gainFx[k].amt+=n;gainFx[k].t=1.15}function resourceIcon(k){if(itemArt[k])return itemArt[k];if(specialKeys.includes(k))return itemArt.blueprints;if(k==='pie')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M4 19h28l-5 10H9z' fill='#a87540'/><ellipse cx='18' cy='19' rx='14' ry='7' fill='#dca66d'/><ellipse cx='18' cy='19' rx='10' ry='4' fill='#a64d72'/><path d='M10 16l13 7m-7-9l12 7m-15 2l11-8m-15 5l7-5' stroke='#f2ca8c' stroke-width='2'/></svg>`;if(k==='fuel')return `<svg viewBox='0 0 36 36' aria-hidden='true'><rect x='8' y='10' width='20' height='21' rx='3' fill='#c97636'/><path d='M13 10V6h11v4' stroke='#d9b77b' stroke-width='3' fill='none'/><path d='M18 14q8 8 0 13-8-5 0-13' fill='#ffd278'/></svg>`;if(k==='grain')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M11 30L24 6M18 30L18 8' stroke='#a18b46' stroke-width='2'/><g fill='#e5c96d'><ellipse cx='17' cy='9' rx='3' ry='6'/><ellipse cx='13' cy='15' rx='3' ry='5' transform='rotate(-40 13 15)'/><ellipse cx='22' cy='13' rx='3' ry='5' transform='rotate(40 22 13)'/><ellipse cx='14' cy='22' rx='3' ry='5' transform='rotate(-40 14 22)'/><ellipse cx='24' cy='20' rx='3' ry='5' transform='rotate(40 24 20)'/></g></svg>`;if(k==='bread')return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M4 24Q2 9 15 8Q29 5 32 18L31 26Q18 31 6 27Z' fill='#ad6d35'/><path d='M5 21Q4 9 16 9Q28 7 31 19Q23 26 5 21Z' fill='#e7b66a'/><path d='M12 12l4 7M19 10l4 7M25 12l3 5' stroke='#f7dc99' stroke-width='2.5' stroke-linecap='round'/></svg>`;if(metals.includes(k))return `<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M5 23L11 11H26L32 23L26 28H10Z' fill='${colors[k]}'/><path d='M11 11H26L30 20H7Z' fill='#fff' opacity='.26'/><path d='M7 23H30L26 28H10Z' fill='#000' opacity='.25'/><path d='M12 15H23' stroke='#fff' stroke-opacity='.5' stroke-width='2'/></svg>`;return k==='wood'?`<svg viewBox='0 0 36 36' aria-hidden='true'><ellipse cx='14' cy='18' rx='8.5' ry='6.5' fill='#d7ae76'/><ellipse cx='14' cy='18' rx='6.3' ry='4.8' fill='#bc8750'/><ellipse cx='14' cy='18' rx='3.2' ry='2.5' fill='#9a6538'/><rect x='13' y='11' width='15' height='14' rx='6' fill='#8f5f34'/><rect x='16' y='13' width='9' height='10' rx='4' fill='#9f7044'/><path d='M11 14c-1 2-1 6 0 8' stroke='#7a4f2d' stroke-width='2' fill='none'/></svg>`:k==='stone'?`<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M8 24l2-9 8-6 8 2 4 8-2 8-8 3-9-1z' fill='#8f969a'/><path d='M13 15l5-4 6 1 3 5-1 4-5 2-6-1-4-3z' fill='#b9bec2'/><path d='M13 25l5-2 8 1' stroke='#72787d' stroke-width='2' fill='none'/></svg>`:k==='food'?`<svg viewBox='0 0 36 36' aria-hidden='true'><circle cx='13' cy='20' r='4.4' fill='#bf4a66'/><circle cx='18' cy='16' r='4.5' fill='#cf5672'/><circle cx='23' cy='20' r='4.4' fill='#b8445f'/><circle cx='18' cy='23.5' r='4.5' fill='#de6a84'/><path d='M18 9c0 3-2 5-5 6' stroke='#6fa05d' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M18 10c1 3 3 5 5 6' stroke='#85b76d' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M18 8l2-2' stroke='#4d7f3f' stroke-width='2.2' stroke-linecap='round'/></svg>`:k==='scrap'?`<svg viewBox='0 0 36 36' aria-hidden='true'><rect x='8' y='10' width='9' height='16' rx='2' fill='#9aa3ad' transform='rotate(-15 12 18)'/><rect x='18' y='12' width='10' height='13' rx='2' fill='#777f89' transform='rotate(18 23 18.5)'/><rect x='10' y='20' width='16' height='5' rx='2' fill='#bd8b56'/></svg>`:`<svg viewBox='0 0 36 36' aria-hidden='true'><path d='M10 25c3-7 5-10 8-14 2 5 4 8 8 14' stroke='#9dc06d' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M14 25c1-5 2-8 4-12M20 25c1-5 2-8 4-12' stroke='#c7d993' stroke-width='2' fill='none' stroke-linecap='round'/></svg>`}function tile(x,y){if(x<0||x>=W||y<0||y>=H)return null;return tiles[Math.floor(y)*W+Math.floor(x)]}function hour(){return(8+elapsed/5)%24}function night(){return hour()>=19||hour()<6}function blockedTerrain(x,y){let t=tile(x,y);return !t||['water','cliff','ruin','vehicle'].includes(t.kind)}
 function seedNumber(v){let str=String(v).trim()||'2187';if(/^\d{1,10}$/.test(str))return Number(str)>>>0;let n=2166136261;for(let i=0;i<str.length;i++)n=Math.imul(n^str.charCodeAt(i),16777619);return n>>>0}
 const wreckTypes=[
  ['Steamcycle',1,2,12,3],['Iron Rover',2,2,9,5],['Iron Crawler',2,2,6,7],['Iron Behemoth',2,4,2,12],['Steam Wasp',1,2,6,5],['Iron Hornet',1,3,3,8],['Steam Titan',2,3,1,15]
@@ -346,7 +346,7 @@ function nearbyWreck(){
  }return best
 }
 function scrapRoom(){return Math.max(0,capacity()-inv.scrap)}
-function pickupRoom(k){return k==='scrap'?scrapRoom():Math.max(0,packLimit()-loadSize())}
+function pickupRoom(k){return specialKeys.includes(k)?1:k==='scrap'?scrapRoom():Math.max(0,packLimit()-loadSize())}
 function hasLootRoom(){return nearby().some(q=>Object.keys(q.items).some(k=>q.items[k]>0&&pickupRoom(k)>0))}
 function harvestBatch(batch){
  const limit=capacity(),result={};let free=packLimit()-loadSize();
@@ -368,7 +368,7 @@ function salvage(q){const oldSeed=q.seed;
  q.left--;p.gcool=Math.max(.35,.95-.1*p.kit);xp(8);
  if(!q.left){
  for(const a of wreckTiles(q))tile(a.x,a.y).kind='grass';
- wrecks.splice(wrecks.indexOf(q),1);miniDirty=true;routeCache.clear()
+ wrecks.splice(wrecks.indexOf(q),1);miniDirty=true;invalidate()
  }
  message(title+' · '+receipt);refresh()}
 function wreckArt(q){
@@ -427,29 +427,30 @@ const zombieTypes=Object.freeze({
  elite:{name:'Elite',hp:2,damage:1.25,speed:.8,armor:.35,xp:40,color:'#9ba8ac',body:'#576674'},
  runner:{name:'Special · Runner',hp:.8,damage:.8,speed:2.6,armor:0,xp:30,color:'#c5a5e0',body:'#72548d'},
  tank:{name:'Special · Tank',hp:4,damage:1,speed:.55,armor:0,xp:45,color:'#a18cda',body:'#51426e'},
+ climber:{name:'The Climber',hp:.75,damage:1,speed:1.25,armor:0,xp:30,color:'#e9da7a',body:'#865538'},
  brute:{name:'Special · Brute',hp:1,damage:3,speed:.85,armor:0,xp:40,color:'#e18ac3',body:'#824061'}
 });
 function zombieStats(z){return zombieTypes[z.kind]||zombieTypes.normal}
 function zombieWeights(day){const advanced=Math.min(.30,.15+Math.max(0,day-1)*.003),elite=day<5?0:Math.min(.20,.07+(day-5)*.002),special=day<3?0:Math.min(.20,.09+(day-3)*.002);return {normal:1-advanced-elite-special,advanced,elite,runner:special/3,tank:special/3,brute:special/3}}
 function chooseZombieKind(day=currentDay()){let r=rand();for(const [kind,weight] of Object.entries(zombieWeights(day))){r-=weight;if(r<0)return kind}return 'brute'}
 function makeZombie(x,y,raid,goal,kind=chooseZombieKind()){const t=zombieTypes[kind],baseHP=mode==='hard'?70:mode==='easy'?35:50,hp=Math.round(baseHP*t.hp);return {x,y,kind,hp,max:hp,cool:0,hit:0,phase:rand()*6,raid,campX:raid?goal.x:null,campY:raid?goal.y:null}}
-function damageZombie(z,damage){z.hp-=damage*(1-zombieStats(z).armor);z.hit=.16}
+function damageZombie(z,damage){damage*=1-.2*buff(z);if(z.boss){const absorbed=Math.min(z.plate,damage);z.plate-=absorbed;damage-=absorbed}z.hp-=damage*(1-zombieStats(z).armor);z.hit=.16}
 const BURN_DURATION=3;
 function ignite(z,dps){if(!(z.burnLeft>0)||dps>=z.burnDps){z.burnDps=dps;z.burnLeft=BURN_DURATION}}
-function updateBurns(dt){for(let i=zombies.length-1;i>=0;i--){let z=zombies[i];if(!(z.burnLeft>0))continue;let tick=Math.min(dt,z.burnLeft);z.burnLeft=Math.max(0,z.burnLeft-tick);z.hp-=z.burnDps*tick*(1-zombieStats(z).armor);defeatZombie(z)}}
-function defeatZombie(z){if(z.hp>0)return false;let i=zombies.indexOf(z);if(i<0)return false;p.kills++;xp(zombieStats(z).xp);if(rand()<.55)deposit('scrap',2);
+function updateBurns(dt){for(let i=zombies.length-1;i>=0;i--){let z=zombies[i];if(!(z.burnLeft>0))continue;let tick=Math.min(dt,z.burnLeft);z.burnLeft=Math.max(0,z.burnLeft-tick);damageZombie(z,z.burnDps*tick);defeatZombie(z)}}
+function defeatZombie(z){if(z.hp>0)return false;let i=zombies.indexOf(z);if(i<0)return false;p.kills++;if(z.boss){defeatBoss(z);zombies.splice(i,1);return true}if(z.wave)hordeCredit(z.wave);xp(zombieStats(z).xp);if(rand()<.55)deposit('scrap',2);
  const reward={advanced:['fiber',2],elite:['bronze',1],brute:['bread',1]}[z.kind];
  if(reward){const [key,n]=reward;leaveItem(z,key,Math.max(0,Math.min(n,capacity()-inv[key])))}
  zombies.splice(i,1);return true}
 
-function routeField(goal){
- const epoch=Math.floor(elapsed/.8);if(epoch!==routeEpoch){routeCache.clear();routeEpoch=epoch}
- const gi=Math.floor(goal.y)*W+Math.floor(goal.x);if(routeCache.has(gi))return routeCache.get(gi);
- const field=new Int32Array(W*H);field.fill(-1);const queue=new Int32Array(W*H);let head=0,tail=0;field[gi]=0;queue[tail++]=gi;
- while(head<tail){const k=queue[head++],x=k%W,y=Math.floor(k/W);for(const [xx,yy] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){if(xx<0||yy<0||xx>=W||yy>=H)continue;const n=yy*W+xx;if(field[n]>=0||blockedTerrain(xx+.5,yy+.5))continue;const o=resourceGrid.get(n);if(o&&(o.type==='tree'||o.type==='rock'))continue;field[n]=field[k]+1;queue[tail++]=n;}}
- routeCache.set(gi,field);return field;
-}
-function chasePoint(z,goal){const x=Math.floor(z.x),y=Math.floor(z.y),gx=Math.floor(goal.x),gy=Math.floor(goal.y);if(x===gx&&y===gy)return goal;const field=routeField(goal),k=y*W+x;let best=field[k]<0?Infinity:field[k],next=null;for(const [xx,yy] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){if(xx<0||yy<0||xx>=W||yy>=H)continue;let d=field[yy*W+xx];if(d>=0&&d<best){best=d;next={x:xx+.5,y:yy+.5}}}return next||goal}
+
+
+
+
+
+
+
+
 function hurtPlayer(damage){for(const k of ['chest','helmet','pants','boots']){let absorbed=Math.min(gearHP(k),damage);setGear(k,gearRank(k),gearHP(k)-absorbed);damage-=absorbed}p.hp-=damage;p.hit=.15}
 
 function flaskIcon(){return `<svg class="bicon" viewBox="0 0 36 36" aria-hidden="true">
@@ -493,7 +494,7 @@ function nextPlan(b){
  if(!base)return null;
  return {tier:i,hp:Math.round(base*t.mult),req:b.type==='bench'?null:'bench',cost:{wood:factor*(6+3*i),stone:factor*(4+2*i),scrap:factor*(2+i),[t.metal]:factor*(3+i*2)}}
 }
-function applyTier(b,r,hp){
+function applyTier(b,r,hp){invalidate();if(r.advanced){beginSite(b,r,false);return}
  b.invested=b.invested||{};
  for(const [k,n] of Object.entries(r.cost))b.invested[k]=(b.invested[k]||0)+n;
  b.tier=r.tier;b.hp=b.max=hp;b.productionClock=0
@@ -503,21 +504,21 @@ function inspectBuilding(b,notice=''){
  const title=b.type==='town'?'Town Center':(base?.title||b.type).replace(/^(Basic|Stone) /,'');
  const storageBuilding=['town','warehouse'].includes(b.type);
  const inRange=footprint(b).some(q=>dist(q,p)<=BUILD_RANGE);
- const hp=r?Math.round(r.hp*(1+p.skills.build*.25)):0;
- const allowed=r&&inRange&&unlock(r)&&can(r.cost);
+ const hp=r?.advanced?r.hp:r?Math.round(r.hp*(1+p.skills.build*.25)):0;
+ const allowed=r&&!b.site&&inRange&&unlock(r)&&can(r.cost);
  const stats=i=>b.type==='town'?'Storage '+townCaps[i]+' each · '+lightRadius('town',i)+' tiles · +'+((i+1)/2)+'/s health, food and water':b.type==='pump'?'Refill range · '+pumpReach(i).toFixed(2)+' tiles':towerKeys.includes(b.type)?towerText(b.type,i)+(b.type==='flametower'?' · Fuel in base '+inv.fuel:''):storageBuilding?'Storage contribution · '+storage({type:b.type,tier:i}).toLocaleString('en-US')+' per resource':productionTypes.includes(b.type)?productionText(b.type,i):builds.find(a=>a.type===b.type&&a.tier===i)?.desc||'';
  if(!box.open){keys.clear();touch.clear();target=null;box.showModal()}
- box.innerHTML='<header><div>STRUCTURE &nbsp; / &nbsp; WORLD PAUSED</div><button id="dismiss">Close · Esc</button></header><h2>'+title+'</h2><b>'+tiers[b.tier].name+' · '+Math.ceil(b.hp)+' / '+b.max+' HP</b><p>'+stats(b.tier)+'</p>'+
+ box.innerHTML='<header><div>STRUCTURE &nbsp; / &nbsp; WORLD PAUSED</div><button id="dismiss">Close · Esc</button></header><h2>'+title+'</h2><b>'+tiers[b.tier].name+' · '+Math.ceil(b.hp)+' / '+b.max+' HP</b><p>'+stats(b.tier)+'<br>'+stationReadout(b)+'</p>'+
  (b.type==='town'?'<p>Auto-defense · '+townDefense[b.tier].damage+' damage every '+townDefense[b.tier].delay+'s · '+townDefense[b.tier].range+' tiles from center.</p>':'')+
  (storageBuilding?'<p>Base capacity · '+capacity()+' per resource</p>':'')+
- (r?'<section><strong>Upgrade to '+tiers[r.tier].name+' · '+hp+' HP</strong><p>'+stats(r.tier)+(b.type==='town'?'<br>Auto-defense · '+townDefense[r.tier].damage+' damage per hit':'')+'</p>'+Object.entries(r.cost).map(([k,v])=>'<div class="bill '+(inv[k]<v?'short':'')+'">'+names[k]+'<span>'+inv[k]+' / '+v+'</span></div>').join('')+'<p>'+(!inRange?'Move within '+BUILD_RANGE+' tiles.':!unlock(r)?lockReason(r):!can(r.cost)?'Deposit the missing materials at the Town Center.':'Paid from base storage. Restores full health.')+'</p><button id="upgradeNow" '+(allowed?'':'disabled')+'>Upgrade to '+tiers[r.tier].name+'</button></section>':'<p>Maximum tier reached.</p>')+
+ (r?'<section><strong>Upgrade to '+tiers[r.tier].name+' · '+hp+' HP</strong><p>'+stats(r.tier)+(b.type==='town'?'<br>Auto-defense · '+townDefense[r.tier].damage+' damage per hit':'')+'</p>'+Object.entries(r.cost).map(([k,v])=>'<div class="bill '+(inv[k]<v?'short':'')+'">'+itemLabel(k)+'<span>'+inv[k]+' / '+v+'</span></div>').join('')+'<p>'+(!inRange?'Move within '+BUILD_RANGE+' tiles.':!unlock(r)?lockReason(r):!can(r.cost)?'Deposit the missing materials at the Town Center.':r.advanced?'Paid at start. Existing tier runs until completion.':'Paid from base storage. Restores full health.')+'</p><button id="upgradeNow" '+(allowed?'':'disabled')+'>Upgrade to '+tiers[r.tier].name+'</button></section>':'<p>Maximum tier reached.</p>')+
  (b.type==='town'?'<footer><button id="storeHere" '+(!nearTown()||!depositKeys().length?'disabled':'')+'>Deposit all</button><button id="fillHere" '+(!nearTown()?'disabled':'')+'>Drink & refill</button></footer>'+(nearTown()?'':'<p>Move closer to deposit or refill.</p>'):'')+(b.type==='pump'?'<footer><button id="pumpFill" '+(atPump(b)?'':'disabled')+'>Drink & refill</button><span>'+(atPump(b)?'Canteen '+p.sips+'/'+flaskMax():'Move closer to refill')+'</span></footer>':'')+'<div role="status" id="structureNote"></div>';
  $('structureNote').textContent=notice;
  $('dismiss').onclick=()=>box.close();
  if(b.type==='pump')$('pumpFill').onclick=()=>{if(atPump(b)){drink();inspectBuilding(b,$('notice').textContent)}};
  if(r)$('upgradeNow').onclick=()=>{
- if(!box.open||!buildings.includes(b)||b.tier+1!==r.tier||!inRange||!unlock(r)||!can(r.cost))return;
- pay(r.cost);applyTier(b,r,hp);xp(6);refresh();inspectBuilding(b,'Upgraded to '+tiers[b.tier].name+'.')
+ if(b.site||!box.open||!buildings.includes(b)||b.tier+1!==r.tier||!inRange||!unlock(r)||!can(r.cost))return;
+ pay(r.cost);applyTier(b,r,hp);xp(6);refresh();inspectBuilding(b,(r.advanced?'Upgrading to ':'Upgraded to ')+tiers[b.tier].name+'.')
  };
  if(b.type==='town'){
  $('storeHere').onclick=()=>{unloadPack();inspectBuilding(b,$('notice').textContent)};
@@ -565,16 +566,16 @@ function groundItems(){
 function pickup(k,n){
  let remaining=Math.min(n,pickupRoom(k)),taken=0;
  for(const q of nearby()){let v=Math.min(remaining,q.items[k]||0);if(v){q.items[k]-=v;remaining-=v;taken+=v}}
- piles=piles.filter(q=>loadSize(q.items)>0);if(taken){if(k==='scrap')deposit(k,taken);else p.pack[k]=(p.pack[k]||0)+taken}return taken
+ piles=piles.filter(q=>loadSize(q.items)>0);if(taken){if(specialKeys.includes(k))challenge.receipt=collectSpecial(k);else if(k==='scrap')deposit(k,taken);else p.pack[k]=(p.pack[k]||0)+taken}return taken
 }
 function takeNearby(){
- let count=0;for(const k of Object.keys(groundItems()))count+=pickup(k,Infinity);
- const msg=count?'Picked up '+count+' units.':'Backpack full.';message(msg);refresh();if($('cargo').open)drawPack(msg)
+ challenge.receipt=null;let count=0;for(const k of Object.keys(groundItems()))count+=pickup(k,Infinity);
+ const msg=count?'Picked up '+count+' units.':'Backpack full.';message(challenge.receipt||msg);refresh();if($('cargo').open)drawPack(msg)
 }
 function drawLoot(){
  for(const q of piles){let x=Math.round(q.x*T-cam.x),y=Math.round(q.y*T-cam.y);
  if(x< -30||x>vw+30||y< -30||y>vh+30)continue;
- rect(x-10,y-6,20,16,'#22251e');rect(x-8,y-4,16,12,'#ac7538');rect(x-10,y-5,20,4,'#ffce71');rect(x-2,y-5,4,13,'#ffe6a0');
+ showParts(q,x,y);if(q.crate)drawCrate(q,x,y);rect(x-10,y-6,20,16,'#22251e');rect(x-8,y-4,16,12,'#ac7538');rect(x-10,y-5,20,4,'#ffce71');rect(x-2,y-5,4,13,'#ffe6a0');
  rect(x-2,y-19,4,10,'#ffe199');rect(x-5,y-16,10,4,'#ffe199')}
 }
 function switchPage(next){page=next;selected=null;drawPack()}
@@ -671,14 +672,14 @@ function drawPack(note){
  cells.classList.toggle('barGrid',page==='bar');if(page==='bar'){editBar(cells,info,button);return}if(page==='gear'){
  for(const k of ['unarmed',...weaponKeys.filter(k=>weaponRank(k)>0)]){
  let w=weaponPower(k,weaponRank(k));let b=button(cells,w.name+'<span>'+(p.equipped===k?'Equipped':'Equip')+'</span>',()=>{p.equipped=k;p.weapon=weaponRank(k);refresh();drawPack('Equipped '+w.name+'.')});b.className='wide';b.setAttribute('aria-pressed',p.equipped===k)}
- info.innerHTML='<strong>'+kits[p.kit].name+' toolkit</strong><p>'+kits[p.kit].yield+' base yield per harvest</p><b>Armor · '+Math.ceil(armorTotal())+' / '+armorMax()+' HP</b>'+gearSlots.map(k=>'<p>'+gearNames[k]+'<br>'+(gearRank(k)?armors[gearRank(k)].name+' · '+Math.ceil(gearHP(k))+' / '+gearMax(k,gearRank(k)):'Empty')+'</p>').join('');return
+ info.innerHTML='<strong>'+kits[p.kit].name+' toolkit</strong><p>'+kits[p.kit].yield+' base yield per harvest</p><b>Armor · '+Math.ceil(armorTotal())+' / '+armorMax()+' HP</b>'+gearSlots.map(k=>'<p>'+gearNames[k]+'<br>'+(gearRank(k)?armors[gearRank(k)].name+' · '+Math.ceil(gearHP(k))+' / '+gearMax(k,gearRank(k)):'Empty')+'</p>').join('');spareButtons(info,button);return
  }
- const bag=page==='pack'?p.pack:page==='base'?inv:ground,items=Object.keys(inv).filter(k=>bag[k]>0);
+ const bag=page==='pack'?p.pack:page==='base'?inv:ground,items=[...Object.keys(inv),...specialKeys].filter(k=>bag[k]>0);
  if(!items.includes(selected))selected=items[0];
  for(const k of items){const b=button(cells,resourceIcon(k)+'<span>'+names[k]+'</span><span class="qty">'+bag[k]+'</span>',()=>{selected=k;drawPack()});b.className='slot';b.dataset.item=k;b.setAttribute('aria-pressed',selected===k)}
  if(!selected){cells.innerHTML='<p class="empty">'+(page==='pack'?'Backpack empty. Harvest resources or collect loot.':page==='loot'?'No loot within reach. Look for gold crates.':'Base storage empty.')+'</p>';info.innerHTML='<strong>'+activeWeapon().name+'</strong><p>'+kits[p.kit].name+' toolkit</p><p>Upgrade your backpack in Crafting → Tools.</p>';return}
  const k=selected,n=bag[k],room=Math.max(0,cap-inv[k]);
- info.innerHTML=resourceIcon(k)+'<strong>'+names[k]+'</strong><p>Carried '+(p.pack[k]||0)+'<br>Base '+inv[k]+' / '+cap+'<br>Nearby '+(ground[k]||0)+'</p>';
+ info.innerHTML=resourceIcon(k)+'<strong>'+names[k]+'</strong><p>Carried '+(p.pack[k]||0)+'<br>Base '+(inv[k]||0)+' / '+cap+'<br>Nearby '+(ground[k]||0)+'</p>';
  const done=msg=>{refresh();drawPack(msg)};
  if(page==='pack'&&(k==='bread'||k==='pie'))button(info,k==='bread'?'Eat bread · +55':'Eat pie · +65',()=>{consume(p.pack,k);drawPack($('notice').textContent)},k==='bread'?p.food>=98:p.food>=98&&p.pieTime>0);
  function amounts(label,max,fn){
@@ -695,8 +696,8 @@ function drawPack(note){
 function openPack(){if(!started||dead||paused||settingsOpen)return;if(planning())closePanel();keys.clear();touch.clear();target=buildMode=null;page='pack';selected=null;drawPack();$('cargo').showModal()}
 $('packButton').onclick=openPack;$('townStatus').onclick=()=>nearTown()?unloadPack():openPack();$('unload').onclick=unloadPack;$('shutPack').onclick=()=>$('cargo').close();
 $('cargo').onclose=()=>{keys.clear();touch.clear();c.focus()};
-function init(){cursor=null;aimTime=attackFx=0;lampStamp='';piles=[];seed=seedNumber(worldSeed);miniDirty=true;elapsed=spawnTime=nights=0;dead=paused=nightBefore=false;buildMode=target=null;tab='craft';collapsed=true;gainFx={wood:{amt:0,t:0},stone:{amt:0,t:0},scrap:{amt:0,t:0},food:{amt:0,t:0},fiber:{amt:0,t:0}};p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},x:SX,y:SY+2,hp:100,pieTime:0,food:100,xp:0,level:1,points:0,kills:0,face:1,cool:0,gcool:0,hit:0,skills:{gather:0,combat:0,speed:0,build:0,ballistics:0},tools:{},kit:0,weapon:0,loadout:emptyLoadout(),equipped:"unarmed",armorRank:0,armorHP:0,gear:emptyGear()};routeCache.clear();routeEpoch=-1;inv={components:0,cores:0,blueprints:0,wood:8,stone:4,scrap:0,food:4,fiber:0,bronze:0,silver:0,gold:0,platinum:0,grain:0,bread:0,fuel:0,pie:0};tiles=[];objects=[];buildings=[];zombies=[];particles=[];shots=[];keys.clear();touch.clear();generateWorld();foundTown();placeWrecks();camera(1);syncPanel();refresh();message('Click buildings to upgrade. Drink or refill at the Town Center, pump or shore with '+keyName(binds.drink)+'.');}
-function xp(n){p.xp+=n*(1+xpBonus());while(p.xp>=p.level*45){p.xp-=p.level*45;p.level++;p.points++;message('Level '+p.level+'! Spend a skill point.')}}function can(cost){return Object.entries(cost).every(([k,v])=>inv[k]>=v)}function pay(cost){for(let k in cost)inv[k]-=cost[k]}function near(id,r=3){return buildings.some(b=>b.type===id&&footprint(b).some(q=>dist(q,p)<r))}function unlock(r){return (!r.lampTier||r.lampTier===p.lampTier+1)&&(!r.flaskTier||r.flaskTier===p.flaskTier+1)&&(!r.packRank||r.packRank===p.packRank+1)&&(!r.ballistic||p.skills.ballistics>=r.ballistic)&&(!r.rank||p.kit>=r.rank-1)&&(!r.weaponRank||weaponRank(r.weaponFamily)>=r.weaponRank-1)&&(!r.armorRank||gearRank(r.armorSlot)>=r.armorRank-1)&&(!r.repairRank||gearRank(r.armorSlot)===r.repairRank)&&(!r.req||(r.req==='bench'?buildings.some(b=>b.type==='bench'):near(r.req)))}function lockReason(r){if(r.ballistic&&p.skills.ballistics<r.ballistic)return 'Requires Ballistics rank '+r.ballistic;if(r.rank&&p.kit<r.rank-1)return 'Requires '+kits[r.rank-1].name+' toolkit';if(r.weaponRank&&weaponRank(r.weaponFamily)<r.weaponRank-1)return 'Requires '+weaponPower(r.weaponFamily,r.weaponRank-1).name;if(r.armorRank&&gearRank(r.armorSlot)<r.armorRank-1)return 'Requires '+armors[r.armorRank-1].name+' '+gearNames[r.armorSlot].toLowerCase();if(r.repairRank&&gearRank(r.armorSlot)!==r.repairRank)return 'Requires equipped '+armors[r.repairRank].name+' '+gearNames[r.armorSlot].toLowerCase();return r.req==='bench'?'Build a workbench first.':'Requires nearby '+names[r.req]}function costText(cost){return Object.entries(cost).map(([k,v])=>v+' '+names[k]).join(' · ')}function refresh(){drawHotbar();const cap=capacity(),tc=town();
+function init(){cursor=null;aimTime=attackFx=0;lampStamp='';piles=[];seed=seedNumber(worldSeed);miniDirty=true;elapsed=spawnTime=nights=0;dead=paused=nightBefore=false;buildMode=target=null;tab='craft';collapsed=true;gainFx={wood:{amt:0,t:0},stone:{amt:0,t:0},scrap:{amt:0,t:0},food:{amt:0,t:0},fiber:{amt:0,t:0}};p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},x:SX,y:SY+2,hp:100,pieTime:0,food:100,xp:0,level:1,points:0,kills:0,face:1,cool:0,gcool:0,hit:0,skills:{gather:0,combat:0,speed:0,build:0,ballistics:0},tools:{},kit:0,weapon:0,loadout:emptyLoadout(),equipped:"unarmed",armorRank:0,armorHP:0,gear:emptyGear()};routeCache.clear();routeEpoch=-1;inv={components:0,cores:0,blueprints:0,wood:8,stone:4,scrap:0,food:4,fiber:0,bronze:0,silver:0,gold:0,platinum:0,grain:0,bread:0,fuel:0,pie:0};tiles=[];objects=[];buildings=[];zombies=[];particles=[];shots=[];keys.clear();touch.clear();generateWorld();foundTown();placeWrecks();resetChallenge();camera(1);syncPanel();refresh();message('Click buildings to upgrade. Drink or refill at the Town Center, pump or shore with '+keyName(binds.drink)+'.');}
+function xp(n){p.xp+=n*(1+xpBonus());while(p.xp>=p.level*45){p.xp-=p.level*45;p.level++;p.points++;message('Level '+p.level+'! Spend a skill point.')}}function can(cost){return Object.entries(cost).every(([k,v])=>inv[k]>=v)}function pay(cost){for(let k in cost)inv[k]-=cost[k]}function near(id,r=3){return buildings.some(b=>b.type===id&&footprint(b).some(q=>dist(q,p)<r))}function unlock(r){if(r.advanced)return !techLock(r);return (!r.lampTier||r.lampTier===p.lampTier+1)&&(!r.flaskTier||r.flaskTier===p.flaskTier+1)&&(!r.packRank||r.packRank===p.packRank+1)&&(!r.ballistic||p.skills.ballistics>=r.ballistic)&&(!r.rank||p.kit>=r.rank-1)&&(!r.weaponRank||weaponRank(r.weaponFamily)>=r.weaponRank-1)&&(!r.armorRank||gearRank(r.armorSlot)>=r.armorRank-1)&&(!r.repairRank||gearRank(r.armorSlot)===r.repairRank)&&(!r.req||(r.req==='bench'?buildings.some(b=>b.type==='bench'):near(r.req)))}function lockReason(r){if(r.advanced)return techLock(r);if(r.ballistic&&p.skills.ballistics<r.ballistic)return 'Requires Ballistics rank '+r.ballistic;if(r.rank&&p.kit<r.rank-1)return 'Requires '+kits[r.rank-1].name+' toolkit';if(r.weaponRank&&weaponRank(r.weaponFamily)<r.weaponRank-1)return 'Requires '+weaponPower(r.weaponFamily,r.weaponRank-1).name;if(r.armorRank&&gearRank(r.armorSlot)<r.armorRank-1)return 'Requires '+armors[r.armorRank-1].name+' '+gearNames[r.armorSlot].toLowerCase();if(r.repairRank&&gearRank(r.armorSlot)!==r.repairRank)return 'Requires equipped '+armors[r.repairRank].name+' '+gearNames[r.armorSlot].toLowerCase();return r.req==='bench'?'Build a workbench first.':'Requires nearby '+names[r.req]}function costText(cost){return Object.entries(cost).map(([k,v])=>v+' '+itemLabel(k)).join(' · ')}function refresh(){if(gridDirty)rebuildGrid();challengeHUD();drawHotbar();const cap=capacity(),tc=town();
 if(tc){$('packButton').textContent='Inventory '+keyName(binds.pack)+' · '+loadSize()+'/'+packLimit();$('townStatus').innerHTML='Town Center<br>'+Math.max(0,Math.ceil(tc.hp))+' / '+tc.max+'<br>'+(nearTown()?keyName(binds.unload)+' Deposit':direction());$('townStatus').classList.toggle('danger',tc.hp<tc.max*.4)}const total=armorTotal(),max=armorMax();$('armorLabel').textContent='ARMOR · '+gearSlots.filter(k=>gearRank(k)>0).length+'/4 PIECES';$('armorValue').textContent=Math.ceil(total)+' / '+max;$('armorbar').style.width=(max?100*total/max:0)+'%';$('hp').textContent=Math.ceil(p.hp)+' / '+maxHealth();$('hpbar').style.width=100*p.hp/maxHealth()+'%';$('pieBuff').textContent=p.pieTime>0?'PIE · +25 MAX HP · +2 HP/s · '+Math.ceil(p.pieTime)+'s':'';$('pieBuff').hidden=!(p.pieTime>0);$('waterLabel').textContent=keyName(binds.drink)+' Water '+p.sips+'/'+flaskMax();$('hydration').textContent=Math.ceil(p.thirst);$('waterbar').style.width=p.thirst+'%';$('waterControl').title='Drink · +'+sipGain()+'% hydration. Refill at Town Center, pump or shore.';$('waterControl').classList.toggle('low',p.thirst<=20);$('food').textContent=Math.ceil(p.food);$('foodbar').style.width=p.food+'%';$('lvl').textContent='LEVEL '+p.level;$('sp').textContent=p.points+' SP';$('xpbar').style.width=100*p.xp/(p.level*45)+'%';$('kills').textContent=p.kills+' kills • '+mode.toUpperCase()+' • HORDE '+Math.round(zombieMultiplier()*100)+'% · '+activeWeapon().name+(xpBonus()?' · XP +'+Math.round(xpBonus()*100)+'%':'')+(shelterRegen()?' · Regen '+shelterRegen()+'/s':'')+(hungerRegen()?' · Hunger +'+hungerRegen()+'/s':'');let h=hour();$('clock').textContent='Day '+(Math.floor((elapsed+40)/120)+1)+' · '+String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*6)*10).padStart(2,'0')+(night()?' • NIGHT':'');let railHTML=['wood','stone','food','grain','bread','pie','fuel','scrap','fiber',...metals].map(k=>{let fx=gainFx[k]||{amt:0,t:0};return `<div class="resItem" style="border-top:2px solid ${colors[k]}"><div class="resGain ${fx.t>0&&fx.amt>0?'show':''}">${fx.t>0&&fx.amt>0?`+${fx.amt}`:''}</div><div class="resIcon">${resourceIcon(k)}</div><div class="resCount" style="font-size:${Math.max(cap,inv[k])>=10000?9:11}px;white-space:nowrap;color:${inv[k]>=cap?'#ffba71':'inherit'}">${inv[k]}/${cap}</div><div class="resName">${names[k]}</div></div>`}).join('');if(railHTML!==railSig){railSig=railHTML;$('resources').innerHTML=railHTML}drawPanel()}
 let railSig='',buildSig='',categorySig='',buildCategory='all',craftCategory='tools',skillCategory='gather';
 const buildCats=[
@@ -708,16 +709,16 @@ const buildCats=[
 ];
 buildCats[0].types=buildCats.slice(1).flatMap(g=>g.types);
 const structureNames=['Campfire','Shelter','Pit Cooker','Water pump','Warehouse','Workbench','Weapons bench','Armor bench','Cooking bench','Fuel workbench','Farm','Mining drill','Sawmill','Loom','Wall','Gate','Barricade','Barbed wire','Sandbags','Standard turret','Rapid-fire turret','Flame turret','Watchtower','Ballistic tower','Explosive tower','Electric tower','Flame tower'];
-function buildIcon(r){if(r.id==='pump')return '<svg class="bicon" viewBox="0 0 32 32"><path fill="#79aaa3" d="M8 5h10v21h5v4H3v-4h5V15H3v4H0v-9h8z"/><path d="M12 4h10l8 12" fill="none" stroke="#d1b576" stroke-width="3"/><path d="M3 20q6 8 0 8t0-8" fill="#86dafa"/></svg>';if(towerKeys.includes(r.type)){let d=defenses[r.type];return '<svg class="bicon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke="'+d.color+'" fill="#172221"/><path fill="'+d.color+'" d="'+d.mark+'"/></svg>'}let color=r.color||'#aa9d73',type=r.type||r.id;if(type==='warehouse')return '<svg class="bicon" viewBox="0 0 32 32"><path fill="#c49253" d="M2 11L16 2 30 11V29H2Z"/><path fill="#293735" d="M8 13H24V29H8Z"/><path stroke="#9cb4ae" d="M9 17H23M9 21H23M9 25H23"/></svg>';if(type==='watchtower')return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 30l5-18m13 18l-5-18M9 25l14-9M9 16l14 9" fill="none" stroke="${color}" stroke-width="3"/><rect x="5" y="8" width="22" height="7" fill="${color}"/><rect x="11" y="3" width="10" height="6" fill="#ffedb0"/><path d="M3 3L8 6M29 3L24 6" stroke="#ffe8a1" stroke-width="2"/></svg>`;if(r.production){let art=type==='loom'?`<rect x='3' y='3' width='26' height='26' rx='2' fill='${color}'/><rect x='7' y='7' width='18' height='17' fill='#43533b'/><path d='M9 8V24M13 8V24M17 8V24M21 8V24' stroke='#d4dbab' stroke-width='2'/><path d='M6 15H26' stroke='#ac8553' stroke-width='4'/>`:type==='farm'?`<rect x="2" y="3" width="28" height="26" rx="2" fill="${color}"/><path d="M6 8H26M6 15H26M6 22H26" stroke="#59452d" stroke-width="4"/><path d="M8 8h16M8 15h16M8 22h16" stroke="#d9c46c" stroke-width="2"/>`:type==='drill'?`<rect x="4" y="23" width="24" height="6" fill="${color}"/><path d="M7 23V5h18v18" fill="none" stroke="${color}" stroke-width="4"/><path d="M16 8v16l-5-6h10l-10-6h10" fill="none" stroke="#b5c7c0" stroke-width="3"/>`:`<rect x="3" y="8" width="26" height="21" fill="${color}"/><path d="M3 12L16 3 29 12" fill="none" stroke="#586c5e" stroke-width="4"/><circle cx="19" cy="20" r="6" fill="#c2cdc6" stroke="#3d4b42" stroke-width="2"/><path d="M4 24h12" stroke="#8d5933" stroke-width="5"/>`;return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true">${art}</svg>`;}let art=type==='roast'?`<path d='M4 25V7M28 25V7M3 10H29' stroke='${color}' stroke-width='3'/><rect x='9' y='6' width='14' height='9' rx='3' fill='#b67845'/><path d='M8 27q-6-8 4-12 8 9-4 12M23 27q-6-8 4-12 8 9-4 12' fill='#ef9b43'/>`:type==='wire'?`<path d='M2 7v20M30 7v20' stroke='#8b9790' stroke-width='3'/><g fill='none' stroke='${color}' stroke-width='2'><ellipse cx='9' cy='17' rx='6' ry='10'/><ellipse cx='16' cy='17' rx='6' ry='10'/><ellipse cx='23' cy='17' rx='6' ry='10'/></g>`:type==='sandbag'?`<g fill='${color}' stroke='#6e644d'><rect x='2' y='5' width='13' height='10' rx='3'/><rect x='17' y='5' width='13' height='10' rx='3'/><rect x='2' y='17' width='13' height='10' rx='3'/><rect x='17' y='17' width='13' height='10' rx='3'/></g>`:type==='flameturret'?`<rect x='4' y='20' width='24' height='9' rx='2' fill='${color}'/><circle cx='14' cy='16' r='7' fill='#b66c35'/><path d='M17 14L27 8' stroke='#ed9c4e' stroke-width='5'/><path d='M27 2q8 5 2 12-8-2-2-12' fill='#ffd06e'/>`:type==='wall'?`<path d="M5 6h22v23H5z" fill="${color}"/><path d="M10 6v23M16 6v23M22 6v23M4 12h24M4 23h24" stroke="#443f2f" stroke-width="2"/>`:type==='gate'?`<path d="M4 5h24v24H4z" fill="${color}"/><path d="M16 6v23M6 8l20 19M26 8L6 27" stroke="#443f2f" stroke-width="2"/><circle cx="19" cy="18" r="2" fill="#e7d59c"/>`:type==='trap'?`<path d="M4 10h24v15H4z" fill="${color}"/><path d="M6 28L25 5M7 5l19 23" stroke="${color}" stroke-width="6"/><path d="M6 28L25 5M7 5l19 23" stroke="#414b40" stroke-width="2"/>`:type==='turret'?`<rect x="5" y="20" width="22" height="9" rx="2" fill="${color}"/><circle cx="15" cy="16" r="7" fill="${color}" stroke="#35473b" stroke-width="2"/><path d="M16 13l13-8 3 5-14 8" fill="#9aa9a2" stroke="#35473b" stroke-width="1.5"/>`:type==='fire'?'<path d="M6 26l20-7M6 19l20 7" stroke="#91633d" stroke-width="4"/><path d="M16 3c9 10 10 17 0 20C7 21 7 14 16 3z" fill="#df813b"/><path d="M16 11c5 6 4 10 0 11-5-1-5-5 0-11z" fill="#f6cf70"/>':(type==='bench'||stations.includes(type))?'<path d="M6 15v14M26 15v14" stroke="#886240" stroke-width="4"/><rect x="3" y="10" width="26" height="8" rx="2" fill="#b28b59"/><path d="M8 10V6h12v4" stroke="#b8c0b2" stroke-width="3"/>':'<path d="M2 15L16 3l14 12v14H2z" fill="#a99a72"/><path d="M11 29V17h10v12" fill="#43533b"/>';return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true">${art}</svg>`}
+function buildIcon(r){if(r.advanced)return stationIcon(r.type);if(r.id==='pump')return '<svg class="bicon" viewBox="0 0 32 32"><path fill="#79aaa3" d="M8 5h10v21h5v4H3v-4h5V15H3v4H0v-9h8z"/><path d="M12 4h10l8 12" fill="none" stroke="#d1b576" stroke-width="3"/><path d="M3 20q6 8 0 8t0-8" fill="#86dafa"/></svg>';if(towerKeys.includes(r.type)){let d=defenses[r.type];return '<svg class="bicon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke="'+d.color+'" fill="#172221"/><path fill="'+d.color+'" d="'+d.mark+'"/></svg>'}let color=r.color||'#aa9d73',type=r.type||r.id;if(type==='warehouse')return '<svg class="bicon" viewBox="0 0 32 32"><path fill="#c49253" d="M2 11L16 2 30 11V29H2Z"/><path fill="#293735" d="M8 13H24V29H8Z"/><path stroke="#9cb4ae" d="M9 17H23M9 21H23M9 25H23"/></svg>';if(type==='watchtower')return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 30l5-18m13 18l-5-18M9 25l14-9M9 16l14 9" fill="none" stroke="${color}" stroke-width="3"/><rect x="5" y="8" width="22" height="7" fill="${color}"/><rect x="11" y="3" width="10" height="6" fill="#ffedb0"/><path d="M3 3L8 6M29 3L24 6" stroke="#ffe8a1" stroke-width="2"/></svg>`;if(r.production){let art=type==='loom'?`<rect x='3' y='3' width='26' height='26' rx='2' fill='${color}'/><rect x='7' y='7' width='18' height='17' fill='#43533b'/><path d='M9 8V24M13 8V24M17 8V24M21 8V24' stroke='#d4dbab' stroke-width='2'/><path d='M6 15H26' stroke='#ac8553' stroke-width='4'/>`:type==='farm'?`<rect x="2" y="3" width="28" height="26" rx="2" fill="${color}"/><path d="M6 8H26M6 15H26M6 22H26" stroke="#59452d" stroke-width="4"/><path d="M8 8h16M8 15h16M8 22h16" stroke="#d9c46c" stroke-width="2"/>`:type==='drill'?`<rect x="4" y="23" width="24" height="6" fill="${color}"/><path d="M7 23V5h18v18" fill="none" stroke="${color}" stroke-width="4"/><path d="M16 8v16l-5-6h10l-10-6h10" fill="none" stroke="#b5c7c0" stroke-width="3"/>`:`<rect x="3" y="8" width="26" height="21" fill="${color}"/><path d="M3 12L16 3 29 12" fill="none" stroke="#586c5e" stroke-width="4"/><circle cx="19" cy="20" r="6" fill="#c2cdc6" stroke="#3d4b42" stroke-width="2"/><path d="M4 24h12" stroke="#8d5933" stroke-width="5"/>`;return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true">${art}</svg>`;}let art=type==='roast'?`<path d='M4 25V7M28 25V7M3 10H29' stroke='${color}' stroke-width='3'/><rect x='9' y='6' width='14' height='9' rx='3' fill='#b67845'/><path d='M8 27q-6-8 4-12 8 9-4 12M23 27q-6-8 4-12 8 9-4 12' fill='#ef9b43'/>`:type==='wire'?`<path d='M2 7v20M30 7v20' stroke='#8b9790' stroke-width='3'/><g fill='none' stroke='${color}' stroke-width='2'><ellipse cx='9' cy='17' rx='6' ry='10'/><ellipse cx='16' cy='17' rx='6' ry='10'/><ellipse cx='23' cy='17' rx='6' ry='10'/></g>`:type==='sandbag'?`<g fill='${color}' stroke='#6e644d'><rect x='2' y='5' width='13' height='10' rx='3'/><rect x='17' y='5' width='13' height='10' rx='3'/><rect x='2' y='17' width='13' height='10' rx='3'/><rect x='17' y='17' width='13' height='10' rx='3'/></g>`:type==='flameturret'?`<rect x='4' y='20' width='24' height='9' rx='2' fill='${color}'/><circle cx='14' cy='16' r='7' fill='#b66c35'/><path d='M17 14L27 8' stroke='#ed9c4e' stroke-width='5'/><path d='M27 2q8 5 2 12-8-2-2-12' fill='#ffd06e'/>`:type==='wall'?`<path d="M5 6h22v23H5z" fill="${color}"/><path d="M10 6v23M16 6v23M22 6v23M4 12h24M4 23h24" stroke="#443f2f" stroke-width="2"/>`:type==='gate'?`<path d="M4 5h24v24H4z" fill="${color}"/><path d="M16 6v23M6 8l20 19M26 8L6 27" stroke="#443f2f" stroke-width="2"/><circle cx="19" cy="18" r="2" fill="#e7d59c"/>`:type==='trap'?`<path d="M4 10h24v15H4z" fill="${color}"/><path d="M6 28L25 5M7 5l19 23" stroke="${color}" stroke-width="6"/><path d="M6 28L25 5M7 5l19 23" stroke="#414b40" stroke-width="2"/>`:type==='turret'?`<rect x="5" y="20" width="22" height="9" rx="2" fill="${color}"/><circle cx="15" cy="16" r="7" fill="${color}" stroke="#35473b" stroke-width="2"/><path d="M16 13l13-8 3 5-14 8" fill="#9aa9a2" stroke="#35473b" stroke-width="1.5"/>`:type==='fire'?'<path d="M6 26l20-7M6 19l20 7" stroke="#91633d" stroke-width="4"/><path d="M16 3c9 10 10 17 0 20C7 21 7 14 16 3z" fill="#df813b"/><path d="M16 11c5 6 4 10 0 11-5-1-5-5 0-11z" fill="#f6cf70"/>':(type==='bench'||stations.includes(type))?'<path d="M6 15v14M26 15v14" stroke="#886240" stroke-width="4"/><rect x="3" y="10" width="26" height="8" rx="2" fill="#b28b59"/><path d="M8 10V6h12v4" stroke="#b8c0b2" stroke-width="3"/>':'<path d="M2 15L16 3l14 12v14H2z" fill="#a99a72"/><path d="M11 29V17h10v12" fill="#43533b"/>';return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true">${art}</svg>`}
 function drawBuild(){
  const cat=buildCats.find(g=>g.id===buildCategory),list=$('buildList'),note=$('buildNote');
  const idle='Hover for materials and stats. Click to place. Click a built structure to upgrade it.';
  const rows=cat.types.map(type=>{
  const r=builds.find(a=>(a.type||a.id)===type&&!a.tier);
  const label=structureNames[buildCats[0].types.indexOf(type)],locked=!unlock(r),poor=!can(r.cost);
- const hp=Math.round(r.hp*(1+p.skills.build*.25)),a=isTurret(type)?towerPower(type,r.tier):null;
+ const hp=r.advanced?r.hp:Math.round(r.hp*(1+p.skills.build*.25)),a=isTurret(type)?towerPower(type,r.tier):null;
  const stats=a?(towerKeys.includes(type)?towerText(type,0):a.damage+(type==='flameturret'?' burn DPS':' damage')+' · '+a.range.toFixed(1)+' tiles · '+a.delay.toFixed(2)+'s'):r.desc||'';
- const cost=Object.entries(r.cost).map(([k,n])=>'<span class="'+(inv[k]<n?'missing':'')+'">'+n+' '+names[k]+'</span>').join(' · ');
+ const cost=Object.entries(r.cost).map(([k,n])=>'<span class="'+(inv[k]<n?'missing':'')+'">'+n+' '+itemLabel(k)+'</span>').join(' · ');
  const detail='<strong>'+label+'</strong> · '+shape(type).join('×')+' · '+hp+' HP · '+cost+'<br>'+(locked?lockReason(r)+' · ':'')+stats;
  return {r,detail,label,state:locked?'Locked':poor?'Need mats':'Build',blocked:locked||poor}
  });
@@ -761,7 +762,7 @@ function closePanel(){camera(1);collapsed=true;buildMode=null;target=null;hover=
 function selectTab(t){if(!started||paused||settingsOpen||dead)return;if(!collapsed&&tab===t){closePanel();return}if(tab==='build'&&t!=='build')camera(1);tab=t;if(t==='craft')quantity=1;if(t==='build')buildCategory='all';$('buildList').scrollTop=0;buildMode=null;target=null;hover=null;collapsed=false;keys.clear();touch.clear();syncPanel();message(t==='build'?'Select a structure, then click empty ground.':t==='skills'?'Spend skill points to unlock a branch.':'Select a recipe to craft.');c.focus()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));function togglePanel(){if(!started||paused||settingsOpen||dead)return;if(collapsed)selectTab(tab);else closePanel()}$('collapse').onclick=togglePanel;
 let turned=false;
-function shape(type){if(towerKeys.includes(type)&&type!=='rapid')return [2,2];
+function shape(type){if(tech[type])return [...tech[type].shape];if(towerKeys.includes(type)&&type!=='rapid')return [2,2];
  if(type==='warehouse')return [2,4];
  if(type==='roast')return [2,1];
  if(type==='bench'||stations.includes(type))return [1,2];
@@ -769,7 +770,7 @@ function shape(type){if(towerKeys.includes(type)&&type!=='rapid')return [2,2];
  return [1,1]
 }
 function sizeOf(b){
- if(!towerKeys.includes(b.type)&&b.turned===undefined&&!['warehouse','roast'].includes(b.type))return [1,1];
+ if(!tech[b.type]&&!towerKeys.includes(b.type)&&b.turned===undefined&&!['warehouse','roast'].includes(b.type))return [1,1];
  const pair=shape(b.type);return b.turned?pair.reverse():pair
 }
 function centerOf(b){let [w,h]=sizeOf(b);return {x:b.x+(w-1)/2,y:b.y+(h-1)/2}}
@@ -785,7 +786,7 @@ function rotatable(r){
 function blueprint(r,x,y){return {type:r?.type||r?.id,x,y,turned:turned&&rotatable(r)}}
 function placementTip(){
  const r=builds.find(a=>a.id===buildMode);
- return rotatable(r)?sizeOf(blueprint(r,0,0)).join(' x ')+' tiles | Scroll to rotate. Click to place. Right-click cancels.':'Click to place or select. Right-click cancels.'
+ if(['wall','wire','sandbag'].includes(r?.type))return 'Drag up to 100 tiles · Move to screen edge to pan · Esc cancels.';return rotatable(r)?sizeOf(blueprint(r,0,0)).join(' x ')+' tiles | Scroll to rotate. Click to place. Right-click cancels.':'Click to place or select. Right-click cancels.'
 }
 c.addEventListener('wheel',e=>{
  const r=builds.find(a=>a.id===buildMode);
@@ -793,12 +794,12 @@ c.addEventListener('wheel',e=>{
  e.preventDefault();turned=!turned;hover=pointer(e);message(placementTip())
 },{passive:false});
 function occupies(b,x,y,r=.7){return footprint(b).some(q=>Math.abs(q.x-x)<r&&Math.abs(q.y-y)<r)}
-function solid(x,y,z=false){if(x<.35||y<.35||x>W-.35||y>H-.35||blockedTerrain(x,y))return true;for(let yy=Math.floor(y)-1;yy<=Math.floor(y)+1;yy++)for(let xx=Math.floor(x)-1;xx<=Math.floor(x)+1;xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let o=resourceGrid.get(yy*W+xx);if(o&&(o.type==='tree'||o.type==='rock')&&Math.abs(o.x-x)<.45&&Math.abs(o.y-y)<.42)return true}return buildings.some(b=>occupies(b,x,y,.55)&&((b.turned!==undefined&&(b.type==='bench'||stations.includes(b.type)))||b.type==='town'||b.type==='pump'||b.type==='warehouse'||b.type==='watchtower'||b.type==='roast'||b.type==='wall'||b.type==='trap'||isTurret(b.type)||productionTypes.includes(b.type)||z&&b.type==='gate'))}function move(e,dx,dy,z=false){let oldX=e.x,oldY=e.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.19));for(let i=0;i<n;i++){if(!solid(e.x+dx/n,e.y,z))e.x+=dx/n;if(!solid(e.x,e.y+dy/n,z))e.y+=dy/n}return Math.abs(e.x-oldX)+Math.abs(e.y-oldY)>.0001}function upgradeTarget(r,x,y){return (r?.production||r?.upgradeable)&&r.tier>0&&dist(p,{x,y})<=BUILD_RANGE?buildings.find(b=>b.type===r.type&&b.tier===r.tier-1&&occupies(b,x,y)):null}
+function solid(x,y,z=false){if(x<.35||y<.35||x>W-.35||y>H-.35||blockedTerrain(x,y))return true;for(let yy=Math.floor(y)-1;yy<=Math.floor(y)+1;yy++)for(let xx=Math.floor(x)-1;xx<=Math.floor(x)+1;xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let o=resourceGrid.get(yy*W+xx);if(o&&(o.type==='tree'||o.type==='rock')&&Math.abs(o.x-x)<.45&&Math.abs(o.y-y)<.42)return true}return buildings.some(b=>occupies(b,x,y,.55)&&((b.turned!==undefined&&(b.type==='bench'||stations.includes(b.type)))||tech[b.type]||b.type==='town'||b.type==='pump'||b.type==='warehouse'||b.type==='watchtower'||b.type==='roast'||b.type==='wall'||b.type==='trap'||isTurret(b.type)||productionTypes.includes(b.type)||z&&b.type==='gate'))}function move(e,dx,dy,z=false){let oldX=e.x,oldY=e.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.19));for(let i=0;i<n;i++){if(!solid(e.x+dx/n,e.y,z))e.x+=dx/n;if(!solid(e.x,e.y+dy/n,z))e.y+=dy/n}return Math.abs(e.x-oldX)+Math.abs(e.y-oldY)>.0001}function upgradeTarget(r,x,y){return (r?.production||r?.upgradeable)&&r.tier>0&&dist(p,{x,y})<=BUILD_RANGE?buildings.find(b=>b.type===r.type&&b.tier===r.tier-1&&occupies(b,x,y)):null}
 function demolitionTarget(x,y){return dist(p,{x,y})<=5?buildings.find(b=>b.type!=='town'&&occupies(b,x,y)):null}
-function demolish(x,y){let b=demolitionTarget(x,y);if(!b){message('Select one of your buildings within five tiles.');return}buildings.splice(buildings.indexOf(b),1);let recovered=[];for(const [k,n] of Object.entries(b.invested||{})){let refund=Math.floor(n/2);refund=deposit(k,refund);if(refund){recovered.push(refund+' '+names[k])}}message('Structure removed'+(recovered.length?' · Recovered '+recovered.join(', '):'')+'.');refresh()}
-function validPlace(x,y){if(buildMode==='demolish')return !!demolitionTarget(x,y);let r=builds.find(a=>a.id===buildMode);if((r?.production||r?.upgradeable)&&r.tier>0)return !!upgradeTarget(r,x,y);return footprint(blueprint(r,x,y)).every(q=>q.x>=.5&&q.x<W&&q.y>=.5&&q.y<H&&!blockedTerrain(q.x,q.y)&&dist(p,q)<=BUILD_RANGE&&dist(p,q)>=.85&&!resourceGrid.has(Math.floor(q.y)*W+Math.floor(q.x))&&!buildings.some(b=>occupies(b,q.x,q.y))&&!zombies.some(z=>dist(z,q)<.7))}function place(x,y){let r=builds.find(a=>a.id===buildMode);x=Math.floor(x)+.5;y=Math.floor(y)+.5;if(buildMode==='demolish'){demolish(x,y);return}if(!r||!can(r.cost)||!unlock(r))return;if(!validPlace(x,y)){message((r.production||r.upgradeable)&&r.tier?'Select a matching previous-tier building within 55 tiles.':'Choose an empty tile within 55 tiles of you.');return}let old=upgradeTarget(r,x,y);pay(r.cost);let hp=r.hp*(1+p.skills.build*.25);if(old){applyTier(old,r,hp)}else buildings.push({...blueprint(r,x,y),tier:r.tier||0,hp,max:hp,cool:0,angle:0,productionClock:0,invested:{...r.cost}});xp(6);message((old?'Upgraded to ':'Built ')+r.title+'.');if(!can(r.cost)||((r.production||r.upgradeable)&&r.tier&&!buildings.some(b=>b.type===r.type&&b.tier===r.tier-1)))buildMode=null;refresh()}
+function demolish(x,y){let b=demolitionTarget(x,y);if(!b){message('Select one of your buildings within five tiles.');return}buildings.splice(buildings.indexOf(b),1);invalidate();let recovered=[];for(const [k,n] of Object.entries(b.invested||{})){let refund=Math.floor(n/2);refund=deposit(k,refund);if(refund){recovered.push(refund+' '+names[k])}}message('Structure removed'+(recovered.length?' · Recovered '+recovered.join(', '):'')+'.');refresh()}
+function validPlace(x,y){if(buildMode==='demolish')return !!demolitionTarget(x,y);let r=builds.find(a=>a.id===buildMode);if((r?.production||r?.upgradeable)&&r.tier>0)return !!upgradeTarget(r,x,y);return footprint(blueprint(r,x,y)).every(q=>q.x>=.5&&q.x<W&&q.y>=.5&&q.y<H&&!blockedTerrain(q.x,q.y)&&(lineReach||dist(p,q)<=BUILD_RANGE)&&dist(p,q)>=.85&&!resourceGrid.has(Math.floor(q.y)*W+Math.floor(q.x))&&!buildings.some(b=>occupies(b,q.x,q.y))&&!zombies.some(z=>dist(z,q)<.7))}function place(x,y){let r=builds.find(a=>a.id===buildMode);x=Math.floor(x)+.5;y=Math.floor(y)+.5;if(buildMode==='demolish'){demolish(x,y);return}if(!r||!can(r.cost)||!unlock(r))return;if(!validPlace(x,y)){message((r.production||r.upgradeable)&&r.tier?'Select a matching previous-tier building within 55 tiles.':'Choose an empty tile within 55 tiles of you.');return}let old=upgradeTarget(r,x,y);pay(r.cost);let hp=r.advanced?r.hp:r.hp*(1+p.skills.build*.25);if(old){applyTier(old,r,hp)}else buildings.push({...blueprint(r,x,y),tier:r.tier||0,hp,max:hp,cool:0,angle:0,productionClock:0,invested:{...r.cost}});if(r.advanced)beginSite(buildings.at(-1),r,true);invalidate();xp(6);message((r.advanced?'Started ':old?'Upgraded to ':'Built ')+r.title+'.');if(!can(r.cost)||((r.production||r.upgradeable)&&r.tier&&!buildings.some(b=>b.type===r.type&&b.tier===r.tier-1)))buildMode=null;refresh()}
 function gather(){if(!started||frozen()||dead||p.gcool>0)return;if(nearby().length&&hasLootRoom()){p.gcool=.35;takeNearby();return}const wreck=nearbyWreck();if(wreck){if(loadSize()>=packLimit()&&!scrapRoom()){message('Backpack full.');return}salvage(wreck);return}let o=closestResource();p.gcool=.35;if(!o){message('Move closer to a resource.');return}let tier=o.tier||0;if(o.type!=='bush'&&p.kit<tier){message('Requires '+kits[tier].name+' toolkit to harvest '+nodeNames[o.type][tier]+'.');return}let k=o.type==='tree'?'wood':o.type==='rock'?'stone':o.type==='bush'?'food':'scrap',kit=kits[p.kit],n=(o.type==='bush'?2:kit.yield+(o.type==='scrap'?1:0)+tier)+p.skills.gather;p.gcool=o.type==='bush'?.35:kit.delay;let batch={[k]:n};if(o.type==='bush')batch.fiber=1;else if(tier&&o.type!=='tree')batch[metals[tier-1]]=1+Math.floor((p.kit-tier)/2);if(o.type==='rock'&&scrapRoom()>0&&loadSize()<packLimit()&&rand()<.04*(tier+1))batch.scrap=1;
-const receipt=harvestBatch(batch);if(!receipt){message(k==='scrap'?'Scrap storage full.':'No room for this harvest.');return}o.hp--;if(!o.hp){objects.splice(objects.indexOf(o),1);resourceGrid.delete(Math.floor(o.y)*W+Math.floor(o.x));miniDirty=true}for(let i=0;i<6;i++)particles.push({x:o.x,y:o.y,vx:(rand()-.5)*3,vy:(rand()-.5)*3,life:.5,color:tier?tiers[tier].color:colors[k]});xp(5+tier);message(receipt);refresh()}
+const receipt=harvestBatch(batch);if(!receipt){message(k==='scrap'?'Scrap storage full.':'No room for this harvest.');return}o.hp--;if(!o.hp){objects.splice(objects.indexOf(o),1);resourceGrid.delete(Math.floor(o.y)*W+Math.floor(o.x));miniDirty=true;invalidate()}for(let i=0;i<6;i++)particles.push({x:o.x,y:o.y,vx:(rand()-.5)*3,vy:(rand()-.5)*3,life:.5,color:tier?tiers[tier].color:colors[k]});xp(5+tier);message(receipt);refresh()}
 function baseFood(){return inv}function eat(){if(!started||frozen()||dead)return;consume(nearTown()&&!p.pack.bread&&!p.pack.pie?baseFood():p.pack)}function consume(inv,choice){let usePie=choice?choice==='pie':inv.pie>0&&(!(p.pieTime>0)||(!inv.bread&&p.food<98));if(usePie){let fresh=!(p.pieTime>0);inv.pie--;p.pieTime=PIE_DURATION;p.food=Math.min(100,p.food+65);if(fresh)p.hp=Math.min(maxHealth(),p.hp+PIE_MAX_HP);message('Ate berry pie. +25 max HP and +2 HP/s for 120s.');}else if(inv.bread>0&&p.food<98){inv.bread--;p.food=Math.min(100,p.food+55);message('Ate bread.')}else{message(p.food>=98&&(inv.bread||inv.pie)?'Already well fed.':'Take bread or pie from the Town Center before traveling.');return}refresh()}
 function clearShot(z,origin=p,source=null){let d=dist(z,origin),n=Math.ceil(d*5);for(let i=1;i<n;i++){let x=origin.x+(z.x-origin.x)*i/n,y=origin.y+(z.y-origin.y)*i/n;if(source&&occupies(source,x,y,.55))continue;if(origin!==p&&Math.hypot(x-origin.x,y-origin.y)<.8)continue;if(origin!==p&&tile(x,y)?.kind==='water')continue;if(solid(x,y,true))return false}return true}
 let cursor=null,aimAngle=0,aimTime=0;
@@ -816,9 +817,9 @@ function attack(){
  const ux=Math.cos(aimAngle),uy=Math.sin(aimAngle),threshold=Math.cos(half);
  function inArc(z){return (z.x-p.x)*ux+(z.y-p.y)*uy>threshold*dist(z,p)}
  p.cool=w.delay;attackFx=w.ranged?0:.18;let hits=zombies.filter(z=>dist(z,p)<w.range&&inArc(z)&&(!w.ranged||clearShot(z))).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,w.hits);if(w.burning){if(!hits.length)return;if(inv.fuel<1){message('Out of fuel. Craft more at a fuel workbench.');return}inv.fuel--;for(let z of hits){ignite(z,w.damage+p.skills.combat*11);shots.push({x:p.x,y:p.y,tx:z.x,ty:z.y,life:.28,color:'#ffad43',flame:true});}refresh();return}for(let z of hits){if(w.ranged){shots.push({x:p.x,y:p.y,tx:z.x,ty:z.y,life:.14,color:'#f4d69d'});}damageZombie(z,w.damage+p.skills.combat*11);if(!w.ranged){let d=dist(z,p)||1;move(z,(z.x-p.x)/d*.4,(z.y-p.y)/d*.4,true)}defeatZombie(z)}refresh()}
-function protectedSpawn(x,y){return buildings.some(b=>{let r=lightRadius(b.type,b.tier);return r>0&&b.hp>0&&dist(centerOf(b),{x,y})<=r})}
+function protectedSpawn(x,y){return buildings.some(b=>{let r=actualLight(b);return r>0&&b.hp>0&&dist(centerOf(b),{x,y})<=r})}
 function spawn(){
- if(zombies.length>=Math.min(W*H,Math.floor(45*zombieMultiplier()+1e-9)))return;
+ if(zombies.reduce((a,z)=>a+(!z.wave&&!z.boss?1:0),0)>=Math.min(W*H,Math.floor(45*zombieMultiplier()+1e-9)))return;
  const raid=rand()<.8,goal=raid?town():p;
  for(let i=0;i<80;i++){
  let x=Math.floor(rand()*W)+.5,y=Math.floor(rand()*H)+.5;
@@ -828,14 +829,14 @@ function spawn(){
  }}
 function camera(f){let tx=W*T<=vw?(W*T-vw)/2:clamp(p.x*T-vw/2,0,W*T-vw),ty=H*T<=vh?(H*T-vh)/2:clamp(p.y*T-vh/2,0,H*T-vh);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f}function down(a){return keys.has(binds[a])||touch.has(a)}
 const townDefense=[6,8,10,12,14].map(damage=>({damage,range:3.5,delay:1.8}));
-function updateTurrets(dt){shots=shots.filter(s=>(s.life-=dt)>0);for(const b of buildings){const home=b.type==='town';if(!home&&!isTurret(b.type))continue;b.cool=Math.max(0,(b.cool??0)-dt);if(towerKeys.includes(b.type)){towerFire(b);continue}const flame=b.type==='flameturret',a=home?townDefense[b.tier]:(flame?flameTurretPower:turretPower)(b.tier,p.skills.ballistics);if(flame){if(b.cool>0||inv.fuel<1)continue;let targets=zombies.filter(z=>dist(b,z)<=a.range&&clearShot(z,b)).sort((x,y)=>dist(b,x)-dist(b,y)).slice(0,3);if(!targets.length)continue;inv.fuel--;b.cool=a.delay;b.angle=Math.atan2(targets[0].y-b.y,targets[0].x-b.x);for(let z of targets){ignite(z,a.damage);shots.push({x:b.x,y:b.y,tx:z.x,ty:z.y,life:.28,color:'#ffad43',flame:true})}continue}let z=null,best=a.range;for(const e of zombies){let d=dist(b,e);if(d<=best){z=e;best=d}}if(!z)continue;b.angle=Math.atan2(z.y-b.y,z.x-b.x);if(b.cool>0)continue;b.cool=a.delay;shots.push({x:b.x,y:b.y,tx:z.x,ty:z.y,life:.14,color:home?'#ffc769':b.tier?tiers[b.tier].color:'#efe1b3'});damageZombie(z,a.damage);defeatZombie(z)}}
+function updateTurrets(dt){if(navDirty)navBuild();indexZombies();shots=shots.filter(s=>(s.life-=dt)>0);for(const b of buildings){const home=b.type==='town';if(!home&&!isTurret(b.type))continue;b.cool=Math.max(0,(b.cool??0)-dt*powerFactor(b));if(b.cool>0)continue;if(towerKeys.includes(b.type)){towerFire(b);continue}const flame=b.type==='flameturret',a=home?townDefense[b.tier]:(flame?flameTurretPower:turretPower)(b.tier,p.skills.ballistics);if(flame){if(b.cool>0||inv.fuel<1)continue;let targets=localTargets(b,a.range).filter(z=>dist(b,z)<=a.range&&defensiveSight(z,b,b)).sort((x,y)=>dist(b,x)-dist(b,y)).slice(0,3);if(!targets.length)continue;inv.fuel--;b.cool=a.delay;b.angle=Math.atan2(targets[0].y-b.y,targets[0].x-b.x);for(let z of targets){ignite(z,a.damage);shots.push({x:b.x,y:b.y,tx:z.x,ty:z.y,life:.28,color:'#ffad43',flame:true})}continue}let z=null,best=a.range;for(const e of localTargets(b,a.range)){let d=dist(b,e);if(d<=best&&(home||defensiveSight(e,b,b))){z=e;best=d}}if(!z)continue;b.angle=Math.atan2(z.y-b.y,z.x-b.x);if(b.cool>0)continue;b.cool=a.delay;shots.push({x:b.x,y:b.y,tx:z.x,ty:z.y,life:.14,color:home?'#ffc769':b.tier?tiers[b.tier].color:'#efe1b3'});damageZombie(z,a.damage);defeatZombie(z)}}
 function updateProduction(dt){
  const limit=capacity();
  for(const b of buildings){
  if(!productionTypes.includes(b.type))continue;
  const interval=productionTime[b.tier],output=productionOutput(b.type,b.tier);
  if(Object.keys(output).every(k=>inv[k]>=limit)){b.productionClock=0;continue}
- b.productionClock=(b.productionClock||0)+dt;
+ b.productionClock=(b.productionClock||0)+dt*powerFactor(b);
  while(b.productionClock>=interval){
  b.productionClock-=interval;
  if(b.type==='drill')b.stoneCycles=((b.stoneCycles||0)+1)%10;
@@ -845,18 +846,18 @@ function updateProduction(dt){
  }
 }
 function fallTown(){town().hp=0;dead=paused=true;buildMode=target=null;keys.clear();touch.clear();refresh();showMenu('TOWN CENTER LOST','Your base fell after '+nights+' nights. You defeated '+p.kills+' zombies.',false)}
-function update(dt){elapsed+=dt;
+function update(dt){elapsed+=dt;upkeep(dt);events(dt);
  const tc=town(),safe=tc&&dist(p,tc)<=lightRadius('town',tc.tier),bonus=safe?(tc.tier+1)*dt/2:0;
  if(bonus){p.hp=Math.min(maxHealth(),p.hp+bonus);p.thirst=Math.min(100,p.thirst+bonus);p.food=Math.min(100,p.food+bonus)}
  piles=piles.filter(q=>elapsed-q.dropped<30);
-updateProduction(dt);p.cool=Math.max(0,p.cool-dt);p.gcool=Math.max(0,p.gcool-dt);p.hit=Math.max(0,p.hit-dt);attackFx=Math.max(0,attackFx-dt);aimTime=Math.max(0,aimTime-dt);for(const k in gainFx){if(gainFx[k].t>0){gainFx[k].t=Math.max(0,gainFx[k].t-dt);if(!gainFx[k].t)gainFx[k].amt=0}}let dx=Number(down('right'))-Number(down('left')),dy=Number(down('down'))-Number(down('up'));if(dx||dy){let l=Math.hypot(dx,dy),s=(4.4+p.skills.speed*.55)*dt;if(dx&&aimTime<=0)p.face=Math.sign(dx);if(!move(p,dx/l*s,dy/l*s))target=null}if(down('gather'))gather();if(down('attack'))attack();let prevWater=p.thirst;p.thirst=Math.max(0,p.thirst-dt*(mode==='hard'?.43:mode==='easy'?.15:.28)/(1+p.skills.speed*.22));if(prevWater>20&&p.thirst<=20)message('Low water. Press '+keyName(binds.drink)+' to drink or refill by the shore, pump or Town Center.');if(!p.thirst){p.hp-=dt*1.4;if(prevWater)message('Dehydrated! Drink now.')}p.food=Math.max(0,p.food-dt*(mode==='hard'?.36:mode==='easy'?.12:.23)/(1+p.skills.speed*.22));p.food=Math.min(100,p.food+dt*hungerRegen());if(!p.food)p.hp-=dt*1.4;if(p.thirst>0&&p.food>35)p.hp=Math.min(maxHealth(),p.hp+dt*shelterRegen());if(p.pieTime>0){let tick=Math.min(dt,p.pieTime);p.hp=Math.min(maxHealth(),p.hp+tick*pieRegen());p.pieTime=Math.max(0,p.pieTime-dt);p.hp=Math.min(p.hp,maxHealth())}if(night()&&!nightBefore){message('Nightfall — the horde is coming.');const wave=(mode==='hard'?7:mode==='easy'?2:4)*zombieMultiplier();for(let i=0,n=Math.floor(wave)+(rand()<wave%1?1:0);i<n;i++)spawn()}if(!night()&&nightBefore){nights++;xp(45);message('Dawn! Night '+nights+' survived.')}nightBefore=night();spawnTime+=dt;const interval=(night()?(mode==='hard'?2.8:mode==='easy'?7:4.5):20)/zombieMultiplier();while(spawnTime>=interval){spawnTime-=interval;spawn()}updateTurrets(dt);updateBurns(dt);const home=town(),litTowers=night()?buildings.filter(b=>b.type==='watchtower'):[];for(let z of [...zombies]){if(z.shock>0)z.shock=Math.max(0,z.shock-dt);z.cool-=dt;z.hit=Math.max(0,z.hit-dt);let playerDistance=dist(z,p),goal=p;
- if(z.raid&&playerDistance>2.5)goal=home;
- let wire=buildings.find(b=>b.type==='wire'&&occupies(b,z.x,z.y,.5)),sand=buildings.find(b=>b.type==='sandbag'&&occupies(b,z.x,z.y,.5));if(wire){damageZombie(z,8*dt);wire.hp-=dt;if(wire.hp<=0)buildings.splice(buildings.indexOf(wire),1);if(defeatZombie(z))continue}if(sand){sand.hp-=dt*.5;if(sand.hp<=0)buildings.splice(buildings.indexOf(sand),1)}let stats=zombieStats(z),d=dist(z,goal),speed=(night()?1.5:.8)*(mode==='hard'?1.25:mode==='easy'?.75:1)*stats.speed*dt*(wire?.5:sand?.65:1)*(1-Math.max(z.shock>0?.3:0,lightSlow(z,litTowers)));
- if(d<.85){if(z.cool<=0){if(goal===p){hurtPlayer((mode==='hard'?12:mode==='easy'?4:7)*stats.damage);z.cool=.9}else if(buildings.includes(goal)){goal.hp-=(mode==='hard'?12:7)*stats.damage;z.cool=.8;if(goal.hp<=0){fallTown();return}}}continue}
- let waypoint=chasePoint(z,goal),len=dist(z,waypoint)||1,dx=(waypoint.x-z.x)/len*Math.min(speed,len),dy=(waypoint.y-z.y)/len*Math.min(speed,len);
- let barrier=buildings.find(b=>['town','warehouse','wall','trap','gate','turret','flameturret',...towerKeys,'fire','bench','bed','roast','watchtower','pump',...stations,...productionTypes].includes(b.type)&&occupies(b,z.x+dx,z.y+dy,.68));
- if(barrier){if(z.cool<=0){barrier.hp-=(mode==='hard'?12:7)*stats.damage;z.cool=.8;if(barrier.hp<=0){if(barrier===home){fallTown();return}buildings.splice(buildings.indexOf(barrier),1);message('A structure was destroyed!')}}}else if(!move(z,dx,dy,true))move(z,-dy,dx,true)
-}p.hp=clamp(p.hp,0,maxHealth());particles=particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;return a.life>0});camera(Math.min(1,dt*9));if(noticeTime>0&&(noticeTime-=dt)<=0)$('notice').textContent=buildMode?placementTip():night()?'Survive until dawn.':'Gather, craft and expand your camp.';uiTime+=dt;if(uiTime>.25){uiTime=0;refresh()}if(p.hp<=0){dead=true;paused=true;refresh();showMenu('FALLEN',`You survived ${nights} night(s) and defeated ${p.kills} zombies.`,false)}}
+updateProduction(dt);p.cool=Math.max(0,p.cool-dt);p.gcool=Math.max(0,p.gcool-dt);p.hit=Math.max(0,p.hit-dt);attackFx=Math.max(0,attackFx-dt);aimTime=Math.max(0,aimTime-dt);for(const k in gainFx){if(gainFx[k].t>0){gainFx[k].t=Math.max(0,gainFx[k].t-dt);if(!gainFx[k].t)gainFx[k].amt=0}}let dx=Number(down('right'))-Number(down('left')),dy=Number(down('down'))-Number(down('up'));if(dx||dy){let l=Math.hypot(dx,dy),s=(4.4+p.skills.speed*.55)*dt;if(dx&&aimTime<=0)p.face=Math.sign(dx);if(!move(p,dx/l*s,dy/l*s))target=null}if(down('gather'))gather();if(down('attack'))attack();let prevWater=p.thirst;p.thirst=Math.max(0,p.thirst-dt*(mode==='hard'?.43:mode==='easy'?.15:.28)/(1+p.skills.speed*.22));if(prevWater>20&&p.thirst<=20)message('Low water. Press '+keyName(binds.drink)+' to drink or refill by the shore, pump or Town Center.');if(!p.thirst){p.hp-=dt*1.4;if(prevWater)message('Dehydrated! Drink now.')}p.food=Math.max(0,p.food-dt*(mode==='hard'?.36:mode==='easy'?.12:.23)/(1+p.skills.speed*.22));p.food=Math.min(100,p.food+dt*hungerRegen());if(!p.food)p.hp-=dt*1.4;if(p.thirst>0&&p.food>35)p.hp=Math.min(maxHealth(),p.hp+dt*shelterRegen());if(p.pieTime>0){let tick=Math.min(dt,p.pieTime);p.hp=Math.min(maxHealth(),p.hp+tick*pieRegen());p.pieTime=Math.max(0,p.pieTime-dt);p.hp=Math.min(p.hp,maxHealth())}if(night()&&!nightBefore){if(!Object.keys(challenge.waves).length)message('Nightfall — stay alert.');const wave=(mode==='hard'?7:mode==='easy'?2:4)*zombieMultiplier();for(let i=0,n=Math.floor(wave)+(rand()<wave%1?1:0);i<n;i++)spawn()}if(!night()&&nightBefore){nights++;xp(45);message('Dawn! Night '+nights+' survived.')}nightBefore=night();spawnTime+=dt;const interval=(night()?(mode==='hard'?2.8:mode==='easy'?7:4.5):20)/zombieMultiplier();while(spawnTime>=interval){spawnTime-=interval;spawn()}updateTurrets(dt);updateBurns(dt);runAI(dt);if(dead)return;
+
+
+
+
+
+
+p.hp=clamp(p.hp,0,maxHealth());particles=particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;return a.life>0});if(dragLine)panLine(dt);else camera(Math.min(1,dt*9));if(noticeTime>0&&(noticeTime-=dt)<=0)$('notice').textContent=buildMode?placementTip():night()?'Survive until dawn.':'Gather, craft and expand your camp.';uiTime+=dt;if(uiTime>.25){uiTime=0;refresh()}if(p.hp<=0){dead=true;paused=true;refresh();showMenu('FALLEN',`You survived ${nights} night(s) and defeated ${p.kills} zombies.`,false)}}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}function ell(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}function sprite(o){let x=o.x*T-cam.x,y=o.y*T-cam.y;ell(x,y+7,15,5,'#14251666');if(o.type==='tree'){rect(x-4,y-16,8,29,'#5c422d');rect(x-1,y-16,4,25,'#92704a');rect(x-17,y-37,34,28,'#294e36');rect(x-12,y-46,24,39,'#345b3a');rect(x-21,y-31,40,18,'#325a38');rect(x-13,y-39,24,13,'#4c7541');rect(x-17,y-27,17,9,'#5d8549');rect(x+7,y-20,11,11,'#24462e')}else if(o.type==='rock'){rect(x-15,y-9,30,17,'#606b65');rect(x-9,y-16,20,9,'#929c8f');rect(x-13,y-7,9,12,'#a2aa98');rect(x+5,y-5,9,13,'#495650')}else if(o.type==='bush'){rect(x-16,y-11,32,16,'#365f36');rect(x-11,y-17,22,16,'#668847');rect(x-14,y-5,6,6,'#a7495e');rect(x+4,y-12,5,5,'#e48a8e');rect(x+8,y,5,5,'#d2697e');rect(x-4,y-12,4,5,'#cc5367')}else{rect(x-16,y-7,32,13,'#5e5a50');rect(x-12,y-12,12,13,'#999d95');rect(x+3,y-8,11,15,'#af7b4b');rect(x-8,y-13,7,4,'#ccd1bc');rect(x+8,y-4,8,4,'#535d60')}let tier=o.tier||0;if(tier){let col=tiers[tier].color;if(o.type==='tree'){rect(x-13,y-39,24,5,col);rect(x-17,y-27,13,5,col)}else{rect(x-8,y-13,6,5,col);rect(x+5,y-6,7,5,col);rect(x-12,y+1,5,4,col)}for(let i=0;i<tier;i++)rect(x-tier*3+i*6,y+13,4,3,col)}}
 function towerArt(b){
  const o=centerOf(b),d=defenses[b.type],col=d.color,trim=tiers[b.tier].color;
@@ -886,7 +887,7 @@ function towerArt(b){
  if(b.hp<b.max){rect(-r,-r-15,2*r,4,'#221913');rect(-r,-r-15,2*r*b.hp/b.max,4,'#a4bc74')}
  ctx.restore()
 }
-function building(b){
+function building(b){if(tech[b.type])return drawTech(b);
 if(b.type==='roast'){
  const o=centerOf(b),x=o.x*T-cam.x,y=o.y*T-cam.y;
  ctx.save();ctx.translate(x,y);if(b.turned)ctx.rotate(Math.PI/2);
@@ -953,50 +954,50 @@ function person(a,z=false){if(z){drawZombie(a);return}let x=a.x*T-cam.x,y=a.y*T-
  if(k==='sniper')rect(4,-8,10,3,'#252c32');if(k==='rifle')rect(7,0,5,6,'#394246');if(k==='shotgun')rect(7,-1,8,4,'#bd8052');if(k==='flame'){rect(0,-7,12,6,'#a54323');ell(len,0,3,4,'#ffb653')}
  }else if(k!=='unarmed'){rect(-4,-2,24,4,'#905835');if(k==='sword'){rect(3,-6,2,12,'#ce9752');rect(5,-2,21,3,w.color);rect(22,-3,6,2,'#fff5db')}else if(k==='axe'){rect(13,-7,9,13,w.color);rect(16,-8,7,2,'#e5d3b3')}else{rect(7,-3,15,6,w.color);rect(9,-3,2,6,'#ded69e')}}
  ctx.restore();if(p.lampOn){let lx=x-14*p.face;rect(lx-3,y-6,6,11,'#643c24');rect(lx-2,y-5,4,7,'#ffdb72');rect(lx-4,y-7,8,2,'#ddac63');rect(lx-4,y+3,8,2,'#cb904b');ell(lx,y-2,2,2,'#fff7ca')}}if(z&&a.hp<a.max){rect(x-13,y-36,26,4,'#292420');rect(x-13,y-36,26*a.hp/a.max,4,'#b66c52')}}
-function drawZombie(a){if(a.shock>0)ell(a.x*T-cam.x,a.y*T-cam.y+10,14,6,'#be93ff9c');
+function drawZombie(a){if(zombies.length>=1000&&a.kind==='normal'&&!a.boss&&a.hp===a.max&&!a.burnLeft&&!a.shock&&!a.hit)return crowdSprite(a);if(a.boss)return drawBoss(a);if(a.shock>0)ell(a.x*T-cam.x,a.y*T-cam.y+10,14,6,'#be93ff9c');
  const t=zombieStats(a),kind=a.kind||'normal',x=a.x*T-cam.x,y=a.y*T-cam.y,scale=kind==='tank'?1.4:kind==='elite'?1.15:kind==='runner'?.85:1,bob=Math.sin(elapsed*6*t.speed+(a.phase||0))*2;
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ ctx.save();ctx.translate(x,y-(a.climb?Math.sin(a.climb.left*Math.PI/3)*21:0));ctx.scale(scale,scale);
  ell(0,10,12,5,'#0c180f88');rect(-8,3,7,11+bob,'#303c3e');rect(1,3,7,11-bob,'#303c3e');rect(-11,-12,22,17,a.hit>0?'#eac7ab':t.body);rect(-15,-9,5,12,t.color);rect(9,-9,5,12,t.color);rect(-8,-27,16,16,t.color);rect(-8,-29,16,7,kind==='elite'?'#45535f':'#43533b');rect(-5,-20,4,3,'#e7d9a5');rect(3,-20,4,3,'#e7d9a5');
- if(kind==='elite'){rect(-13,-13,26,5,'#b1bcc3');rect(-9,-7,18,10,'#8795a1');rect(-8,-29,16,4,'#bec7cc');rect(-13,-10,5,8,'#677782');rect(8,-10,5,8,'#677782')}
+ if(kind==='elite'){rect(-13,-13,26,5,'#b1bcc3');rect(-9,-7,18,10,'#8795a1');rect(-8,-29,16,4,'#bec7cc');rect(-13,-10,5,8,'#677782');rect(8,-10,5,8,'#677782')}if(kind==='climber'){for(const s of [-1,1]){let h=-24+s*Math.sin(elapsed*12)*6;rect(s*13,h,4,-h,'#e3b664');rect(s*13-2,h,8,4,'#eef3d8')}rect(-8,-22,16,4,'#eac456')}
  if(kind==='brute'){rect(-18,-10,8,15,'#a65783');rect(10,-10,8,15,'#a65783')}
  if(kind==='runner'){rect(-7,6,4,8,'#b4a3d6');rect(3,6,4,8,'#b4a3d6')}
  if(a.burnLeft>0){for(let j=0;j<3;j++){let xx=-11+j*9,yy=-8-Math.sin(elapsed*13+j)*6;rect(xx,yy,5,11,'#ed8037');rect(xx+1,yy+5,3,6,'#ffda70')}}if(kind!=='normal'){ctx.fillStyle=t.color;ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText(t.name.replace('Special · ',''),0,-43)}
  if(a.hp<a.max||kind!=='normal'){rect(-13,-36,26,4,'#292420');rect(-13,-36,26*clamp(a.hp/a.max,0,1),4,t.color)}ctx.restore();
 }
-function mini(){let w=154,h=114;mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,0,0,w,h);if(miniDirty||!miniResource){miniResource=document.createElement('canvas');miniResource.width=w;miniResource.height=h;let r=miniResource.getContext('2d');for(let o of objects){if(o.tier&&o.type!=='tree'){r.fillStyle=tiers[o.tier].color;r.fillRect(o.x/W*w,o.y/H*h,1,1)}}miniDirty=false}mc.drawImage(miniResource,0,0);for(let b of buildings){mc.fillStyle=defenses[b.type]?.color??(isTurret(b.type)?(b.type==='flameturret'?'#ff9c48':'#9bd5db'):productionTypes.includes(b.type)?'#8ed58c':'#c6aa63');mc.fillRect(b.x/W*w,b.y/H*h,2,2)}let tc=town();if(tc){mc.fillStyle='#ffcc65';mc.fillRect(tc.x/W*w-4,tc.y/H*h-4,8,8);mc.fillStyle='#28433b';mc.fillRect(tc.x/W*w-2,tc.y/H*h-2,4,4)}for(let z of zombies){mc.fillStyle=z.kind&&z.kind!=='normal'?zombieStats(z).color:'#c46c5a';mc.fillRect(z.x/W*w,z.y/H*h,2,2)}mc.fillStyle='#f8e9b2';mc.fillRect(p.x/W*w-2,p.y/H*h-2,4,4);mc.strokeStyle='#eee8c76b';mc.strokeRect(cam.x/T/W*w,cam.y/T/H*h,vw/T/W*w,vh/T/H*h)}
+function mini(){let w=154,h=114;mc.imageSmoothingEnabled=false;mc.drawImage(miniTerrain,0,0,w,h);if(miniDirty||!miniResource){miniResource=document.createElement('canvas');miniResource.width=w;miniResource.height=h;let r=miniResource.getContext('2d');for(let o of objects){if(o.tier&&o.type!=='tree'){r.fillStyle=tiers[o.tier].color;r.fillRect(o.x/W*w,o.y/H*h,1,1)}}miniDirty=false}mc.drawImage(miniResource,0,0);for(let b of buildings){mc.fillStyle=defenses[b.type]?.color??(isTurret(b.type)?(b.type==='flameturret'?'#ff9c48':'#9bd5db'):productionTypes.includes(b.type)?'#8ed58c':'#c6aa63');mc.fillRect(b.x/W*w,b.y/H*h,2,2)}let tc=town();if(tc){mc.fillStyle='#ffcc65';mc.fillRect(tc.x/W*w-4,tc.y/H*h-4,8,8);mc.fillStyle='#28433b';mc.fillRect(tc.x/W*w-2,tc.y/H*h-2,4,4)}radarMarkers(w,h);mc.fillStyle='#f8e9b2';mc.fillRect(p.x/W*w-2,p.y/H*h-2,4,4);mc.strokeStyle='#eee8c76b';mc.strokeRect(cam.x/T/W*w,cam.y/T/H*h,vw/T/W*w,vh/T/H*h)}
 function landmarkArt(o){let x=o.left*T-cam.x,y=o.top*T-cam.y,w=o.w*T,h=o.h*T;rect(x+2,y+3,w-4,h-3,'#27362b');if(o.type==='ruin'){rect(x+4,y+4,w-8,h-8,'#68665b');rect(x+9,y+9,w-18,h-18,'#4a4941');for(let i=0;i<o.w;i++){let bx=x+i*T;rect(bx+2,y-8,T-3,20,i%2?'#969182':'#b1a896');rect(bx+5,y+3,T-7,3,'#57554d');if(i!==1)rect(bx+1,y+h-12,T-2,10,'#8d8677')}for(let i=0;i<o.h;i++){rect(x+1,y+i*T,10,T-1,'#a29a89');if(i!==1)rect(x+w-11,y+i*T,10,T-1,'#807a6c')}for(let i=0;i<6;i++){let a=x+15+(i*17)%(w-27),b=y+18+(i*23)%(h-28);rect(a,b,12,7,'#a09a89');rect(a+3,b-3,7,4,'#c0b6a1')}if(o.variant===1){rect(x+12,y+15,w-25,14,'#775c48');rect(x+16,y+20,w-34,4,'#a67b58')}}else{let cy=y+h/2;rect(x+3,y+3,w-6,h-6,'#252b25');rect(x+7,y+6,w-14,h-12,'#666d47');for(let i=0;i<4;i++){rect(x+5+i*(w-10)/4,y+1,9,7,'#333a2e');rect(x+5+i*(w-10)/4,y+h-8,9,7,'#333a2e')}rect(x+9,y+8,w*.45,h-16,'#858b58');rect(x+w*.57,y+8,w*.26,h-16,'#454d38');rect(x+w*.59,y+9,5,h-18,'#9aa18b');rect(x+10,cy-3,w*.28,6,'#46523a');rect(x+w-9,y+8,4,5,'#a5915e');rect(x+w-9,y+h-13,4,5,'#a5915e');if(o.variant===2){rect(x+13,cy-7,15,14,'#737d54');rect(x+17,cy-4,7,8,'#434b35')}}}
 const lightLayer=document.createElement('canvas'),lc=lightLayer.getContext('2d');
 function lightRadius(type,tier){if(type==='town')return 5+2*tier;
  if(type==='watchtower')return WATCH_RADIUS[tier];
- return ['blast','ballistic','arc','flametower'].includes(type)?3+tier:0
+ return ['blast','ballistic','arc','flametower'].includes(type)?WATCH_RADIUS[tier]*.6:0
 }
 function nightOverlay(dark){
  const d=c.width/vw;if(lightLayer.width!==c.width||lightLayer.height!==c.height){lightLayer.width=c.width;lightLayer.height=c.height}lc.setTransform(d,0,0,d,0,0);lc.globalCompositeOperation='source-over';lc.clearRect(0,0,vw,vh);lc.fillStyle=`rgba(13,24,53,${dark})`;lc.fillRect(0,0,vw,vh);
- if(night()){lc.globalCompositeOperation='destination-out';for(const b of buildings){const r=lightRadius(b.type,b.tier)*T;if(!r||b.hp<=0)continue;const o=centerOf(b),x=o.x*T-cam.x,y=o.y*T-cam.y;if(x+r<0||x-r>vw||y+r<0||y-r>vh)continue;const g=lc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.80,'rgba(0,0,0,.98)');g.addColorStop(1,'rgba(0,0,0,0)');lc.fillStyle=g;lc.fillRect(x-r,y-r,2*r,2*r)}if(p.lampOn)castLamp();lc.globalCompositeOperation='source-over'}ctx.drawImage(lightLayer,0,0,vw,vh);
+ if(night()){lc.globalCompositeOperation='destination-out';for(const b of buildings){const r=actualLight(b)*T;if(!r||b.hp<=0)continue;const o=centerOf(b),x=o.x*T-cam.x,y=o.y*T-cam.y;if(x+r<0||x-r>vw||y+r<0||y-r>vh)continue;const g=lc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.80,'rgba(0,0,0,.98)');g.addColorStop(1,'rgba(0,0,0,0)');lc.fillStyle=g;lc.fillRect(x-r,y-r,2*r,2*r)}if(p.lampOn)castLamp();lc.globalCompositeOperation='source-over'}ctx.drawImage(lightLayer,0,0,vw,vh);
 }
 function render(){rect(0,0,vw,vh,'#263b2a');let sx=Math.max(0,Math.floor(cam.x/T)),sy=Math.max(0,Math.floor(cam.y/T)),ex=Math.min(W,Math.ceil((cam.x+vw)/T)+1),ey=Math.min(H,Math.ceil((cam.y+vh)/T)+1);for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++){let t=tiles[y*W+x],px=x*T-cam.x,py=y*T-cam.y,pal=t.kind==='water'?['#3a6e78','#407680','#437d84']:t.kind==='road'?['#77745b','#7d795e','#827d63']:t.kind==='bridge'?['#9f825b','#aa9067']:t.kind==='cliff'?['#6b6a60','#858276','#77766b']:t.kind==='ruin'||t.kind==='vehicle'?['#4b4f40','#53564a']:['#537449','#58794b','#5b7c4e','#527249','#617f50'];rect(px,py,T+1,T+1,pal[Math.floor(t.shade*pal.length)]);if(t.kind==='grass'&&t.detail<.36){rect(px+5+t.shade*13,py+8,3,5,'#74935a');rect(px+9+t.shade*13,py+12,5,2,'#3e653d')}if(t.kind==='water'&&t.detail<.55)rect(px+4,py+12+Math.sin(elapsed+x+y)*4,13,1,'#86b1b755');if(t.kind==='cliff'){rect(px,py+T-9,T,9,'#47483f');rect(px+2,py+2,T-4,3,'#aaa697');rect(px+5,py+9+t.detail*8,3,10,'#54554c')}if(t.kind==='bridge'){rect(px,py+3,T,2,'#66543d');rect(px,py+17,T,2,'#66543d')}}
-for(const q of wrecks)wreckArt(q);drawLoot();let visibleResources=[];for(let yy=Math.max(0,sy-5);yy<Math.min(H,ey+5);yy++)for(let xx=Math.max(0,sx-5);xx<Math.min(W,ex+5);xx++){let o=resourceGrid.get(yy*W+xx);if(o)visibleResources.push(o)}let all=[...landmarks.map(o=>({o,f:landmarkArt})),...visibleResources.map(o=>({o,f:sprite})),...buildings.map(o=>({o,f:building})),...zombies.map(o=>({o,f:a=>person(a,true)})),{o:p,f:a=>person(a)}].filter(a=>a.o.x*T-cam.x>-145&&a.o.x*T-cam.x<vw+145&&a.o.y*T-cam.y>-145&&a.o.y*T-cam.y<vh+145).sort((a,b)=>a.o.y-b.o.y);for(let a of all)a.f(a.o);let close=closestResource(),loot=nearby()[0];if(loot&&!buildMode){let tx=loot.x*T-cam.x,ty=loot.y*T-cam.y+31;rect(tx-65,ty-15,130,21,'#15211fee');ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillStyle='#ffdb91';ctx.fillText(!hasLootRoom()?'Backpack full':keyName(binds.gather)+' - Loot',tx,ty)}else if(nearbyWreck()&&!buildMode){const q=nearbyWreck();let x=p.x*T-cam.x,y=p.y*T-cam.y+50;rect(x-131,y-17,262,23,'#10211bea');ctx.font='bold 13px monospace';ctx.fillStyle='#ffdb86';ctx.textAlign='center';ctx.fillText(keyName(binds.gather)+' · '+wreckTypes[q.kind][0]+' · '+q.left+' left',x,y)}else if(close&&!buildMode){let x=close.x*T-cam.x,y=close.y*T-cam.y;ctx.strokeStyle='#f1e2a5';ctx.lineWidth=1;ctx.strokeRect(x-19,y-20,38,38);let label=keyName(binds.gather)+(close.type==='bush'?' · Berries + Fiber':' · '+nodeNames[close.type][close.tier||0])+(p.kit<(close.tier||0)?' (needs '+kits[close.tier].name+')':'');ctx.font='bold 13px monospace';let ww=Math.max(26,ctx.measureText(label).width+12);if(close.y>=p.y)y+=82;rect(x-ww/2,y-57,ww,23,'#18251cdd');ctx.fillStyle='#f4e7b9';ctx.textAlign='center';ctx.fillText(label,x,y-41)}particles.forEach(a=>rect(a.x*T-cam.x,a.y*T-cam.y,4,4,a.color));for(const s of shots){ctx.strokeStyle=s.color;ctx.lineWidth=s.flame?7:2;ctx.beginPath();ctx.moveTo(s.x*T-cam.x,s.y*T-cam.y-3);if(s.effect==='arc'){for(let j=1;j<6;j++)ctx.lineTo((s.x+(s.tx-s.x)*j/6)*T-cam.x+(j%2?4:-4),(s.y+(s.ty-s.y)*j/6)*T-cam.y-(j%2?12:1))}
-ctx.lineTo(s.tx*T-cam.x,s.ty*T-cam.y-8);ctx.stroke();if(s.effect==='flametower'){ctx.strokeStyle='#ffe490';ctx.lineWidth=3;ctx.stroke();ell(s.tx*T-cam.x,s.ty*T-cam.y-9,6,10,'#ff8b32b0')}if(s.effect==='blast'){ctx.beginPath();ctx.arc(s.tx*T-cam.x,s.ty*T-cam.y-5,1.5*T*(1-s.life/.2),0,2*Math.PI);ctx.fillStyle='#fd873833';ctx.fill();ctx.stroke()}}if(attackFx>0){ctx.strokeStyle='#f7e3aa';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x*T-cam.x,p.y*T-cam.y,34,aimAngle-1.1,aimAngle+1.1);ctx.stroke()}if(buildMode&&hover){let x=Math.floor(hover.x),y=Math.floor(hover.y),ok=validPlace(x+.5,y+.5);let r=builds.find(a=>a.id===buildMode),ghost=(buildMode==='demolish'?demolitionTarget(x+.5,y+.5):upgradeTarget(r,x+.5,y+.5))||blueprint(r,x+.5,y+.5),mid=centerOf(ghost);
+drawFields();for(const q of wrecks)wreckArt(q);drawLoot();let visibleResources=[];for(let yy=Math.max(0,sy-5);yy<Math.min(H,ey+5);yy++)for(let xx=Math.max(0,sx-5);xx<Math.min(W,ex+5);xx++){let o=resourceGrid.get(yy*W+xx);if(o)visibleResources.push(o)}let all=[...landmarks.map(o=>({o,f:landmarkArt})),...visibleResources.map(o=>({o,f:sprite})),...buildings.map(o=>({o,f:building})),...zombies.filter(inView49).map(o=>({o,f:a=>person(a,true)})),{o:p,f:a=>person(a)}].filter(a=>a.o.x*T-cam.x>-145&&a.o.x*T-cam.x<vw+145&&a.o.y*T-cam.y>-145&&a.o.y*T-cam.y<vh+145).sort((a,b)=>a.o.y-b.o.y);for(let a of all)a.f(a.o);let close=closestResource(),loot=nearby()[0];if(loot&&!buildMode){let tx=loot.x*T-cam.x,ty=loot.y*T-cam.y+31;rect(tx-65,ty-15,130,21,'#15211fee');ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillStyle='#ffdb91';ctx.fillText(!hasLootRoom()?'Backpack full':keyName(binds.gather)+' - Loot',tx,ty)}else if(nearbyWreck()&&!buildMode){const q=nearbyWreck();let x=p.x*T-cam.x,y=p.y*T-cam.y+50;rect(x-131,y-17,262,23,'#10211bea');ctx.font='bold 13px monospace';ctx.fillStyle='#ffdb86';ctx.textAlign='center';ctx.fillText(keyName(binds.gather)+' · '+wreckTypes[q.kind][0]+' · '+q.left+' left',x,y)}else if(close&&!buildMode){let x=close.x*T-cam.x,y=close.y*T-cam.y;ctx.strokeStyle='#f1e2a5';ctx.lineWidth=1;ctx.strokeRect(x-19,y-20,38,38);let label=keyName(binds.gather)+(close.type==='bush'?' · Berries + Fiber':' · '+nodeNames[close.type][close.tier||0])+(p.kit<(close.tier||0)?' (needs '+kits[close.tier].name+')':'');ctx.font='bold 13px monospace';let ww=Math.max(26,ctx.measureText(label).width+12);if(close.y>=p.y)y+=82;rect(x-ww/2,y-57,ww,23,'#18251cdd');ctx.fillStyle='#f4e7b9';ctx.textAlign='center';ctx.fillText(label,x,y-41)}particles.forEach(a=>rect(a.x*T-cam.x,a.y*T-cam.y,4,4,a.color));for(const s of shots){ctx.strokeStyle=s.color;ctx.lineWidth=s.flame?7:2;ctx.beginPath();ctx.moveTo(s.x*T-cam.x,s.y*T-cam.y-3);if(s.effect==='arc'){for(let j=1;j<6;j++)ctx.lineTo((s.x+(s.tx-s.x)*j/6)*T-cam.x+(j%2?4:-4),(s.y+(s.ty-s.y)*j/6)*T-cam.y-(j%2?12:1))}
+ctx.lineTo(s.tx*T-cam.x,s.ty*T-cam.y-8);ctx.stroke();if(s.effect==='flametower'){ctx.strokeStyle='#ffe490';ctx.lineWidth=3;ctx.stroke();ell(s.tx*T-cam.x,s.ty*T-cam.y-9,6,10,'#ff8b32b0')}if(s.effect==='blast'){ctx.beginPath();ctx.arc(s.tx*T-cam.x,s.ty*T-cam.y-5,1.5*T*(1-s.life/.2),0,2*Math.PI);ctx.fillStyle='#fd873833';ctx.fill();ctx.stroke()}}if(attackFx>0){ctx.strokeStyle='#f7e3aa';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x*T-cam.x,p.y*T-cam.y,34,aimAngle-1.1,aimAngle+1.1);ctx.stroke()}if(dragLine)previewLine();else if(buildMode&&hover){let x=Math.floor(hover.x),y=Math.floor(hover.y),ok=validPlace(x+.5,y+.5);let r=builds.find(a=>a.id===buildMode),ghost=(buildMode==='demolish'?demolitionTarget(x+.5,y+.5):upgradeTarget(r,x+.5,y+.5))||blueprint(r,x+.5,y+.5),mid=centerOf(ghost);
 for(const q of footprint(ghost)){
  let px=(q.x-.5)*T-cam.x,py=(q.y-.5)*T-cam.y;
  rect(px,py,T-1,T-1,ok?(buildMode==='demolish'?'#e49b5266':'#b3e89888'):'#ef655588');
  ctx.strokeStyle=ok?'#f3e5ab':'#ff8e81';ctx.lineWidth=1;ctx.strokeRect(px,py,T,T)
 }
-if(r?.upgradeable&&!isTurret(r.type)){ctx.beginPath();ctx.arc(mid.x*T-cam.x,mid.y*T-cam.y,(r.type==='watchtower'?WATCH_RADIUS[r.tier]:CAMP_RADIUS[r.tier])*T,0,Math.PI*2);ctx.strokeStyle=ok?'#d6c884aa':'#ff8e8177';ctx.lineWidth=1;ctx.stroke()}if(r&&isTurret(r.type)){ctx.beginPath();ctx.arc(mid.x*T-cam.x,mid.y*T-cam.y,towerPower(r.type,r.tier).range*T,0,Math.PI*2);ctx.strokeStyle=ok?'#b4e4bcaa':'#ff8e8177';ctx.lineWidth=1;ctx.stroke()}}let h=hour(),dark=night()?.49:h>=17?(h-17)*.20:h<8?(8-h)*.20:0;if(dark>0){nightOverlay(dark);for(let b of buildings.filter(b=>b.type==='fire')){let x=b.x*T-cam.x,y=b.y*T-cam.y,r=CAMP_RADIUS[b.tier]*T,g=ctx.createRadialGradient(x,y,3,x,y,r);g.addColorStop(0,'#ffce6577');g.addColorStop(1,'#ffce6500');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}}ctx.fillStyle='#f5e7ba';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('YOU',p.x*T-cam.x,p.y*T-cam.y-39);if(p.hit>0){ctx.strokeStyle='#d35e5588';ctx.lineWidth=12;ctx.strokeRect(0,0,vw,vh)}mini()}
+if(r?.upgradeable&&!isTurret(r.type)){ctx.beginPath();ctx.arc(mid.x*T-cam.x,mid.y*T-cam.y,(r.type==='watchtower'?WATCH_RADIUS[r.tier]:CAMP_RADIUS[r.tier])*T,0,Math.PI*2);ctx.strokeStyle=ok?'#d6c884aa':'#ff8e8177';ctx.lineWidth=1;ctx.stroke()}if(r&&isTurret(r.type)){ctx.beginPath();ctx.arc(mid.x*T-cam.x,mid.y*T-cam.y,towerPower(r.type,r.tier).range*T,0,Math.PI*2);ctx.strokeStyle=ok?'#b4e4bcaa':'#ff8e8177';ctx.lineWidth=1;ctx.stroke()}}let h=hour(),dark=night()?.49:h>=17?(h-17)*.20:h<8?(8-h)*.20:0;if(dark>0){nightOverlay(dark);for(let b of buildings.filter(b=>b.type==='fire')){let x=b.x*T-cam.x,y=b.y*T-cam.y,r=CAMP_RADIUS[b.tier]*T,g=ctx.createRadialGradient(x,y,3,x,y,r);g.addColorStop(0,'#ffce6577');g.addColorStop(1,'#ffce6500');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}}ctx.fillStyle='#f5e7ba';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('YOU',p.x*T-cam.x,p.y*T-cam.y-39);if(p.hit>0){ctx.strokeStyle='#d35e5588';ctx.lineWidth=12;ctx.strokeRect(0,0,vw,vh)}drawStatus49();mini()}
 const SAVE_KEY='deadhold.world.v015';let fallbackSave=null,saveStatus='',lastSaveTime=0,infoOpen=false,setupOpen=false;
-function snapshot(){return {format:'DEADHOLD',schema:1,version:'0.48.3',savedAt:new Date().toISOString(),worldSeed,seed,mode,elapsed,spawnTime,nightBefore,nights,p,inv,objects,buildings,zombies,piles,wrecks}}
-function validateSave(s){const finite=(v,min=0,max=1e12)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;const pos=o=>o&&finite(o.x,.01,W-.01)&&finite(o.y,.01,H-.01);const mapKeys=['components','cores','blueprints','wood','stone','scrap','food','fiber',...metals,'grain','bread','fuel','pie'];const bag=o=>o&&Object.keys(o).every(k=>mapKeys.includes(k)&&finite(o[k]));if(!s||s.format!=='DEADHOLD'||s.schema!==1||typeof s.worldSeed!=='string'||!s.worldSeed.trim()||s.worldSeed.length>64||!integer(s.seed,0,4294967295)||!['easy','normal','hard'].includes(s.mode)||!finite(s.elapsed)||!finite(s.spawnTime)||!integer(s.nights,0,1e9)||typeof s.nightBefore!=='boolean'||!pos(s.p)||!finite(s.p.pieTime??0,0,PIE_DURATION)||!finite(s.p.hp,.00001,100+((s.p.pieTime??0)>0?PIE_MAX_HP:0))||!finite(s.p.food,0,100)||(s.p.thirst!==undefined&&!finite(s.p.thirst,0,100))||(s.p.flaskTier!==undefined&&!integer(s.p.flaskTier,0,4))||(s.p.sips!==undefined&&!integer(s.p.sips,0,flaskMax(s.p)))||!integer(s.p.level,1,1e9)||!integer(s.p.points,0,1e9)||!integer(s.p.kills,0,1e9)||!finite(s.p.xp)||!integer(s.p.kit,0,5)||!integer(s.p.weapon,0,5)||(s.p.loadout!==undefined&&(!s.p.loadout||!weaponKeys.every(k=>integer(['flame','sniper'].includes(k)?(s.p.loadout[k]??0):s.p.loadout[k],0,5))||!(s.p.equipped==='unarmed'||weaponKeys.includes(s.p.equipped)&&s.p.loadout[s.p.equipped]>0)))||(s.p.armorRank!==undefined&&(!integer(s.p.armorRank,0,5)||!finite(s.p.armorHP,0,armors[s.p.armorRank].hp)))||(s.p.gear!==undefined&&(!s.p.gear||!gearSlots.filter(k=>k!=='chest').every(k=>s.p.gear[k]&&integer(s.p.gear[k].rank,0,5)&&finite(s.p.gear[k].hp,0,gearMax(k,s.p.gear[k].rank)))))||!s.p.tools||!s.p.skills||!['gather','combat','speed','build','ballistics'].every(k=>integer(s.p.skills[k],0,10))||!bag(s.inv)||!mapKeys.every(k=>finite(['components','cores','blueprints','fuel','pie'].includes(k)?(s.inv[k]??0):s.inv[k]))||!Array.isArray(s.objects)||s.objects.length>W*H||!Array.isArray(s.buildings)||s.buildings.length>W*H||!Array.isArray(s.zombies)||s.zombies.length>W*H)return false;
+function snapshot(){return {format:'DEADHOLD',schema:1,version:'0.49',challenge,savedAt:new Date().toISOString(),worldSeed,seed,mode,elapsed,spawnTime,nightBefore,nights,p,inv,objects,buildings,zombies,piles,wrecks}}
+function validateSave(s){const finite=(v,min=0,max=1e12)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;const pos=o=>o&&finite(o.x,.01,W-.01)&&finite(o.y,.01,H-.01);const mapKeys=[...specialKeys,'components','cores','blueprints','wood','stone','scrap','food','fiber',...metals,'grain','bread','fuel','pie'];const bag=o=>o&&Object.keys(o).every(k=>mapKeys.includes(k)&&finite(o[k]));if(!s||s.format!=='DEADHOLD'||s.schema!==1||typeof s.worldSeed!=='string'||!s.worldSeed.trim()||s.worldSeed.length>64||!integer(s.seed,0,4294967295)||!['easy','normal','hard'].includes(s.mode)||!finite(s.elapsed)||!finite(s.spawnTime)||!integer(s.nights,0,1e9)||typeof s.nightBefore!=='boolean'||!pos(s.p)||!finite(s.p.pieTime??0,0,PIE_DURATION)||!finite(s.p.hp,.00001,100+((s.p.pieTime??0)>0?PIE_MAX_HP:0))||!finite(s.p.food,0,100)||(s.p.thirst!==undefined&&!finite(s.p.thirst,0,100))||(s.p.flaskTier!==undefined&&!integer(s.p.flaskTier,0,4))||(s.p.sips!==undefined&&!integer(s.p.sips,0,flaskMax(s.p)))||!integer(s.p.level,1,1e9)||!integer(s.p.points,0,1e9)||!integer(s.p.kills,0,1e9)||!finite(s.p.xp)||!integer(s.p.kit,0,5)||!integer(s.p.weapon,0,5)||(s.p.loadout!==undefined&&(!s.p.loadout||!weaponKeys.every(k=>integer(['flame','sniper'].includes(k)?(s.p.loadout[k]??0):s.p.loadout[k],0,5))||!(s.p.equipped==='unarmed'||weaponKeys.includes(s.p.equipped)&&s.p.loadout[s.p.equipped]>0)))||(s.p.armorRank!==undefined&&(!integer(s.p.armorRank,0,5)||!finite(s.p.armorHP,0,armors[s.p.armorRank].hp)))||(s.p.gear!==undefined&&(!s.p.gear||!gearSlots.filter(k=>k!=='chest').every(k=>s.p.gear[k]&&integer(s.p.gear[k].rank,0,5)&&finite(s.p.gear[k].hp,0,gearMax(k,s.p.gear[k].rank)))))||!s.p.tools||!s.p.skills||!['gather','combat','speed','build','ballistics'].every(k=>integer(s.p.skills[k],0,10))||!bag(s.inv)||!mapKeys.every(k=>finite([...specialKeys,'components','cores','blueprints','fuel','pie'].includes(k)?(s.inv[k]??0):s.inv[k]))||!Array.isArray(s.objects)||s.objects.length>W*H||!Array.isArray(s.buildings)||s.buildings.length>W*H||!Array.isArray(s.zombies)||!validChallenge(s))return false;
 if(s.wrecks!==undefined&&(!Array.isArray(s.wrecks)||s.wrecks.length>60||!s.wrecks.every(q=>pos(q)&&integer(q.kind,0,6)&&integer(q.dir,0,3)&&integer(q.left,1,wreckTypes[q.kind][4])&&integer(q.seed,0,4294967295)&&wreckTiles(q).every(pos))))return false;
 if(s.piles!==undefined&&(!Array.isArray(s.piles)||s.piles.length>W*H||!s.piles.every(q=>pos(q)&&(q.dropped===undefined||finite(q.dropped,0,s.elapsed))&&typeof q.items==='object'&&!Array.isArray(q.items)&&bag(q.items)&&Object.values(q.items).every(Number.isInteger)&&loadSize(q.items)>0)))return false;
 if((s.p.lampOn!==undefined&&typeof s.p.lampOn!=='boolean')||(s.p.lampTier!==undefined&&!integer(s.p.lampTier,0,4)))return false;if(s.p.manualSlots!==undefined&&!integer(s.p.manualSlots,0,511))return false;if(s.p.hotbar!==undefined){const h=s.p.hotbar;if(!Array.isArray(h)||h.length!==9||!h.every(k=>k===null||k==='unarmed'||quickItems.includes(k)||(weaponKeys.includes(k)&&s.p.loadout?.[k]>0))||new Set(h.filter(Boolean)).size!==h.filter(Boolean).length)return false}
 if(s.p.packRank!==undefined&&!integer(s.p.packRank,0,packSizes.length-1))return false;if(s.p.pack!==undefined&&(!bag(s.p.pack)||Array.isArray(s.p.pack)||typeof s.p.pack!=='object'||loadSize(s.p.pack)>packLimit(s.p)||!Object.values(s.p.pack).every(Number.isInteger)))return false;
-const towns=s.buildings.filter(b=>b?.type==='town');if(towns.length>1||(['0.27','0.28','0.29','0.30','0.31','0.32','0.33','0.34','0.35','0.36','0.37','0.38','0.39','0.40','0.41','0.42','0.43','0.44','0.45','0.46','0.47','0.48','0.48.1','0.48.2','0.48.3'].includes(s.version)&&towns.length!==1)||towns.some(b=>b.x<1.5||b.y<1.5||b.x>W-1.5||b.y>H-1.5))return false;
-return s.objects.every(o=>pos(o)&&['tree','rock','bush','scrap'].includes(o.type)&&integer(o.tier,0,4)&&finite(o.hp,1,100))&&s.buildings.every(b=>pos(b)&&['town','warehouse','wall','gate','trap','turret','flameturret',...towerKeys,'fire','bench','bed','roast','wire','sandbag','watchtower','pump',...stations,...productionTypes].includes(b.type)&&(b.turned===undefined||typeof b.turned==='boolean')&&footprint(b).every(pos)&&integer(b.tier,0,4)&&finite(b.hp,.00001)&&finite(b.max,b.hp)&&bag(b.invested)&&finite(b.productionClock||0)&&(b.stoneCycles===undefined||integer(b.stoneCycles,0,9)))&&s.zombies.every(z=>pos(z)&&finite(z.hp,.00001)&&finite(z.max,z.hp)&&(z.kind===undefined||Object.hasOwn(zombieTypes,z.kind))&&finite(z.shock??0,0,1.5)&&finite(z.burnLeft??0,0,3)&&finite(z.burnDps??0,0,10000))}
+const towns=s.buildings.filter(b=>b?.type==='town');if(towns.length>1||(['0.27','0.28','0.29','0.30','0.31','0.32','0.33','0.34','0.35','0.36','0.37','0.38','0.39','0.40','0.41','0.42','0.43','0.44','0.45','0.46','0.47','0.48','0.48.1','0.48.2','0.48.3','0.49'].includes(s.version)&&towns.length!==1)||towns.some(b=>b.x<1.5||b.y<1.5||b.x>W-1.5||b.y>H-1.5))return false;
+return s.objects.every(o=>pos(o)&&['tree','rock','bush','scrap'].includes(o.type)&&integer(o.tier,0,4)&&finite(o.hp,1,100))&&s.buildings.every(b=>pos(b)&&[...techTypes,'town','warehouse','wall','gate','trap','turret','flameturret',...towerKeys,'fire','bench','bed','roast','wire','sandbag','watchtower','pump',...stations,...productionTypes].includes(b.type)&&(b.turned===undefined||typeof b.turned==='boolean')&&footprint(b).every(pos)&&integer(b.tier,0,4)&&finite(b.hp,.00001)&&finite(b.max,b.hp)&&bag(b.invested)&&finite(b.productionClock||0)&&(b.stoneCycles===undefined||integer(b.stoneCycles,0,9)))&&s.zombies.every(z=>pos(z)&&finite(z.hp,.00001)&&finite(z.max,z.hp)&&(z.kind===undefined||Object.hasOwn(zombieTypes,z.kind))&&finite(z.shock??0,0,1.5)&&finite(z.burnLeft??0,0,3)&&finite(z.burnDps??0,0,10000))}
 function readSave(){if(fallbackSave&&validateSave(fallbackSave))return fallbackSave;try{let s=JSON.parse(localStorage.getItem(SAVE_KEY));if(validateSave(s))return s}catch(e){}return fallbackSave&&validateSave(fallbackSave)?fallbackSave:null}
 function persist(s){fallbackSave=JSON.parse(JSON.stringify(s));try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));saveStatus='Saved on this browser.';return true}catch(e){saveStatus='Browser storage unavailable or full. Export your save to keep it.';return false}}
 function saveWorld(quiet=false){if(!started||dead||p.hp<=0)return false;let ok=persist(snapshot());lastSaveTime=elapsed;if(!quiet)message(ok?'World saved.':saveStatus);updateSaveInfo();return ok}
 function updateSaveInfo(){let s=readSave();$('saveInfo').textContent=(s?`Saved world • Seed ${s.worldSeed} • Level ${s.p.level} • Day ${Math.floor((s.elapsed+40)/120)+1} • ${s.mode}`:'No saved world yet.')+(saveStatus?'  |  '+saveStatus:'');$('continue').disabled=!s;$('exportSave').disabled=!s&&(!started||dead)}
-function restoreWorld(s){if(!validateSave(s))throw Error('Invalid or unsupported save file.');worldSeed=s.worldSeed;mode=s.mode;init();p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},armorRank:0,armorHP:0,pieTime:0,gear:emptyGear(),...s.p,cool:0,gcool:0,hit:0};if(!p.loadout){p.loadout=emptyLoadout();p.loadout.sword=p.weapon;p.equipped=p.weapon?"sword":"unarmed"}p.loadout={...emptyLoadout(),...p.loadout};if(!s.p.hotbar){addQuick(p.equipped);for(const k of weaponKeys)if(weaponRank(k))addQuick(k)}p.weapon=weaponRank(p.equipped);inv={components:0,cores:0,blueprints:0,fuel:0,pie:0,...s.inv};objects=s.objects;resourceGrid=new Map(objects.map(o=>[Math.floor(o.y)*W+Math.floor(o.x),o]));buildings=s.buildings;piles=(s.piles||[]).map(q=>({...q,dropped:q.dropped??s.elapsed}));zombies=s.zombies.map(z=>({...z,kind:z.kind||'normal'}));foundTown();placeWrecks(s.wrecks);seed=s.seed;elapsed=s.elapsed;spawnTime=s.spawnTime;nightBefore=s.nightBefore;nights=s.nights;lastSaveTime=elapsed;miniDirty=true;started=true;dead=false;paused=false;collapsed=true;target=hover=buildMode=null;keys.clear();touch.clear();camera(1);syncPanel();refresh();$('menu').hidden=true;$('pause').textContent='Pause';message('Saved world loaded.');c.focus()}
+function restoreWorld(s){if(!validateSave(s))throw Error('Invalid or unsupported save file.');worldSeed=s.worldSeed;mode=s.mode;init();p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},armorRank:0,armorHP:0,pieTime:0,gear:emptyGear(),...s.p,cool:0,gcool:0,hit:0};if(!p.loadout){p.loadout=emptyLoadout();p.loadout.sword=p.weapon;p.equipped=p.weapon?"sword":"unarmed"}p.loadout={...emptyLoadout(),...p.loadout};if(!s.p.hotbar){addQuick(p.equipped);for(const k of weaponKeys)if(weaponRank(k))addQuick(k)}p.weapon=weaponRank(p.equipped);inv={components:0,cores:0,blueprints:0,fuel:0,pie:0,...s.inv};objects=s.objects;resourceGrid=new Map(objects.map(o=>[Math.floor(o.y)*W+Math.floor(o.x),o]));buildings=s.buildings;piles=(s.piles||[]).map(q=>({...q,dropped:q.dropped??s.elapsed}));zombies=s.zombies.map(z=>({...z,kind:z.kind||'normal'}));foundTown();placeWrecks(s.wrecks);seed=s.seed;elapsed=s.elapsed;spawnTime=s.spawnTime;nightBefore=s.nightBefore;nights=s.nights;resetChallenge(s.challenge);lastSaveTime=elapsed;miniDirty=true;started=true;dead=false;paused=false;collapsed=true;target=hover=buildMode=null;keys.clear();touch.clear();camera(1);syncPanel();refresh();$('menu').hidden=true;$('pause').textContent='Pause';message('Saved world loaded.');c.focus()}
 function showSetup(open){setupOpen=open;$('newSetup').hidden=!open;document.querySelector('.menu-main').hidden=open;if(open){$('difficulty').disabled=false;$('worldSeed').value=worldSeed;$('worldSeed').focus()}}
 function showMenu(title,desc,resume){$('menutitle').textContent=title;$('menutext').textContent=desc;$('start').textContent=resume?'Resume game':dead?'New world':'New world';$('exportExit').hidden=!resume;$('saveExit').hidden=!resume;$('quitGame').hidden=resume;$('restart').hidden=!resume;$('saveNow').hidden=!resume;$('continue').hidden=resume;showSetup(false);$('menu').hidden=false;$('pause').textContent=resume?'Resume':'Pause';updateSaveInfo()}
 function startNew(){if((readSave()||started&&!dead)&&!confirm('Start a new world and replace your current save? Export it first if you want to keep it.'))return;worldSeed=$('worldSeed').value.trim().slice(0,64)||'2187';mode=$('difficulty').value;init();for(let i=0;i<({easy:3,normal:6,hard:9})[mode];i++)spawn();started=true;paused=false;lastSaveTime=0;showSetup(false);syncPanel();$('menu').hidden=true;$('pause').textContent='Pause';saveWorld(true);c.focus()}
@@ -1027,19 +1028,711 @@ $('quitGame').onclick=()=>{
 };
 function downloadText(filename,value,type='application/json'){let url=URL.createObjectURL(new Blob([value],{type}));let a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportSave').onclick=()=>{let s=started&&!dead?snapshot():readSave();if(s)downloadText('deadhold-save.json',JSON.stringify(s))};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async()=>{let f=$('saveFile').files[0];$('saveFile').value='';if(!f)return;try{if(f.size>15000000)throw Error('Save file is too large.');let s=JSON.parse(await f.text());if(!validateSave(s))throw Error('Invalid or unsupported save file.');if((readSave()||started&&!dead)&&!confirm('Replace the current world with this imported save?'))return;persist(s);restoreWorld(s)}catch(e){saveStatus=e.message||'Import failed.';updateSaveInfo()}};
-const changes=[['0.48.3 · Inventory, miners and aiming','Deposit All keeps bread and berry pies in your backpack. Use Store and Take at the Town Center to move them manually. Each drill yields one stone every ten completed cycles. Scrap and metal rates are unchanged. Aim with the cursor to attack zombies in that direction.'],['0.48.2 · Scrap storage hotfix','New scrap from harvesting, wrecks, ore bonuses, pickups and kills fills main storage first. Full resources stop producing. Other outputs keep running. No excess scrap enters the backpack or drops on the ground.'],['0.48.1 · Lantern hotfix','Press L or use the lantern in Inventory. Upgrade at a workbench under Tools. Watchtower slow takes priority. Light cannot cross walls, gates, cliffs, ruins or wrecks.'],['0.48 · Pre-Alpha Playtest 1','Day 1 starts with scattered infected. After midnight new arrivals come from the outer five tiles. Towers and Town Centers protect their light radius. Defenses can fire over water.'],['0.48 · Survival','Town Centers restore health, hunger and thirst. Endurance reduces both drains. Six in-game hours until dropped loot expires.'],['0.48 · Salvage','Hold Space beside seven types of wrecks. Recover metals, fuel, components, cores and blueprints. Mining drills add scrap and ore has a 4–20% scrap bonus.'],['0.48 · Workshop','Batch crafting for consumables. New Katana, Diamond tier, Pit Cooker, warehouse, equipment and bench visuals.'],['0.47 | Construction menu','All 27 structures in one grid. Filter by Camp, Workbenches, Production or Defense. Upgrade placed buildings by clicking them.'],['0.46 | Storage balance','Diamond caps are 5,000 per resource for the Town Center, 1,000 per resource per warehouse and 500 total for the backpack. Existing excess stock is preserved.'],['0.45 | Town Center capacity','Town Center storage now scales from 100 to 10,000 per resource. Warehouse and backpack capacities are unchanged.'],['0.44 | Canteen hydration','Basic through Gold restore 40%, 50%, 60% and 70%. Diamond fully restores hydration.'],['0.42 | Water pump and canteen','Build a water pump under Utilities. Upgrade your canteen in Crafting > Tools. Press G near a pump to drink and refill.'],['0.41 | Flame Tower','A 2×2 tower burns up to five zombies per burst. Lighting remains active without fuel.'],['0.40 | Tower lighting','Explosive, ballistic and electric towers illuminate 3 to 7 tiles at night. Turrets do not light the ground.'],['0.39 | Heavy defenses','Construction > Towers adds rapid-fire, explosive, ballistic and electric defenses. Each has five tiers.'],['0.38 | Building rotation','Scroll during placement to turn rectangular buildings. Existing buildings keep their original footprint.'],['0.37 | Flexible hotbar','Drag any two slots to swap them. Cleared slots stay empty. Drag to swap or right-click to assign any item.'],['0.36 | Nine-slot hotbar','Use 1-9 or click a slot. Drag to swap or right-click to assign, or open Inventory > Hotbar.'],['0.35 | Town Center damage','Each upgrade adds 2 damage, from 6 to 14. Range and speed stay fixed.'],['0.34 | Town Center defense','The Town Center automatically attacks one nearby zombie at a time. Its attack stays at the same strength across all tiers.'],['0.33 | Water and upgrades','Drink with G. Refill at the Town Center, pump or shore. Click a structure to inspect and upgrade it.'],['0.32 | Inventory','Manage stacks and equipment with I. Pick up gold crates with Space or use Nearby.'],['0.31 | Controls','Move with WASD, harvest with Space and attack with left click. Click-to-move removed.'],['0.30 | Save & Exit','Pause to save and return to the title screen. Continue saved world resumes your game.'],['0.29 | Backpack upgrades','Craft larger packs in Tools. Five upgrades increase carrying capacity from 50 to 200.'],['0.28 | Upgrade menus','Purchased ranks disappear. Building upgrades appear when a matching structure is available.'],['0.27 | Town Center','Protect the Town Center. Gather into your backpack and deposit nearby. Open Backpack to review cargo and take provisions.'],['0.26 | Warehouses','100 per resource, +100 per warehouse. Select to resume and place. Right-click cancels. Daily infected growth is now 5% of baseline.'],['0.25 • Watchtowers','Five upgradeable watchtower tiers illuminate the night and slow zombies within their light radius.'],['0.24 • Food Progression','New worlds start without bread or grain. Build a farm and cooking bench to produce your first food. Berries remain crafting ingredients.'],['0.23 • Looms & Provisions','Five loom tiers, berry pies with temporary max HP and regeneration, berries are ingredients, and reorganized HUD.'],['0.22 • Fortifications','Pit Cookers, sniper rifles, four armor slots, barbed wire and sandbags.'],['0.21 • Fire & Fuel','Vertical right-side menus, five flamethrower and flame turret tiers, shared fuel crafting, burning status and compatible saves.'],['0.20 • Arsenal & Outposts','Six weapon families, five tiers each, campfire XP and shelter regeneration auras, 55-tile construction range and planning camera pan.'],['0.19 • Ballistics','Turret damage now increases linearly by 10% of base damage per Ballistics rank, up to +100% at rank 10. Fire rate and range unchanged.'],['0.18 • Horde','50% more zombie spawning across all classes and difficulties, including day and night spawn frequency, nightfall waves and active population cap. Linear 4% daily growth retained.'],['0.17 • Infected','Four zombie classes, three specialized variants, elite armor, distinct visual identifiers and linear 4% daily horde growth.'],['0.16 • Siege','Five armor tiers and repair, specialized armor/weapons/cooking benches, campfire raids, linear 2% daily zombie pressure and terrain-aware zombie navigation.'],['0.15 • Foundation','Local save/load, autosaving, export/import, seeded worlds, main menu, credits and bug reports. Resource rendering uses the visible tile grid and cached minimap markers.'],['0.14 • Wasteland','160 × 110 world, cliffs, waterways, ruins, military vehicles, ten skill ranks per branch and demolition.'],['0.13 • Industry','Farms, grain and bread, mining drills and sawmills with five production tiers.'],['0.12–0.8 • Interface','Compact resource HUD, right-side planning menus, bottom RPG bars and menu overlap fixes.'],['0.7–0.4 • Progression','Five turret tiers, Ballistics, material and toolkit progression, Engineering expansion.'],['0.3–0.1 • Prototype','Skill tree, planning pause, keybinds, fullscreen, survival, crafting and construction.']];
+const changes=[['0.49 · Challenge','Nightfall hordes begin Day 5, then every two days. Bosses hunt you from Day 13. Recover their plans for radar, repair and shield technology. Check power capacity, drag out defensive lines and guard your gates. Existing worlds skip past waves.'],['0.48.3 · Inventory, miners and aiming','Deposit All keeps bread and berry pies in your backpack. Use Store and Take at the Town Center to move them manually. Each drill yields one stone every ten completed cycles. Scrap and metal rates are unchanged. Aim with the cursor to attack zombies in that direction.'],['0.48.2 · Scrap storage hotfix','New scrap from harvesting, wrecks, ore bonuses, pickups and kills fills main storage first. Full resources stop producing. Other outputs keep running. No excess scrap enters the backpack or drops on the ground.'],['0.48.1 · Lantern hotfix','Press L or use the lantern in Inventory. Upgrade at a workbench under Tools. Watchtower slow takes priority. Light cannot cross walls, gates, cliffs, ruins or wrecks.'],['0.48 · Pre-Alpha Playtest 1','Day 1 starts with scattered infected. After midnight new arrivals come from the outer five tiles. Towers and Town Centers protect their light radius. Defenses can fire over water.'],['0.48 · Survival','Town Centers restore health, hunger and thirst. Endurance reduces both drains. Six in-game hours until dropped loot expires.'],['0.48 · Salvage','Hold Space beside seven types of wrecks. Recover metals, fuel, components, cores and blueprints. Mining drills add scrap and ore has a 4–20% scrap bonus.'],['0.48 · Workshop','Batch crafting for consumables. New Katana, Diamond tier, Pit Cooker, warehouse, equipment and bench visuals.'],['0.47 | Construction menu','All 27 structures in one grid. Filter by Camp, Workbenches, Production or Defense. Upgrade placed buildings by clicking them.'],['0.46 | Storage balance','Diamond caps are 5,000 per resource for the Town Center, 1,000 per resource per warehouse and 500 total for the backpack. Existing excess stock is preserved.'],['0.45 | Town Center capacity','Town Center storage now scales from 100 to 10,000 per resource. Warehouse and backpack capacities are unchanged.'],['0.44 | Canteen hydration','Basic through Gold restore 40%, 50%, 60% and 70%. Diamond fully restores hydration.'],['0.42 | Water pump and canteen','Build a water pump under Utilities. Upgrade your canteen in Crafting > Tools. Press G near a pump to drink and refill.'],['0.41 | Flame Tower','A 2×2 tower burns up to five zombies per burst. Lighting remains active without fuel.'],['0.40 | Tower lighting','Explosive, ballistic and electric towers illuminate 3 to 7 tiles at night. Turrets do not light the ground.'],['0.39 | Heavy defenses','Construction > Towers adds rapid-fire, explosive, ballistic and electric defenses. Each has five tiers.'],['0.38 | Building rotation','Scroll during placement to turn rectangular buildings. Existing buildings keep their original footprint.'],['0.37 | Flexible hotbar','Drag any two slots to swap them. Cleared slots stay empty. Drag to swap or right-click to assign any item.'],['0.36 | Nine-slot hotbar','Use 1-9 or click a slot. Drag to swap or right-click to assign, or open Inventory > Hotbar.'],['0.35 | Town Center damage','Each upgrade adds 2 damage, from 6 to 14. Range and speed stay fixed.'],['0.34 | Town Center defense','The Town Center automatically attacks one nearby zombie at a time. Its attack stays at the same strength across all tiers.'],['0.33 | Water and upgrades','Drink with G. Refill at the Town Center, pump or shore. Click a structure to inspect and upgrade it.'],['0.32 | Inventory','Manage stacks and equipment with I. Pick up gold crates with Space or use Nearby.'],['0.31 | Controls','Move with WASD, harvest with Space and attack with left click. Click-to-move removed.'],['0.30 | Save & Exit','Pause to save and return to the title screen. Continue saved world resumes your game.'],['0.29 | Backpack upgrades','Craft larger packs in Tools. Five upgrades increase carrying capacity from 50 to 200.'],['0.28 | Upgrade menus','Purchased ranks disappear. Building upgrades appear when a matching structure is available.'],['0.27 | Town Center','Protect the Town Center. Gather into your backpack and deposit nearby. Open Backpack to review cargo and take provisions.'],['0.26 | Warehouses','100 per resource, +100 per warehouse. Select to resume and place. Right-click cancels. Daily infected growth is now 5% of baseline.'],['0.25 • Watchtowers','Five upgradeable watchtower tiers illuminate the night and slow zombies within their light radius.'],['0.24 • Food Progression','New worlds start without bread or grain. Build a farm and cooking bench to produce your first food. Berries remain crafting ingredients.'],['0.23 • Looms & Provisions','Five loom tiers, berry pies with temporary max HP and regeneration, berries are ingredients, and reorganized HUD.'],['0.22 • Fortifications','Pit Cookers, sniper rifles, four armor slots, barbed wire and sandbags.'],['0.21 • Fire & Fuel','Vertical right-side menus, five flamethrower and flame turret tiers, shared fuel crafting, burning status and compatible saves.'],['0.20 • Arsenal & Outposts','Six weapon families, five tiers each, campfire XP and shelter regeneration auras, 55-tile construction range and planning camera pan.'],['0.19 • Ballistics','Turret damage now increases linearly by 10% of base damage per Ballistics rank, up to +100% at rank 10. Fire rate and range unchanged.'],['0.18 • Horde','50% more zombie spawning across all classes and difficulties, including day and night spawn frequency, nightfall waves and active population cap. Linear 4% daily growth retained.'],['0.17 • Infected','Four zombie classes, three specialized variants, elite armor, distinct visual identifiers and linear 4% daily horde growth.'],['0.16 • Siege','Five armor tiers and repair, specialized armor/weapons/cooking benches, campfire raids, linear 2% daily zombie pressure and terrain-aware zombie navigation.'],['0.15 • Foundation','Local save/load, autosaving, export/import, seeded worlds, main menu, credits and bug reports. Resource rendering uses the visible tile grid and cached minimap markers.'],['0.14 • Wasteland','160 × 110 world, cliffs, waterways, ruins, military vehicles, ten skill ranks per branch and demolition.'],['0.13 • Industry','Farms, grain and bread, mining drills and sawmills with five production tiers.'],['0.12–0.8 • Interface','Compact resource HUD, right-side planning menus, bottom RPG bars and menu overlap fixes.'],['0.7–0.4 • Progression','Five turret tiers, Ballistics, material and toolkit progression, Engineering expansion.'],['0.3–0.1 • Prototype','Skill tree, planning pause, keybinds, fullscreen, survival, crafting and construction.']];
 function info(title,html){infoOpen=true;keys.clear();touch.clear();$('infoTitle').textContent=title;$('infoContent').innerHTML=html;$('infoOverlay').hidden=false;$('closeInfo').focus()}function closeInfo(){infoOpen=false;$('infoOverlay').hidden=true;$('start').focus()}$('closeInfo').onclick=closeInfo;$('showChanges').onclick=()=>info('Changelog',changes.map(([v,d])=>`<h3>${v}</h3><p>${d}</p>`).join(''));$('showCredits').onclick=()=>info('Credits','<h3>Game concept & design direction</h3><p>Patrick</p><h3>Prototype programming & interface</h3><p>ChatGPT (OpenAI), developed iteratively with Patrick.</p><h3>Art & audio</h3><p>Procedural canvas artwork and original interface graphics. No external asset packs or audio in this build.</p><h3>Playtesting</h3><p>Community playtesting and feedback. Thank you for helping shape DEADHOLD.</p>');
 function issueUrl(){if(!location.hostname.endsWith('.github.io'))return null;let owner=location.hostname.split('.')[0],repo=location.pathname.split('/').filter(Boolean)[0]||owner+'.github.io';if(repo.endsWith('.html'))return null;return 'https://github.com/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/issues/new'}
-$('showBug').onclick=()=>{let url=issueUrl();info('Report a bug','<p>Describe what happened, what you expected, and how to reproduce it. The report includes game version, seed and screen size, not your saved inventory or personal files.</p><label for="bugText">Your report</label><textarea id="bugText" placeholder="Steps to reproduce, expected result, actual result…"></textarea><div class="report-actions"><button id="reportDownload">Download report</button><button id="reportCopy">Copy report</button>'+(url?'<button id="reportGithub">Open GitHub issue</button>':'')+'</div><p id="reportStatus" role="status">'+(url?'GitHub Issues must be enabled on the repository.':'Send the downloaded report to the developer. A GitHub issue link appears when hosted on GitHub Pages.')+'</p>');let report=()=>`DEADHOLD v0.48.3 bug report\nWorld seed: ${worldSeed}\nScreen: ${innerWidth} × ${innerHeight}\nBrowser: ${navigator.userAgent}\n\n${$('bugText').value}`;$('reportDownload').onclick=()=>downloadText('deadhold-bug-report.txt',report(),'text/plain');$('reportCopy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('reportStatus').textContent='Report copied.'}catch(e){$('reportStatus').textContent='Clipboard unavailable. Download the report instead.'}};if(url)$('reportGithub').onclick=()=>window.open(url+'?title='+encodeURIComponent('DEADHOLD v0.48.3 bug')+'&body='+encodeURIComponent(report()),'_blank','noopener,noreferrer')};
+$('showBug').onclick=()=>{let url=issueUrl();info('Report a bug','<p>Describe what happened, what you expected, and how to reproduce it. The report includes game version, seed and screen size, not your saved inventory or personal files.</p><label for="bugText">Your report</label><textarea id="bugText" placeholder="Steps to reproduce, expected result, actual result…"></textarea><div class="report-actions"><button id="reportDownload">Download report</button><button id="reportCopy">Copy report</button>'+(url?'<button id="reportGithub">Open GitHub issue</button>':'')+'</div><p id="reportStatus" role="status">'+(url?'GitHub Issues must be enabled on the repository.':'Send the downloaded report to the developer. A GitHub issue link appears when hosted on GitHub Pages.')+'</p>');let report=()=>`DEADHOLD v0.49 bug report\nWorld seed: ${worldSeed}\nScreen: ${innerWidth} × ${innerHeight}\nBrowser: ${navigator.userAgent}\n\n${$('bugText').value}`;$('reportDownload').onclick=()=>downloadText('deadhold-bug-report.txt',report(),'text/plain');$('reportCopy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('reportStatus').textContent='Report copied.'}catch(e){$('reportStatus').textContent='Clipboard unavailable. Download the report instead.'}};if(url)$('reportGithub').onclick=()=>window.open(url+'?title='+encodeURIComponent('DEADHOLD v0.49 bug')+'&body='+encodeURIComponent(report()),'_blank','noopener,noreferrer')};
 window.addEventListener('pagehide',()=>{if(started&&!dead)saveWorld(true)});
-function action(a){if(a==='fullscreen'){full();return}if(a==='pause'){if(planning()&&!paused&&!settingsOpen)closePanel();else togglePause();return}if(!started||paused||dead||settingsOpen)return;if(a==='lamp'&&!planning()){toggleLamp();return}if(a==='drink'&&!planning()){drink();return}if(a==='pack'){openPack();return}if(a==='unload'&&!planning()){unloadPack();return}if(a==='craft'||a==='build'||a==='skills'){selectTab(a);return}if(a==='panel'){togglePanel();return}if(a==='cancel'){if(buildMode){buildMode=null;target=null;drawPanel();message('Placement canceled.')}else if(planning())closePanel();return}if(a==='eat'&&!planning())eat()}
-window.addEventListener('keydown',e=>{if($('buildingInfo').open){if(e.code==='Escape'){e.preventDefault();$('buildingInfo').close()}else if(e.shiftKey&&e.code==='KeyM')$('buildingInfo').close();else return;if(e.code==='Escape')return}if(e.shiftKey&&!e.ctrlKey&&!e.altKey&&e.code==='KeyM'&&started&&!dead&&!settingsOpen&&!infoOpen&&!setupOpen){e.preventDefault();if(e.repeat)return;if($('cargo').open)$('cargo').close();if(planning())closePanel();if(!paused)togglePause();returnToMenu(false);return}if($('cargo').open){if(e.code===binds.lamp){e.preventDefault();if(!e.repeat)$('lampUse').click();return}if(e.code===binds.pack||e.code===binds.unload){e.preventDefault();if(!e.repeat){if(e.code===binds.pack)$('cargo').close();else unloadPack()}}return}if(settingsOpen){if(capture){e.preventDefault();e.stopPropagation();if(e.code==='Escape'){capture=null;drawBinds();return}if(/^Digit[1-9]$/.test(e.code)){capture=null;drawBinds();return}if(!e.code||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;let old=binds[capture],other=Object.keys(binds).find(k=>k!==capture&&binds[k]===e.code);if(other&&old==='Mouse1')return;if(other)binds[other]=old;binds[capture]=e.code;capture=null;saveBinds();drawBinds()}else if(e.code==='Escape'){e.preventDefault();closeSettings()}return}if(infoOpen){if(e.code==='Escape'){e.preventDefault();closeInfo()}return}if(setupOpen&&e.code==='Escape'){e.preventDefault();showSetup(false);return}if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^Digit[1-9]$/.test(e.code)&&started){e.preventDefault();if(!e.repeat)activateQuick(Number(e.code.slice(-1))-1);return}let a=Object.keys(binds).find(k=>binds[k]===e.code);if(!a)return;if(!started&&a!=='fullscreen')return;e.preventDefault();if(!frozen()||(planning()&&tab==='build'&&['up','down','left','right'].includes(a)))keys.add(e.code);if(!e.repeat){if(a==='gather')gather();else action(a)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();touch.clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!dead&&!settingsOpen)togglePause()});function pointer(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left+cam.x)/T,y:(e.clientY-r.top+cam.y)/T}}c.addEventListener('pointerdown',e=>{if(!started||paused||settingsOpen||dead||e.button!==0)return;c.focus();trackCursor(e);let q=pointer(e);if(planning())return;if(buildMode){place(q.x,q.y);return}const hit=buildings.find(b=>occupies(b,q.x,q.y,.50001));if(hit){inspectBuilding(hit);return}
+function action(a){if(a==='fullscreen'){full();return}if(a==='pause'){if(planning()&&!paused&&!settingsOpen)closePanel();else togglePause();return}if(!started||paused||dead||settingsOpen)return;if(a==='lamp'&&!planning()){toggleLamp();return}if(a==='drink'&&!planning()){drink();return}if(a==='pack'){openPack();return}if(a==='unload'&&!planning()){unloadPack();return}if(a==='craft'||a==='build'||a==='skills'){selectTab(a);return}if(a==='panel'){togglePanel();return}if(a==='cancel'){dragLine=null;if(buildMode){buildMode=null;target=null;drawPanel();message('Placement canceled.')}else if(planning())closePanel();return}if(a==='eat'&&!planning())eat()}
+window.addEventListener('keydown',e=>{if(e.code==='Escape'&&dragLine){e.preventDefault();action('cancel');return}if($('buildingInfo').open){if(e.code==='Escape'){e.preventDefault();$('buildingInfo').close()}else if(e.shiftKey&&e.code==='KeyM')$('buildingInfo').close();else return;if(e.code==='Escape')return}if(e.shiftKey&&!e.ctrlKey&&!e.altKey&&e.code==='KeyM'&&started&&!dead&&!settingsOpen&&!infoOpen&&!setupOpen){e.preventDefault();if(e.repeat)return;if($('cargo').open)$('cargo').close();if(planning())closePanel();if(!paused)togglePause();returnToMenu(false);return}if($('cargo').open){if(e.code===binds.lamp){e.preventDefault();if(!e.repeat)$('lampUse').click();return}if(e.code===binds.pack||e.code===binds.unload){e.preventDefault();if(!e.repeat){if(e.code===binds.pack)$('cargo').close();else unloadPack()}}return}if(settingsOpen){if(capture){e.preventDefault();e.stopPropagation();if(e.code==='Escape'){capture=null;drawBinds();return}if(/^Digit[1-9]$/.test(e.code)){capture=null;drawBinds();return}if(!e.code||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;let old=binds[capture],other=Object.keys(binds).find(k=>k!==capture&&binds[k]===e.code);if(other&&old==='Mouse1')return;if(other)binds[other]=old;binds[capture]=e.code;capture=null;saveBinds();drawBinds()}else if(e.code==='Escape'){e.preventDefault();closeSettings()}return}if(infoOpen){if(e.code==='Escape'){e.preventDefault();closeInfo()}return}if(setupOpen&&e.code==='Escape'){e.preventDefault();showSetup(false);return}if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^Digit[1-9]$/.test(e.code)&&started){e.preventDefault();if(!e.repeat)activateQuick(Number(e.code.slice(-1))-1);return}let a=Object.keys(binds).find(k=>binds[k]===e.code);if(!a)return;if(!started&&a!=='fullscreen')return;e.preventDefault();if(!frozen()||(planning()&&tab==='build'&&['up','down','left','right'].includes(a)))keys.add(e.code);if(!e.repeat){if(a==='gather')gather();else action(a)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{dragLine=null;keys.clear();touch.clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!dead&&!settingsOpen)togglePause()});function pointer(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left+cam.x)/T,y:(e.clientY-r.top+cam.y)/T}}c.addEventListener('pointerdown',e=>{if(!started||paused||settingsOpen||dead||e.button!==0)return;c.focus();trackCursor(e);let q=pointer(e);if(planning())return;if(buildMode){if(startLine(e,q))return;place(q.x,q.y);return}const hit=buildings.find(b=>occupies(b,q.x,q.y,.50001));if(hit){inspectBuilding(hit);return}
 if(binds.attack==='Mouse1'&&!frozen()&&e.pointerType!=='touch'){
  e.preventDefault();keys.add('Mouse1');if(c.hasPointerCapture(e.pointerId)===false&&e.isTrusted)c.setPointerCapture(e.pointerId);attack()
 }});
-function releaseAttack(e){if(e.button===0||e.type!=='pointerup')keys.delete('Mouse1')}
+function releaseAttack(e){endLine(e);if(e.button===0||e.type!=='pointerup')keys.delete('Mouse1')}
 window.addEventListener('pointerup',releaseAttack,true);
 window.addEventListener('pointercancel',releaseAttack,true);
 c.addEventListener('lostpointercapture',releaseAttack);
-c.addEventListener('pointermove',e=>{if(!(e.buttons&1))keys.delete('Mouse1')});c.addEventListener('pointermove',e=>{trackCursor(e);hover=pointer(e)});c.addEventListener('pointerleave',()=>hover=null);c.addEventListener('contextmenu',e=>{e.preventDefault();action('cancel')});document.querySelectorAll('[data-move]').forEach(b=>{let a=b.dataset.move;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)});document.querySelectorAll('[data-action]').forEach(b=>{let a=b.dataset.action;if(a==='eat')b.onclick=eat;else{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)}});function panConstruction(dt){let dx=Number(down("right"))-Number(down("left")),dy=Number(down("down"))-Number(down("up"));if(!dx&&!dy)return;let l=Math.hypot(dx,dy);cam.x=clamp(cam.x+dx/l*dt*T*18,0,Math.max(0,W*T-vw));cam.y=clamp(cam.y+dy/l*dt*T*18,0,Math.max(0,H*T-vh));hover=null;}function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;if(started&&!frozen()&&!dead){update(dt);if(!dead&&elapsed-lastSaveTime>=30)saveWorld(true)}else if(planning()&&tab==='build'&&!paused&&!settingsOpen)panConstruction(dt);render();requestAnimationFrame(frame)}updateHint();init();showMenu('DEADHOLD','L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.',false);requestAnimationFrame(frame)})();
+c.addEventListener('pointermove',e=>{if(!(e.buttons&1))keys.delete('Mouse1')});c.addEventListener('pointermove',e=>{trackCursor(e);hover=pointer(e);if(dragLine)dragLine.end=hover});c.addEventListener('pointerleave',()=>hover=null);c.addEventListener('contextmenu',e=>{e.preventDefault();action('cancel')});document.querySelectorAll('[data-move]').forEach(b=>{let a=b.dataset.move;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)});document.querySelectorAll('[data-action]').forEach(b=>{let a=b.dataset.action;if(a==='eat')b.onclick=eat;else{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)}});function panConstruction(dt){let dx=Number(down("right"))-Number(down("left")),dy=Number(down("down"))-Number(down("up"));if(!dx&&!dy)return;let l=Math.hypot(dx,dy);cam.x=clamp(cam.x+dx/l*dt*T*18,0,Math.max(0,W*T-vw));cam.y=clamp(cam.y+dy/l*dt*T*18,0,Math.max(0,H*T-vh));hover=null;}function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;if(started&&!frozen()&&!dead){update(dt);if(!dead&&elapsed-lastSaveTime>=30)saveWorld(true)}else if(planning()&&tab==='build'&&!paused&&!settingsOpen)panConstruction(dt);render();requestAnimationFrame(frame)}
+// Challenge • infrastructure, power networks and persistent world state
+const tech={
+ generator:{name:'Power Station',grade:'A',shape:[2,3],hp:[300,480,720,1050,1500],seconds:30},
+ radar:{name:'Radar Station',grade:'S',shape:[2,2],hp:[200,400,600,800,1000],seconds:60,boss:'Revenant'},
+ repair:{name:'Automatic Repair Station',grade:'SS',shape:[2,2],hp:[500,1000,1500,2000,2500],seconds:180,boss:'Stalker'},
+ shield:{name:'Shield Generator',grade:'SSS',shape:[3,3],hp:[1000,2000,3000,4000,5000],seconds:300,boss:'Behemoth'}
+};
+const techCosts=[[[100,40,50,65,80],[30,0,0,0,0],[0,20,0,0,0],[0,0,25,0,0],[0,0,0,30,0],[25,0,0,0,40],[20,10,15,20,25],[2,1,2,2,3]],[[250,300,350,400,450],[100,125,150,175,200],[50,75,100,125,150],[25,50,75,100,125],[25,35,45,55,65],[15,25,35,45,55],[20,30,40,50,60],[2,4,6,8,10]],[[500,625,750,875,1000],[250,300,350,400,450],[100,125,150,175,200],[50,75,100,125,150],[50,75,100,125,150],[50,75,100,125,150],[30,45,60,75,90],[5,8,11,14,17]],[[1000,1250,1500,1750,2000],[500,625,750,875,1000],[250,300,350,400,450],[150,200,250,300,350],[100,150,200,250,300],[100,150,200,250,300],[50,75,100,125,150],[10,15,20,25,30]]];
+const techTypes=Object.keys(tech),shieldRanges=[125,188,250,313,375];
+function techStats(type,i){
+ const n=i+1;
+ return ({generator:(100+50*i)+' power · '+100*n+' tiles',radar:'Full map · scan every '+(45-i*9)+'s',repair:2*n+' HP/s · '+10*n+' tiles · 1 scrap/10 HP',shield:2000*n+' shield · '+shieldRanges[i]+' tiles · +'+20*n+'/s · '+5*n+'% slow'})[type]+(type==='generator'?'':' · ⚡ '+5*n)+' · '+tech[type].seconds*n+'s build'
+}
+techTypes.forEach((type,j)=>{
+ const t=tech[type];structureNames.push(t.name);buildCats[0].types.push(type);
+ tiers.forEach((tier,i)=>{
+  const cost={};['scrap','stone',...metals,'components','cores'].forEach((k,n)=>{let v=techCosts[j][n][i];if(v)cost[k]=v});
+  builds.push({id:type+i,type,tier:i,title:tier.name+' '+t.name,hp:t.hp[i],cost,desc:t.grade+' · '+techStats(type,i),advanced:true,color:tier.color})
+ })
+});
+buildCats[0].label='All ('+structureNames.length+')';
+buildCats.push({id:'tech',label:'Technology',types:techTypes});
+function techLock(r){
+ const t=tech[r.type],i=r.type==='radar'?3:4;
+ if(t.boss&&!challenge.learned.includes(r.type))return 'Requires The '+t.boss+' blueprint';
+ return (town()?.tier??-1)<i?'Requires '+tiers[i].name+' Town Center':''
+}
+const heavy=t=>['blast','ballistic','flametower','arc'].includes(t);
+const drawPower=b=>(['drill','farm','sawmill'].includes(b.type)?2:heavy(b.type)||['radar','shield','repair'].includes(b.type)?5:0)*(1+b.tier);
+const operational=b=>b.hp>0&&!b.site?.initial;
+const powerFactor=b=>b.lowPower?.25:1;
+let challenge,grid,shields,repairs,radars,boss,dragLine,impacts,gridDirty=true,radarCanvas=null,navDirty=true;
+function resetChallenge(saved){
+ challenge={next:Math.max(1,Math.floor((elapsed-535)/240)+2),forecast:null,waves:{},wins:0,rotation:[],learned:[],bolts:[],radar:[],scan:0,...saved};
+ dragLine=null;impacts=[];radarCanvas=null;boss=zombies.find(z=>z.boss)||null;
+ navDirty=true;gridDirty=true;rebuildGrid();resetRoutes();indexZombies();
+}
+function invalidate(){gridDirty=navDirty=true;routeCache.clear()}
+function beginSite(b,r,initial){
+ const duration=tech[r.type].seconds*(1+r.tier);
+ b.site={initial,tier:r.tier,duration,left:duration};
+ if(!initial)for(const [k,n] of Object.entries(r.cost))b.invested[k]=(b.invested[k]||0)+n;
+ invalidate()
+}
+function finishSite(b){
+ const s=b.site,hp=tech[b.type].hp[s.tier],ratio=b.hp/b.max;
+ b.tier=s.tier;b.max=hp;b.hp=hp*ratio;delete b.site;
+ if(b.type==='shield')b.charge=undefined;
+ invalidate();message(tech[b.type].name+' online · '+tiers[b.tier].name)
+}
+function rebuildGrid(){
+ const sources=[],consumers=[];shields=[];repairs=[];radars=[];grid={supply:0,demand:0,deficit:0};
+ for(const b of buildings){
+  b.lowPower=false;if(!operational(b))continue;
+  if(b.type==='town'||b.type==='generator'){
+   const home=b.type==='town',power=(home?10:100)*(1+b.tier*.5);
+   sources.push({pos:centerOf(b),range:home?50:100*(1+b.tier),power});grid.supply+=power
+  }
+  if(drawPower(b)){consumers.push(b);grid.demand+=drawPower(b)}
+  if(b.type==='shield')shields.push(b);
+  if(b.type==='repair')repairs.push(b);
+  if(b.type==='radar')radars.push(b)
+ }
+ // Connected coverage circles pool capacity. Count each generator once.
+ const nets=[];
+ for(const s of sources){
+  let group=[s];
+  for(let i=nets.length-1;i>=0;i--)if(nets[i].some(t=>dist(t.pos,s.pos)<=t.range+s.range))group.push(...nets.splice(i,1)[0]);
+  nets.push(group)
+ }
+ for(const net of nets){
+  net.power=net.reduce((n,s)=>n+s.power,0);net.used=0;net.loads=[]
+ }
+ for(const b of consumers){
+  const pos=centerOf(b),net=nets.find(g=>g.some(s=>dist(s.pos,pos)<=s.range));
+  if(net){net.used+=drawPower(b);net.loads.push(b)}else{b.lowPower=true;grid.deficit+=drawPower(b)}
+ }
+ for(const net of nets)if(net.used>net.power){grid.deficit+=net.used-net.power;for(const b of net.loads)b.lowPower=true}
+ for(const b of shields){
+  b.limit=2000*(b.tier+1)*powerFactor(b);b.charge=Math.min(b.charge??b.limit,b.limit);b.wait??=0
+ }
+ gridDirty=false
+}
+function covering(o){
+ let best=null;
+ for(const b of shields)if(b.hp>0&&b.charge>0&&(!best||b.tier>best.tier||b.tier===best.tier&&b.charge>best.charge)&&dist(centerOf(b),o)<=shieldRanges[b.tier])best=b;
+ return best
+}
+function shieldSlow(z){
+ let slow=0;
+ for(const b of shields)if(b.hp>0&&b.charge>0&&dist(centerOf(b),z)<=shieldRanges[b.tier])slow=Math.max(slow,.05*(1+b.tier)*powerFactor(b));
+ return slow
+}
+function damageStructure(b,n){
+ if(b.hp<=0)return;
+ const pos=centerOf(b),shield=covering(pos);
+ if(shield){
+  const absorbed=Math.min(n,shield.charge);shield.charge-=absorbed;n-=absorbed;shield.wait=10;
+  if(impacts.length<60)impacts.push({...pos,life:.34})
+ }
+ b.hp-=n;if(b.hp>0)return;
+ if(b.type==='town'){fallTown();return}
+ if(b.type==='shield')impacts.push({...pos,life:1,burst:true});
+ const i=buildings.indexOf(b);if(i>=0)buildings.splice(i,1);
+ invalidate();rebuildGrid()
+}
+function upkeep(dt){
+ for(const b of buildings)if(b.site&&(b.site.left-=dt)<=0)finishSite(b);
+ if(gridDirty)rebuildGrid();
+ for(const b of shields){
+  const active=Math.max(0,dt-b.wait);b.wait=Math.max(0,b.wait-dt);
+  b.charge=Math.min(b.limit,b.charge+active*20*(1+b.tier)*powerFactor(b))
+ }
+ if(repairs.length){
+  const taken=new Set();
+  for(const station of repairs){
+   const origin=centerOf(station);let target=null;
+   for(const b of buildings)if(b.hp>0&&b.hp<b.max&&!taken.has(b)&&(!target||b.hp/b.max<target.hp/target.max)&&dist(origin,centerOf(b))<=10*(1+station.tier))target=b;
+   station.beam=null;if(!target)continue;
+   taken.add(target);station.credit??=0;
+   let amount=Math.min(target.max-target.hp,dt*2*(station.tier+1)*powerFactor(station));
+   while(amount>1e-9){
+    if(station.credit<1e-9){if(inv.scrap<1)break;inv.scrap--;station.credit=10}
+    const n=Math.min(station.credit,amount);
+    target.hp=Math.min(target.max,target.hp+n);station.credit-=n;amount-=n;station.beam=centerOf(target)
+   }
+  }
+ }
+ impacts=impacts.filter(a=>(a.life-=dt)>0);
+ scanWorld(dt)
+}
+const climates=['Sunny','Cloudy','Windy','Rain','Snow','Thunderstorm','Blizzard'];
+const climateRate=[1,1,1,.85,.85,.6,.5];
+function weatherIndex(){return (Math.floor(elapsed/120)+seedNumber(worldSeed)%7)%7}
+function scanSeconds(b,w=weatherIndex()){return (45-9*b.tier)/(climateRate[w]*powerFactor(b))}
+function scanWorld(dt){
+ if(!radars.length){challenge.scan=0;challenge.radar=[];radarCanvas=null;return}
+ const seconds=Math.min(...radars.map(b=>scanSeconds(b)));
+ challenge.scan+=dt/seconds;
+ if(challenge.scan>=1){
+  challenge.scan%=1;challenge.radar=zombies.filter(z=>!z.boss).map(z=>[z.x,z.y,z.kind]);radarCanvas=null
+ }
+}
+function stationReadout(b){
+ if(b.site)return (b.site.initial?'Construction':'Upgrade')+' · '+Math.ceil(b.site.left)+'s remaining';
+ const n=drawPower(b);
+ return (n?'⚡ '+n+' · '+(b.lowPower?'25% efficiency':'Online'):'')+(b.type==='shield'?' · '+Math.ceil(b.charge)+' / '+b.limit+' shield HP':b.type==='radar'?' · '+climates[weatherIndex()]+' · '+scanSeconds(b).toFixed(1)+'s per scan':b.type==='town'?'Generates '+(10+5*b.tier)+' power within 50 tiles':'')
+}
+
+
+// Nightfall is 55 seconds after the 08:00 start. Each subsequent day lasts 120s.
+const due=n=>535+240*(n-1),difficulty=()=>mode==='easy'?1:mode==='hard'?3:2;
+const edges=['North','East','South','West'];
+const bosses={
+ behemoth:{name:'The Behemoth',armor:1500,melee:150,shot:25,speed:.75,range:8,delay:4,wind:2,radius:10,aura:1,plan:'shield',color:'#ffb35b'},
+ stalker:{name:'The Stalker',armor:500,melee:75,shot:25,speed:1.75,range:6,delay:1.5,wind:.75,radius:10,aura:1,plan:'repair',color:'#a8ef80'},
+ revenant:{name:'The Revenant',armor:1000,melee:100,shot:75,speed:1,range:12,delay:3,wind:1.5,radius:20,aura:1.5,plan:'radar',color:'#7ce6ff'}
+};
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function wavePlan(n){
+ const total=difficulty()*(150+25*(n-1)),count=1+Math.floor(rand()*(n>=20?4:n>=10?3:n>=5?2:1));
+ // One random offset rounds cumulative boundaries without bias or changing the total.
+ const r=rand(),a=Math.floor(total*.70+r),b=Math.floor(total*.90+r),c=Math.floor(total*.97+r),d=Math.floor(total*.995+r);
+ return {n,total,sides:shuffle([0,1,2,3]).slice(0,count),counts:[a,b-a,c-b,d-c,total-d],estimate:rand()*2-1}
+}
+function edgeCells(side){
+ const cells=[];
+ for(let i=0;i<(side%2?H:W);i++)for(let j=0;j<5;j++){
+  const x=.5+[i,W-1-j,i,j][side],y=.5+[j,i,H-1-j,i][side],k=cell(x,y);
+  if(reachable[k]&&!solid(x,y,true)&&!protectedSpawn(x,y)&&dist(p,{x,y})>7)cells.push({x,y})
+ }
+ return shuffle(cells)
+}
+function launchWave(plan){
+ const {n,total,counts}=plan;
+ const lanes=plan.sides.map(edgeCells).filter(l=>l.length);
+ if(!lanes.length)for(const side of [0,1,2,3]){let lane=edgeCells(side);if(lane.length)lanes.push(lane)}
+ if(!lanes.length)return false;
+ let kinds=[];
+ counts.forEach((count,i)=>{for(let j=0;j<count;j++)kinds.push(['normal','advanced','elite',null,'climber'][i]||['tank','brute','runner'][Math.floor(rand()*3)])});
+ shuffle(kinds);
+ for(let i=0;i<total;i++){
+  const lane=lanes[i%lanes.length],j=Math.floor(i/lanes.length),q=lane[j%lane.length];
+  const z=makeZombie(q.x,q.y,true,town(),kinds[i]);z.wave=n;
+  if(j>=lane.length)z.entry=Math.floor(j/lane.length)*.65;
+  zombies.push(z)
+ }
+ challenge.waves[n]=total;challenge.next=n+1;challenge.forecast=null;
+ message('Horde '+n+' has arrived!');
+ if(n>=5&&(n-5)%3===0&&!boss)spawnBoss(lanes[0][0]);
+ return true
+}
+function events(dt){
+ const left=due(challenge.next)-elapsed;
+ if(left<=120&&!challenge.forecast){challenge.forecast=wavePlan(challenge.next);message('Horde approaching · next nightfall')}
+ if(left<=0&&elapsed>=(challenge.retry||0)&&!launchWave(challenge.forecast))challenge.retry=elapsed+2;
+ for(let i=challenge.bolts.length-1;i>=0;i--){
+  let a=challenge.bolts[i],step=Math.min(dt,a.left);a.left-=step;a.x+=step*a.dx;a.y+=step*a.dy;
+  const hit=dist(a,p)<.55;
+  if(hit)hurtPlayer(a.damage);
+  if(hit||a.left<=0)challenge.bolts.splice(i,1)
+ }
+}
+function hordeCredit(n){
+ if(!challenge.waves[n]||--challenge.waves[n])return;
+ delete challenge.waves[n];
+ const q=difficulty()*(n+4);xp(5*q);
+ piles.push({x:p.x,y:p.y,dropped:elapsed,crate:'Supply',items:{wood:2*q,stone:q,scrap:3*q,fiber:q}});
+ message('Horde '+n+' cleared · +'+5*q+' base XP · supply crate at your feet')
+}
+let alarmContext;
+function armAlarm(){
+ try{alarmContext??=new AudioContext();if(alarmContext.state==='suspended')alarmContext.resume()}catch{}
+}
+window.addEventListener('pointerdown',armAlarm,{once:true});window.addEventListener('keydown',armAlarm,{once:true});
+function alarm(){
+ if(!alarmContext)return;
+ const a=alarmContext,o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+ o.type='sawtooth';o.frequency.value=90;o.frequency.exponentialRampToValueAtTime(310,t+.55);g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.0001,t+1);o.connect(g).connect(a.destination);o.start();o.stop(t+1)
+}
+function spawnBoss(q){
+ if(boss)return;
+ if(!challenge.rotation.length)challenge.rotation=shuffle(Object.keys(bosses));
+ const id=challenge.rotation.pop(),t=bosses[id],hp=2500+250*challenge.wins;
+ boss={...makeZombie(q.x,q.y,false,p,'normal'),boss:id,hp,max:hp,plate:t.armor,wind:0};
+ zombies.push(boss);message(t.name+' is hunting you!');alarm()
+}
+function buff(z){return boss&&boss!==z&&boss.hp>0&&dist(z,boss)<=bosses[boss.boss].radius?bosses[boss.boss].aura:0}
+function bossAct(z,dt){
+ const t=bosses[z.boss],d=dist(z,p);
+ if(z.wind>0){
+  z.wind=Math.max(0,z.wind-dt);
+  if(!z.wind){
+   const dx=z.aimX-z.x,dy=z.aimY-z.y,time=Math.max(.05,Math.hypot(dx,dy)/6);
+   challenge.bolts.push({x:z.x,y:z.y,dx:dx/time,dy:dy/time,left:time,damage:t.shot});
+   z.cool=t.delay
+  }
+  return
+ }
+ if(z.cool<=0&&d<=t.range){
+  if(d<.9){hurtPlayer(t.melee);z.cool=t.delay}
+  else{z.wind=t.wind;z.aimX=p.x;z.aimY=p.y}
+  return
+ }
+ if(d>.8)walkRoute(z,playerField(),dt*t.speed*pace(z),true)
+}
+function dropChance(base,cap,wins){return Math.min(cap,base+.05*wins)}
+function bossLoot(id,wins){
+ const roll=(a,b)=>a+Math.floor(rand()*(b-a+1)),hit=(a,b=1)=>rand()<dropChance(a,b,wins);
+ const items={scrap:roll(150,300),gold:roll(50,150),platinum:roll(25,75),components:roll(15,40)};
+ if(hit(.75))items.cores=roll(2,8);
+ if(hit(.4))items.rare=1;
+ if(hit(.1,.5))items.legendary=1;
+ const plan=bosses[id].plan;
+ if(!challenge.learned.includes(plan)&&hit(.5))items[plan+'Plan']=1;
+ return items
+}
+function defeatBoss(z){
+ const items=bossLoot(z.boss,challenge.wins);
+ piles.push({x:z.x,y:z.y,dropped:elapsed,crate:'Boss',items});
+ challenge.wins++;boss=null;xp(250);
+ message(bosses[z.boss].name+' defeated · boss crate dropped')
+}
+const specialKeys=['shieldPlan','repairPlan','radarPlan','rare','legendary'];
+Object.assign(names,{shieldPlan:'Shield Generator blueprint',repairPlan:'Automatic Repair Station blueprint',radarPlan:'Radar Station blueprint',rare:'Rare · Gold gear',legendary:'Legendary · Diamond gear'});
+function collectSpecial(k){
+ const plan=k.slice(0,-4);
+ if(tech[plan]){
+  if(!challenge.learned.includes(plan))challenge.learned.push(plan);
+  return tech[plan].name+' unlocked'
+ }
+ const rank=k==='rare'?4:5;
+ const options=weaponKeys.filter(w=>weaponRank(w)<rank);
+ if(options.length){
+  const w=options[Math.floor(rand()*options.length)];p.loadout[w]=rank;addQuick(w);if(p.equipped===w)p.weapon=rank;
+  return weaponPower(w,rank).name
+ }
+ const slot=gearSlots.find(k=>gearRank(k)<rank);
+ if(slot){setGear(slot,rank,gearMax(slot,rank));return names[k]+' · '+slot}
+ // Preserve stronger gear. Store a spare wearable for use after damage.
+ p.spares??={rare:0,legendary:0};p.spares[k]++;return names[k]+' spare'
+}
+function intelligence(){
+ const f=challenge.forecast;
+ if(!f)return '';
+ const left=Math.max(0,Math.ceil(due(f.n)-elapsed)),rank=Math.max(-1,...radars.map(b=>b.tier));
+ let line='HORDE '+f.n+'  ·  '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ if(rank>=0)line+='  ·  '+(rank>=3?f.total:'~'+Math.round(f.total*(1+f.estimate*(rank===0?.25:.10))))+' infected';
+ if(rank>=2)line+='  ·  '+f.sides.map(i=>edges[i]).join(' / ');
+ if(rank===4){const [a,b,c,d,e]=f.counts;line+='  ·  '+a+' normal / '+b+' advanced / '+c+' elite / '+(d+e)+' special ('+e+' climbers)'}
+ return line
+}
+
+
+// Shared reverse paths: each reachable region inherits its highest priority targets.
+// A multi-source breadth-first search resolves ties by walking distance.
+const area=W*H,cell=(x,y)=>Math.floor(y)*W+Math.floor(x),offsets=[1,-1,W,-W];
+const adj=Array.from({length:area},(_,k)=>offsets.map(d=>k+d).filter(n=>n>=0&&n<area&&Math.abs(n%W-k%W)<=1));
+const queue49=new Int32Array(area),occupied=new Array(area),terrain49=new Uint8Array(area);
+let fallbackFields,primary,climbField,heroField,heroCell,heroRefresh,wallField,groups,groupClock,cohorts,navVersion=0;
+const brain=new WeakMap();
+function resetRoutes(){primary=heroField=wallField=climbField=null;heroCell=-1;heroRefresh=groupClock=0;groups=new Map();cohorts=new WeakMap();navDirty=true}
+function priority(b){
+ const t=b.type;
+ return t==='town'?1:t==='gate'?2:heavy(t)?3:isTurret(t)?4:t==='generator'?5:t==='shield'?6:t==='repair'?7:t==='watchtower'?8:t==='radar'?9:t==='warehouse'?10:productionTypes.includes(t)?11:stations.includes(t)||t==='bench'?12:13
+}
+function passable(k,allow){
+ const b=occupied[k];
+ return !terrain49[k]&&(!b||b.type==='sandbag'||b.type==='wire'||b.type===allow)
+}
+function field49(){return {steps:new Int32Array(area).fill(-1),next:new Int32Array(area).fill(-1),goal:new Array(area)}}
+function fillField(f,targets,allow='',skip=null){
+ let head=0,tail=0;
+ function add(k,d,next,b){
+  if(f.steps[k]>=0||!passable(k,allow)||skip?.(k))return;
+  f.steps[k]=d;f.next[k]=next;f.goal[k]=b;queue49[tail++]=k
+ }
+ for(const t of targets){
+  if(t===p){const k=cell(p.x,p.y);add(k,0,k,t);if(f.steps[k]<0)for(const n of adj[k])add(n,1,n,t)}
+  else for(const q of footprint(t)){const k=cell(q.x,q.y);for(const n of adj[k])add(n,1,k,t)}
+ }
+ while(head<tail){
+  const k=queue49[head++],b=allow==='gate'&&occupied[k]?.type==='gate'?occupied[k]:f.goal[k];
+  for(const n of adj[k])add(n,f.steps[k]+1,k,b)
+ }
+ return f
+}
+function navBuild(){
+ occupied.fill(null);
+ for(let k=0;k<area;k++){const o=resourceGrid.get(k);terrain49[k]=Number(blockedTerrain(k%W,Math.floor(k/W))||o?.type==='tree'||o?.type==='rock')}
+ const by=Array.from({length:14},()=>[]);
+ for(const b of buildings){
+  for(const q of footprint(b))occupied[cell(q.x,q.y)]=b;
+  if(!['wall','wire','sandbag','trap','gate'].includes(b.type))by[priority(b)].push(b)
+ }
+ const hasGates=buildings.some(b=>b.type==='gate');
+ fallbackFields=new Map();primary=field49();
+ for(let i=1;i<14;i++)if(by[i].length){
+  fillField(primary,by[i]);
+  if(hasGates){
+   const gates=fillField(field49(),by[i],'gate');
+   for(let k=0;k<area;k++)if(primary.steps[k]<0&&gates.goal[k]?.type==='gate'&&passable(k)){
+    primary.goal[k]=gates.goal[k];primary.steps[k]=gates.steps[k];primary.next[k]=gates.next[k]
+   }
+  }
+ }
+ climbField=null;heroField=null;wallField=null;navDirty=false;navVersion++;groupClock=0
+}
+function playerField(){
+ const k=cell(p.x,p.y);
+ if(!heroField||heroCell!==k&&elapsed>=heroRefresh){heroCell=k;heroRefresh=elapsed+.35;heroField=fillField(field49(),[p])}
+ return heroField
+}
+function groupSize(n){return n<100?1:n<250?10:n<500?25:n<1000?50:n<2500?100:n<5000?150:250}
+function regroup(){
+ groups.clear();cohorts=new WeakMap();const size=groupSize(zombies.length);groupClock=.8;
+ if(size===1)return;
+ let id=0;
+ for(const z of zombies){
+  if(z.boss||z.kind==='climber')continue;
+  const k=cell(z.x,z.y),target=primary.goal[k];if(!target||primary.steps[k]<=2)continue;
+  const key=cell(target.x,target.y)*area+Math.floor(z.y/8)*W+Math.floor(z.x/8);
+  let g=groups.get(key);
+  if(!g||g.count===size){g={count:0,target,route:new Map(),refresh:elapsed+(++id%16)*.05};groups.set(key,g)}
+  g.count++;cohorts.set(z,g)
+ }
+}
+function nextStep(z,f,k){
+ const g=cohorts.get(z);
+ if(!g||f!==primary||f.steps[k]<=2||g.target!==f.goal[k])return f.next[k];
+ if(g.refresh<=elapsed){g.route.clear();g.refresh=elapsed+.8}
+ if(!g.route.has(k)){
+  let q=k;
+  for(let i=0;i<12&&f.steps[q]>1&&!g.route.has(q);i++){g.route.set(q,f.next[q]);q=f.next[q]}
+ }
+ return g.route.get(k)??f.next[k]
+}
+function walkRoute(z,f,speed,independent=false){
+ const k=cell(z.x,z.y);let n=independent?f.next[k]:nextStep(z,f,k);
+ if(n<0)return;
+ const b=occupied[n],climber=z.kind==='climber';
+ if(b?.type==='wall'&&climber&&z.crossed!==n){
+  if(!z.climb)z.climb={tile:n,left:3};
+  return
+ }
+ if(b&&!passable(n,climber?'wall':''))n=k;
+ if(z.crossed!==undefined&&k!==z.crossed&&n!==z.crossed)delete z.crossed;
+ const here=f.goal[k]===p&&f.steps[k]===0;
+ let x=here?p.x:n%W+.5,y=here?p.y:Math.floor(n/W)+.5;
+ // Center before turning at a blocked corner.
+ if(!here&&n!==k){
+  if(Math.abs(n-k)===1&&Math.abs(z.y-y)>.08)x=k%W+.5;
+  if(Math.abs(n-k)===W&&Math.abs(z.x-x)>.08)y=Math.floor(k/W)+.5
+ }
+ const dx=x-z.x,dy=y-z.y,len=Math.hypot(dx,dy)||1,m=Math.min(speed,len)/len;
+ z.x+=dx*m;z.y+=dy*m
+}
+function pace(z){
+ const slow=Math.max(z.shock>0?.3:0,lightSlow(z,litWatch),shieldSlow(z));
+ return (night()?1.5:.8)*(mode==='hard'?1.25:mode==='easy'?.75:1)*(1-slow)
+}
+let litWatch=[];
+function runAI(dt){
+ if(navDirty)navBuild();
+ groupClock-=dt;if(groupClock<=0)regroup();
+ litWatch=night()?buildings.filter(b=>b.type==='watchtower'):[];
+ for(let j=zombies.length-1;j>=0;j--){
+  const z=zombies[j];if(z.entry>0){z.entry-=dt;continue}
+  z.cool=Math.max(0,z.cool-dt);z.hit=Math.max(0,z.hit-dt);if(z.shock>0)z.shock=Math.max(0,z.shock-dt);
+  if(z.boss){bossAct(z,dt);continue}
+  const k=cell(z.x,z.y),tileB=occupied[k],wire=tileB?.type==='wire',sand=tileB?.type==='sandbag';
+  if(wire||sand){
+   damageStructure(tileB,dt*(wire?1:.5));
+   if(wire){damageZombie(z,8*dt);if(defeatZombie(z))continue}
+  }
+  const climbing=z.kind==='climber';
+  if(z.climb){
+   if(occupied[z.climb.tile]?.type!=='wall')delete z.climb;
+   else if((z.climb.left-=dt)>0)continue;
+   else{z.crossed=z.climb.tile;delete z.climb}
+  }
+  let f=primary;
+  if(climbing){
+   climbField??=fillField(field49(),[town()],'wall');
+   if(climbField.goal[k])f=climbField
+  }
+  let state=brain.get(z);
+  if(!state||state.epoch!==navVersion){state={epoch:navVersion,best:Infinity,since:elapsed};brain.set(z,state)}
+  if(state.failed&&state.failed===f.goal[k]){
+   const skip=state.failed;
+   if(!fallbackFields.has(skip)){
+    const alt=field49();
+    for(let rank=1;rank<=13;rank++)fillField(alt,buildings.filter(b=>b!==skip&&!['wire','sandbag','trap','gate','wall'].includes(b.type)&&priority(b)===rank));
+    fallbackFields.set(skip,alt)
+   }
+   f=fallbackFields.get(skip)
+  }
+  if(!f.goal[k])f=playerField();
+  if(!f.goal[k]){
+   z.blocked=(z.blocked||0)+dt;if(z.blocked<30)continue;
+   wallField??=fillField(field49(),buildings.filter(b=>b.type==='wall'));
+   f=wallField;if(!f.goal[k])continue
+  }else z.blocked=0;
+  const goal=f.goal[k];if(goal.hp<=0)continue;
+  if(goal!==state.goal||f.steps[k]<state.best){state.goal=goal;state.best=f.steps[k];state.since=elapsed}
+  const bonus=buff(z),stats=zombieStats(z),next=f.next[k];
+  const contact=goal===p?dist(z,p)<.9:occupied[next]===goal&&Math.hypot(z.x-next%W-.5,z.y-Math.floor(next/W)-.5)<1.16;
+  if(contact){
+   state.since=elapsed;
+   if(z.cool<=0){
+    const damage=(mode==='hard'?12:mode==='easy'&&goal===p?4:7)*stats.damage*(1+.30*bonus);
+    if(goal===p)hurtPlayer(damage);else damageStructure(goal,damage);
+    if(dead)return;z.cool=(goal===p?.9:.8)/(1+.2*bonus)
+   }
+   continue
+  }
+  if(elapsed-state.since>=30&&goal!==p&&goal.type!=='wall'){state.failed=goal;state.since=elapsed;continue}
+  walkRoute(z,f,dt*pace(z)*stats.speed*(wire?.5:sand?.65:1)*(1+.25*bonus),climbing)
+ }
+}
+const buckets=new Map(),bucketKey=(x,y)=>Math.floor(y/8)*W+Math.floor(x/8);
+function indexZombies(){
+ buckets.clear();
+ for(const z of zombies){let k=bucketKey(z.x,z.y),a=buckets.get(k);if(!a)buckets.set(k,a=[]);a.push(z)}
+}
+function localTargets(o,r){
+ const found=[];
+ for(let y=Math.floor((o.y-r)/8);y<=Math.floor((o.y+r)/8);y++)for(let x=Math.floor((o.x-r)/8);x<=Math.floor((o.x+r)/8);x++){
+  const list=buckets.get(y*W+x);if(list)for(const z of list)if(z.hp>0)found.push(z)
+ }
+ return found
+}
+function defensiveSight(z,o,source){
+ const high=heavy(source.type),steps=Math.ceil(dist(z,o)*4);
+ for(let i=1;i<steps;i++){
+  const x=o.x+(z.x-o.x)*i/steps,y=o.y+(z.y-o.y)*i/steps,k=cell(x,y),b=occupied[k];
+  if(b===source)continue;
+  if(b&&!['wire','sandbag'].includes(b.type)&&!(high&&(b.type==='wall'||isTurret(b.type)&&!heavy(b.type))))return false;
+  if(terrain49[k]&&tile(x,y)?.kind!=='water'&&!(high&&resourceGrid.get(k)?.type==='tree'))return false
+ }
+ return true
+}
+
+
+function validChallenge(s){
+ if(s.p.spares&&!['rare','legendary'].every(k=>Number.isSafeInteger(s.p.spares[k])&&s.p.spares[k]>=0))return false;
+ const v=s.challenge;if(!v)return s.version!=='0.49';
+ const non=n=>Number.isFinite(n)&&n>=0,arr=Array.isArray;
+ if(!Number.isSafeInteger(v.next)||v.next<1||!Number.isSafeInteger(v.wins)||v.wins<0||!v.waves||!arr(v.rotation)||!v.rotation.every(k=>Object.hasOwn(bosses,k))||!arr(v.learned)||!v.learned.every(k=>techTypes.includes(k))||!arr(v.bolts)||!v.bolts.every(a=>a&&[a.x,a.y,a.dx,a.dy,a.left,a.damage].every(Number.isFinite))||!non(v.scan)||!arr(v.radar)||!v.radar.every(a=>arr(a)&&non(a[0])&&non(a[1])&&Object.hasOwn(zombieTypes,a[2])))return false;
+ const f=v.forecast;if(f&&(f.n!==v.next||!arr(f.sides)||!f.sides.length||!f.sides.every(i=>[0,1,2,3].includes(i))||!arr(f.counts)||f.counts.length!==5||!f.counts.every(n=>Number.isSafeInteger(n)&&n>=0)||f.total!==f.counts.reduce((a,b)=>a+b,0)||f.total!==(150+25*(f.n-1))*(['easy','normal','hard'].indexOf(s.mode)+1)))return false;
+ const counts={};let num=0;
+ for(const z of s.zombies){
+  if(!z||z.boss&&(!Object.hasOwn(bosses,z.boss)||++num>1||!non(z.plate)||!non(z.wind)))return false;
+  if(z.wave){if(!Number.isSafeInteger(z.wave)||z.wave<1)return false;counts[z.wave]=(counts[z.wave]||0)+1}
+ }
+ if(Object.keys(counts).length!==Object.keys(v.waves).length||Object.keys(counts).some(k=>counts[k]!==v.waves[k]))return false;
+ return s.buildings.every(b=>b&&non(b.credit??0)&&non(b.charge??0)&&non(b.wait??0)&&(!b.site||techTypes.includes(b.type)&&non(b.site.left)&&b.site.duration>0&&b.site.left<=b.site.duration&&b.site.tier===b.tier+(b.site.initial?0:1)&&b.site.tier<=4))
+}
+function spareButtons(info,button){
+ for(const key of ['rare','legendary'])if(p.spares?.[key]){
+  const k=gearSlots.find(s=>gearHP(s)<gearMax(s,gearRank(s)));
+  button(info,names[key]+' × '+p.spares[key]+' · restore '+(k||'armor'),()=>{if(k){setGear(k,gearRank(k),gearMax(k,gearRank(k)));p.spares[key]--;refresh();drawPack()}},!k)
+ }
+}
+let lineReach=false;
+function panLine(dt){
+ const q=dragLine;if(!cursor)return;
+ const axis=(pos,size)=>pos<45?-1:pos>size-45?1:0;
+ cam.x=clamp(cam.x+axis(cursor.x,vw)*dt*T*19,0,Math.max(0,W*T-vw));
+ cam.y=clamp(cam.y+axis(cursor.y,vh)*dt*T*19,0,Math.max(0,H*T-vh));
+ q.end={x:(cursor.x+cam.x)/T,y:(cursor.y+cam.y)/T}
+}
+function startLine(e,q){
+ const r=builds.find(r=>r.id===buildMode);
+ if(!['wall','wire','sandbag'].includes(r?.type)||r.tier)return false;
+ dragLine={x:Math.floor(q.x),y:Math.floor(q.y),end:q,id:r.id,pointer:e.pointerId};
+ if(e.isTrusted)c.setPointerCapture(e.pointerId);
+ return true
+}
+function segments(d){
+ const dx=Math.floor(d.end.x)-d.x,dy=Math.floor(d.end.y)-d.y,h=Math.abs(dx)>=Math.abs(dy);
+ const count=Math.min(100,1+Math.max(Math.abs(dx),Math.abs(dy))),r=builds.find(r=>r.id===d.id);
+ let available=Math.min(...Object.entries(r.cost).map(([k,n])=>Math.floor(inv[k]/n)));
+ const list=[];lineReach=dist(p,{x:d.x+.5,y:d.y+.5})<=BUILD_RANGE;
+ for(let i=0;i<count;i++){
+  const x=d.x+.5+(h?i*Math.sign(dx):0),y=d.y+.5+(h?0:i*Math.sign(dy)),ok=available>0&&validPlace(x,y);
+  if(ok)available--;list.push({x,y,ok})
+ }
+ lineReach=false;return list
+}
+function endLine(e){
+ const d=dragLine;if(!d||d.pointer!==e.pointerId)return;
+ dragLine=null;
+ if(e.type!=='pointerup'||e.button!==0||d.id!==buildMode||frozen()||dead)return;
+ d.end=pointer(e);let n=0;
+ const plan=segments(d);lineReach=dist(p,{x:d.x+.5,y:d.y+.5})<=BUILD_RANGE;
+ try{for(const q of plan)if(q.ok&&buildMode===d.id){place(q.x,q.y);n++}}finally{lineReach=false}
+ message(n+' segments built')
+}
+function previewLine(){
+ const d=dragLine;if(buildMode!==d.id){dragLine=null;return}
+ const list=segments(d),r=builds.find(r=>r.id===d.id);let n=0;
+ for(const q of list){
+  const x=(q.x-.5)*T-cam.x,y=(q.y-.5)*T-cam.y;
+  rect(x,y,T-1,T-1,q.ok?'#63eb9199':'#ee634688');if(q.ok)n++
+ }
+ const text=n+' / '+list.length+' · '+Object.entries(r.cost).map(([k,v])=>v*n+' '+names[k]).join(' · ');
+ ctx.font='bold 13px monospace';ctx.textAlign='center';
+ let w=ctx.measureText(text).width+26;rect((vw-w)/2,vh-153,w,24,'#162622');ctx.fillStyle='#ffdc93';ctx.fillText(text,vw/2,vh-136)
+}
+const svg49=body=>'<svg class="bicon" viewBox="0 0 36 36" aria-hidden="true">'+body+'</svg>';
+const itemArt={
+ components:svg49('<path fill="#457453" stroke="#b08b50" stroke-width="2" d="M3 5h29v23l-6 4H4Z"/><path stroke="#dbad65" fill="none" stroke-width="2" d="M5 10h8v14h16M6 27h4V16h19M20 6v23"/><path fill="#222d29" d="M8 12h10v10H8z"/><path stroke="#ffce7d" stroke-width="4" d="M22 7v13m6-13v13"/><path stroke="#f5edde" stroke-width="2" d="M22 8v6m6-6v6"/>'),
+ cores:svg49('<rect x="8" y="3" width="20" height="30" rx="5" fill="#444746" stroke="#cba677"/><path fill="#fa801c" d="M11 9h14v18H11z"/><path stroke="#fff092" stroke-width="4" d="M17 10v16"/><path stroke="#81512d" stroke-width="5" d="M6 7h24M6 29h24M6 18h24"/><path stroke="#f3cf82" stroke-dasharray="3 5" stroke-width="2" d="M9 7h20M9 29h20M9 18h20"/>'),
+ blueprints:svg49('<g transform="rotate(-22 18 18)"><path fill="#316791" stroke="#e1ce98" d="M6 5h23v26H6z"/><path stroke="#b3d9ef" fill="none" d="M10 19h15M18 9v17M9 12h17v12H9z"/><circle cx="18" cy="18" r="5" stroke="white" fill="none"/><path stroke="#86b9d2" stroke-width="5" d="M5 6h26M5 30h26"/><path stroke="#e9d3a8" stroke-width="2" d="M5 4v5m0 18v5"/></g>')
+};
+function itemLabel(k){return (itemArt[k]?'<span class="partsIcon" title="'+names[k]+'">'+itemArt[k]+' '+names[k]+'</span>':names[k])}
+function stationIcon(type){
+ const art={generator:'M6 29V12h7V5h4v7h12v17zM11 24h13v-7H11z',radar:'M4 13Q20 33 30 6L4 13M18 19v11M9 31h18M17 16l-5-11',repair:'M14 4h8v10h10v8H22v10h-8V22H4v-8h10z',shield:'M2 29a16 22 0 0 1 32 0h-6a10 15 0 0 0-20 0zM15 28V16h6v12z'};
+ return svg49('<path fill="'+(type==='shield'?'#76c8fb':'#cf9952')+'" stroke="#eed294" stroke-width="2" fill-rule="evenodd" d="'+art[type]+'"/>')
+}
+document.head.insertAdjacentHTML('beforeend','<style>.partsIcon svg{width:19px!important;height:19px!important;vertical-align:middle}#capacity49,#watch49{background:#191e1df2;border:1px solid #987341;color:#efce90;font:bold 11px system-ui;padding:4px 7px;border-radius:4px;box-shadow:inset 0 0 0 2px #292e29;text-align:center}#capacity49{pointer-events:auto;cursor:help;margin:3px 0}#watch49{position:absolute;top:78px;left:50%;transform:translateX(-50%);max-width:54vw;pointer-events:none}#watch49 progress{accent-color:#cf6751;width:100%;height:9px;display:block}#watch49:empty{display:none}#watch49 small{display:block;color:#9adbee;font-size:11px}#rightDock.plans #buildCategories{grid-template-columns:.8fr 1fr 1.25fr 1fr 1fr 1fr}#hud.building #watch49{display:none}#watch49 br+small{margin-top:-12px}#materials49{display:flex;justify-content:space-evenly;background:#142323de;border:1px solid #806441;border-radius:4px;pointer-events:auto;color:#e8d5ac;font:bold 10px monospace}#materials49 span{display:grid;justify-items:center;padding:1px}#materials49 svg{width:19px;height:19px}@media(max-height:710px){#materials49{display:none}}@media(max-width:950px){#rightDock.plans #buildCategories{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>');
+$('resourceDock').insertAdjacentHTML('afterbegin','<div id="capacity49"></div><div id="materials49"></div>');
+$('hud').insertAdjacentHTML('beforeend','<div id="watch49"></div>');
+function challengeHUD(){
+ const g=$('capacity49'),{demand,supply,deficit}=grid;
+ const stock=['components','cores','blueprints'].map(k=>'<span title="'+names[k]+' · '+inv[k]+' / '+capacity()+'">'+itemArt[k]+inv[k]+'</span>').join('');
+ if($('materials49').dataset.stock!==stock){$('materials49').innerHTML=stock;$('materials49').dataset.stock=stock}
+ g.textContent='⚡ '+demand+'/'+supply;
+ g.style.color=deficit?'#fc8063':supply===demand?'#f6dc68':'#91de90';
+ g.title='Generation '+supply+' · Consumption '+demand+' · Available '+(supply-demand+deficit)+' · Deficit '+deficit;
+ const lines=[intelligence()];
+ if(boss){
+  const t=bosses[boss.boss];lines.push(t.name+' · '+Math.ceil(boss.hp)+' / '+boss.max+' HP · '+Math.ceil(boss.plate)+' armor<progress max="'+boss.max+'" value="'+boss.hp+'"></progress>')
+ }
+ if(radars.length)lines.push('<small>'+climates[weatherIndex()]+' · Scan in '+Math.ceil((1-challenge.scan)*Math.min(...radars.map(b=>scanSeconds(b))))+'s</small>');
+ const html=lines.filter(Boolean).map(line=>'<div>'+line+'</div>').join('');if($('watch49').dataset.text!==html){$('watch49').innerHTML=html;$('watch49').dataset.text=html}
+}
+function actualLight(b){return lightRadius(b.type,b.tier)*powerFactor(b)}
+function radarMarkers(w,h){
+ if(radars.length&&challenge.radar.length){
+  if(!radarCanvas){
+   radarCanvas=document.createElement('canvas');radarCanvas.width=w;radarCanvas.height=h;
+   const pen=radarCanvas.getContext('2d');
+   for(const [x,y,k] of challenge.radar){pen.fillStyle=k==='normal'?'#ee715b':zombieTypes[k].color;pen.fillRect(x/W*w,y/H*h,2,2)}
+  }
+  mc.drawImage(radarCanvas,0,0)
+ }
+ if(boss){
+  mc.save();mc.translate(boss.x/W*w,boss.y/H*h);mc.rotate(Math.PI/4);mc.fillStyle='#28191d';mc.fillRect(-5,-5,10,10);mc.fillStyle=bosses[boss.boss].color;mc.fillRect(-4,-4,8,8);mc.fillStyle='#8d2038';mc.fillRect(-2,-2,4,4);mc.restore()
+ }
+}
+const inView49=o=>o.x*T-cam.x>-100&&o.x*T-cam.x<vw+100&&o.y*T-cam.y>-100&&o.y*T-cam.y<vh+100;
+function ring49(x,y,r,stroke,fill){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=stroke;ctx.lineWidth=2;
+ if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.stroke()
+}
+function drawFields(){
+ for(const b of shields)if(b.charge>0){
+  const o=centerOf(b),r=shieldRanges[b.tier]*T,x=o.x*T-cam.x,y=o.y*T-cam.y;
+  if(x+r<0||x-r>vw||y+r<0||y-r>vh)continue;
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#6ad7ff14');g.addColorStop(.96,'#479cf51b');g.addColorStop(1,'#79e2ff65');
+  ring49(x,y,r,'#a9eaff',g)
+ }
+ if(boss){
+  const t=bosses[boss.boss];ring49(boss.x*T-cam.x,boss.y*T-cam.y,t.radius*T,t.color+'a0',t.color+'15')
+ }
+}
+function drawStatus49(){
+ for(const b of buildings)if(b.lowPower&&inView49(b)){ctx.fillStyle='#ffbd35';ctx.font='bold 16px system-ui';ctx.fillText('⚡',b.x*T-cam.x,b.y*T-cam.y-23)}
+ for(const a of impacts)ring49(a.x*T-cam.x,a.y*T-cam.y,Math.max(1,a.burst?100*(1-a.life):70*(.35-a.life)),'#aeeeff','#53cfff44');
+ for(const a of challenge.bolts){const x=a.x*T-cam.x,y=a.y*T-cam.y;ell(x,y,9,9,'#ff7546');ell(x,y,5,5,'#fff194')}
+}
+const itemPreviews=Object.fromEntries(Object.entries(itemArt).map(([k,svg])=>{
+ const image=new Image();image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" '));return [k,image]
+}));
+function showParts(q,x,y){
+ let dx=14;
+ for(let k of Object.keys(q.items)){
+  const image=itemPreviews[k.endsWith('Plan')?'blueprints':k];if(q.items[k]&&image?.naturalWidth){ctx.drawImage(image,x+dx,y-9,18,18);dx+=18}
+ }
+}
+function drawCrate(q,x,y){
+ const col=q.crate==='Boss'?'#c3a2ff':'#a9f7c1';rect(x-14,y-10,28,24,col);ctx.fillStyle=col;ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillText(q.crate,x,y-22)
+}
+function cog49(x,y,r,color){
+ ctx.save();ctx.translate(x,y);ctx.rotate(elapsed*1.6);for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);rect(-2,-r-2,4,5,color)}
+ ell(0,0,r,r,color);ell(0,0,r*.6,r*.6,'#223138');rect(-1,-r,2,2*r,color);ctx.restore()
+}
+function drawTech(b){
+ const o=centerOf(b),[w,h]=sizeOf(b),x=o.x*T-cam.x,y=o.y*T-cam.y,trim=tiers[b.tier].color;
+ const r=w*16-2,v=h*16-2,brass='#cc924c',iron='#303b40',pulse=Math.sin(elapsed*5);
+ ctx.save();ctx.translate(x,y);
+ rect(-r,-v,r*2,v*2,'#172126');rect(2-r,2-v,r*2-4,v*2-4,iron);
+ for(let i=-r+5;i<r;i+=9)for(let s of [-1,1])rect(i,s*(v-5),3,3,brass);
+ for(let i=0;i<=b.tier;i++)rect(-r+7+i*8,v-10,5,3,trim);
+ if(!b.site?.initial){
+  if(b.type==='shield'){
+   for(let j of [-1,0,1]){
+    const a=j*27;rect(a-12,5,24,18,'#865234');rect(a-9,9,18,3,brass);
+    for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(a,4,12-i*2,31-i*4,0,Math.PI,2*Math.PI);ctx.strokeStyle=i===0?brass:b.charge?'#73d9ff':'#556879';ctx.lineWidth=3;ctx.stroke()}
+    ell(a,1,3,5+pulse,'#d7f7ff');cog49(a,21,6,trim)
+   }
+   rect(-35,32,70,4,'#172126');rect(-35,32,70*b.charge/b.limit,4,'#55cfff');
+   if(b.charge)ring49(0,0,37+3*pulse,'#88dcff66','#6a9bff19')
+  }else if(b.type==='radar'){
+   rect(-4,-5,8,24,brass);ell(0,16,15,5,trim);
+   ctx.save();ctx.rotate(elapsed*1.2);ctx.beginPath();ctx.arc(0,-6,19,0,Math.PI);ctx.fillStyle=trim;ctx.fill();rect(-1,-19,3,26,brass);ell(0,-19,4,4,'#acffd9');ctx.restore()
+  }else if(b.type==='repair'){
+   cog49(0,0,18,brass);rect(-3,-10,6,20,'#91eea1');rect(-10,-3,20,6,'#91eea1');
+   if(b.beam){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo((b.beam.x-o.x)*T,(b.beam.y-o.y)*T);ctx.strokeStyle='#a0ffab';ctx.lineWidth=2+pulse;ctx.stroke()}
+  }else{
+   if(b.turned)ctx.rotate(Math.PI/2);
+   for(const s of [-1,1]){rect(s*18-4,-30,8,56,'#a15635');for(let j=-26;j<29;j+=12)rect(s*18-6,j,12,4,brass)}
+   cog49(0,7,15,trim);rect(-9,-30,18,17,brass);ell(0,-22,7,7,'#f0ddaa');rect(-1,-27,2,7,'#753726');
+   if(b.turned)ctx.rotate(-Math.PI/2)
+  }
+  if(['generator','shield'].includes(b.type))for(let i=0;i<3;i++){const u=(elapsed*1.3+i/3)%1;ell(r-10+4*Math.sin(i+elapsed),-v-10*u,2+u*3,2+u*3,'#d9e9e64d')}
+ }
+ if(b.site){rect(-r,-4,2*r,9,'#151f22');rect(-r,-3,2*r*(1-b.site.left/b.site.duration),7,brass);ctx.fillStyle='#ffe7af';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText(Math.ceil(b.site.left)+'s',0,-9)}
+ if(b.hp<b.max){rect(-r,-v-4,2*r,3,'#321a19');rect(-r,-v-4,2*r*b.hp/b.max,3,'#95d692')}
+ ctx.restore()
+}
+function drawBoss(z){
+ const t=bosses[z.boss],x=z.x*T-cam.x,y=z.y*T-cam.y,color=t.color,bulky=z.boss==='behemoth',lean=z.boss==='stalker',r=bulky?22:lean?9:15;
+ ctx.save();ctx.translate(x,y);ell(0,11,r+5,7,'#142026aa');
+ const stride=Math.sin(elapsed*8)*3;
+ for(const s of [-1,1]){
+  rect(s*7-5,0,10,15+s*stride,'#252b29');rect(s*r-6,-24,12,lean?32:24,'#7f6544');
+  if(bulky){rect(s*r-10,-35,20,19,'#536270');cog49(s*r,-26,7,color)}
+  if(lean)for(let j=0;j<3;j++)rect(s*r-5+j*4,6,2,9+j*2,'#d4e4bc');
+  if(z.boss==='revenant')ring49(s*19,-23,9+Math.sin(elapsed*7),'#b8efff','#5fc8ff77')
+ }
+ rect(-r,-26,r*2,29,z.hit?'#ffd89c':'#314046');rect(-r,-8,2*r,5,'#af783b');rect(-10,-43,20,18,'#8f9c71');rect(-12,-45,24,7,'#382d2c');rect(-9,-37,18,4,color);cog49(0,-17,7,color);
+ rect(-23,-54,46,4,'#191d20');rect(-23,-54,46*(1-z.cool/t.delay),4,color);
+ if(z.wind>0){const a=(z.aimX-z.x)*T,b=(z.aimY-z.y)*T;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(a,b);ctx.strokeStyle='#ff9261';ctx.lineWidth=2;ctx.stroke();ring49(a,b,9+15*z.wind/t.wind,'#ff9051');ring49(0,0,40*z.wind/t.wind,color)}
+ ctx.restore()
+}
+const crowdFrames=[];
+function crowdSprite(z){
+ const i=Math.floor((elapsed*6+z.phase)*8/Math.PI)&15;
+ if(!crowdFrames[i]){
+  const surface=document.createElement('canvas');surface.width=36;surface.height=48;
+  const pen=surface.getContext('2d'),bob=Math.round(Math.sin(i*Math.PI/8)*2),t=zombieTypes.normal;
+  function part(x,y,w,h,color){pen.fillStyle=color;pen.fillRect(x+18,y+31,w,h)}
+  pen.fillStyle='#0c180f88';pen.beginPath();pen.ellipse(18,41,12,5,0,0,Math.PI*2);pen.fill();
+  part(-8,3,7,11+bob,'#303c3e');part(1,3,7,11-bob,'#303c3e');part(-11,-12,22,17,t.body);part(-15,-9,5,12,t.color);part(9,-9,5,12,t.color);part(-8,-27,16,16,t.color);part(-8,-29,16,7,'#43533b');part(-5,-20,4,3,'#e7d9a5');part(3,-20,4,3,'#e7d9a5');crowdFrames[i]=surface
+ }
+ ctx.drawImage(crowdFrames[i],Math.round(z.x*T-cam.x)-18,Math.round(z.y*T-cam.y)-31)
+}
+
+updateHint();init();showMenu('DEADHOLD','L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.',false);requestAnimationFrame(frame)})();
 </script></body></html>

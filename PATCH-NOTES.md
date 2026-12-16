@@ -1,4 +1,42 @@
-# Hotfix v0.48.3 — Inventory, miners and aiming
+# v0.49 — Challenge
+
+## Survive the siege
+
+- The first horde arrives at nightfall on Day 5. The next arrives two days later, even if survivors of earlier waves are still alive. A countdown starts 24 in-game hours before each wave.
+- Easy starts with 150 zombies and adds 25 each wave. Normal starts with 300 and adds 50. Hard starts with 450 and adds 75. Later waves can approach from up to four edges. Normal ambient spawns continue.
+- Each wave is 70% Normal, 20% Advanced, 7% Elite and 3% Special on average. Climbers account for 0.5% of the whole wave within the Special share. They take three seconds to climb a wall and remain vulnerable while climbing.
+- Clear every member of a wave to earn bonus XP and a supply crate. Each wave pays once. Retrieve drops within six in-game hours.
+- Zombies seek the Town Center first, then blocking gates, defenses, infrastructure and other targets. Open routes take precedence. Wall breaches are a last resort after 30 seconds without an alternative. Shared routes and local targeting buckets reduce repeated work.
+
+## Boss encounters
+
+The first boss appears with wave five on Day 13. Another is scheduled every third wave. A living boss blocks the next appearance without stopping the horde. All three variants appear once per shuffled rotation. Each starts with 2,500 HP plus 250 for every previous boss defeat.
+
+| Boss | Armor | Melee / ranged damage | Threat | Exclusive plan |
+|---|---:|---:|---|---|
+| The Behemoth | 1,500 | 150 / 25 | Armored close-range attacker | Shield Generator |
+| The Stalker | 500 | 75 / 25 | Fast pursuit and short wind-up | Automatic Repair Station |
+| The Revenant | 1,000 | 100 / 75 | Long-range fire and stronger aura | Radar Station |
+
+Bosses hunt the survivor, mark their strikes before firing and can shoot over obstacles. Watch their minimap marker and dodge the target reticle. Nearby zombies move and attack faster, deal more damage and resist hits. Boss crates can contain equipment, cores and permanent unlocks. Collect a named plan to learn it. Learned technologies drop out of the blueprint pool.
+
+## Power and defense
+
+- The Town Center supplies 10–30 power within 50 tiles. Dedicated stations add 100–300 power within 100–500 tiles. Overlapping networks combine capacity once per source. Hover over the lightning indicator for supply and demand.
+- Drills, automated farms, sawmills, heavy towers, radar, repair and shields operate at 25% efficiency under a shortage or outside coverage. Lightning symbols flag affected buildings. There is no wiring, fuel cost or battery charge.
+- Standard turrets require clear sight past other turrets, walls and trees. Elevated defense towers fire over them. Both can shoot across water. Defense towers deal twice the matching basic damage at 1.5× range, retain their distinctive effects and light 60% of a watchtower's radius.
+- Radar periodically maps all infected and improves horde intelligence. Poor weather slows scans. The boss marker remains live without radar.
+- Automatic repair targets the most damaged nearby structure by percentage, spending one scrap per ten HP. Stations cannot double up on the same structure.
+- Shields share a finite pool across nearby structures and begin recharging after ten quiet seconds. Each hit uses one shield. The strongest applicable slow wins.
+- Advanced construction is timed, vulnerable and saved. Upgrades keep the previous tier online while work proceeds. The construction menu shows material costs, requirements and times.
+- Drag horizontal or vertical lines of walls, sandbags and wire. Green segments show affordable positions. Obstructions and unaffordable tiles are skipped. Release to build or cancel with right-click or Escape.
+- New original pixel art covers advanced stations, bosses, Climbers and special resources. The HUD adds encounter warnings, radar timing and power status.
+
+## Compatibility
+
+v0.48.3 worlds resume at the first future scheduled nightfall. Past hordes are skipped. Existing resources, gear, buildings, drill cycles and progression carry over. See [testing and implementation notes](TESTING.md) for assumptions, measured costs and limits.
+
+## Hotfix v0.48.3 — Inventory, miners and aiming
 
 Deposit All keeps bread and berry pies in your backpack. Use Store and Take at the Town Center to move them manually. Each drill yields one stone every ten completed cycles. Scrap and metal rates are unchanged. Aim with the cursor to attack zombies in that direction. Each drill saves its cycle progress. Full outputs are skipped independently. Existing v0.48.2 saves remain supported.
 
