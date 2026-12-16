@@ -1,3 +1,7 @@
+# Hotfix v0.48.3 — Inventory, miners and aiming
+
+Deposit All keeps bread and berry pies in your backpack. Use Store and Take at the Town Center to move them manually. Each drill yields one stone every ten completed cycles. Scrap and metal rates are unchanged. Aim with the cursor to attack zombies in that direction. Each drill saves its cycle progress. Full outputs are skipped independently. Existing v0.48.2 saves remain supported.
+
 # Hotfix v0.48.2 · Scrap storage
 
 Harvesting, wreck salvage, ore bonuses, pickups and zombie kills now send scrap to main storage first. Other gathered materials still use the backpack. Production stops for each full resource independently. The last cycle fills only the remaining space. Excess scrap never spills into your backpack or onto the ground. Existing items are preserved.
