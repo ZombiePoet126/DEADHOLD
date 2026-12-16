@@ -1,4 +1,4 @@
-# DEADHOLD · v0.49 — Challenge
+# DEADHOLD · v0.49.1 — Hotfix and Balance Update
 
 **Pre-Alpha Playtest 1**
 
@@ -7,6 +7,12 @@
 Defend the Town Center and explore a world of ruined settlements and abandoned machines. Start with a desktop browser and a keyboard and mouse. To play offline, download index.html and open it locally.
 
 **Local review build.** Extract the ZIP and open index.html in a desktop browser. This package needs no installation or network connection. Use a separate browser profile for testing. Export a copy of your stable save before importing it into this version.
+
+## Changes in v0.49.1
+
+Nearby zombies now turn away from buildings to pursue you. A Normal zombie spots you at eight tiles and gives up only once you are more than twelve tiles away. Other variants can spot you farther out. Check the [pursuit table](PATCH-NOTES.md#zombie-pursuit) before leaving your base.
+
+Special zombies, including Climbers, can drop 1–3 electronic components (1%) and 1–3 power cores (0.5%). Each resource gets its own roll. Press Space near the drop to collect it before six in-game hours pass.
 
 ## The Challenge update
 
@@ -56,6 +62,6 @@ Deposit All keeps bread and berry pies in your backpack. Use Store and Take at t
 
 ## Saves and feedback
 
-Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring a copy of your v0.48.3 world into the playtest. Keep the original copy for rollback. Migration schedules the first future horde with no catch-up spawns. Check your day and power capacity before continuing.
+Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring a copy of your v0.49 or v0.48.3 world into the playtest. Keep the original copy for rollback. v0.49 worlds retain their active hordes and bosses. Older v0.48.3 worlds start with the next scheduled horde without catch-up spawns. Check your day and power capacity before continuing.
 
 Please include the seed, difficulty, day, build version and steps to reproduce any issue. GitHub issues are public. Keep personal details out of reports.

@@ -1,3 +1,28 @@
+# v0.49.1 — Hotfix and Balance Update
+
+## Zombie pursuit
+
+Regular and horde zombies now break away from building attacks when they detect you. Distances are measured in tiles. Once you are being chased, you must move **beyond** the second distance to lose that zombie.
+
+| Zombie | Detects you at | Gives up beyond |
+|---|---:|---:|
+| Normal | 8 | 12 |
+| Advanced | 12 | 18 |
+| Elite | 16 | 24 |
+| Runner, Tank or Brute | 20 | 30 |
+| Climber | 15 | 22.5 |
+| Boss | Unlimited | Never |
+
+- Pursuers leave their building groups immediately. After disengaging they return to settlement targeting and can rejoin a group.
+- Open routes, gate attacks, emergency breaches and wall climbing remain available. If there is no route to you, zombies continue their siege while checking for an opening.
+- Existing v0.49 saves load directly. Ongoing chases persist in new saves.
+
+## Special zombie loot
+
+Runners, Tanks, Brutes and Climbers each have two independent chances on death. Electronic components drop 1% of the time and power cores 0.5%. Each success gives 1–3 units. You can find both in the same drop. Collect the loot within six in-game hours.
+
+Normal, Advanced and Elite zombies keep their old drops. Boss loot is unchanged and named technology blueprints remain exclusive to their respective bosses.
+
 # v0.49 — Challenge
 
 ## Survive the siege

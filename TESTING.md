@@ -1,3 +1,58 @@
+# DEADHOLD v0.49.1 — Local test report
+
+Windows Chrome, December 16, 2026. The starting HTML matched the live GitHub Pages site and the root index.html from commit d98378b0bc956fc293de1a14232792cd7febb35f. All four backup files matched their Git objects.
+
+## Outcome
+
+All 13 local checks passed in the final browser run, including two fixture generators and two performance cases. The game ran on isolated local origins. The release HTML was also opened without test instrumentation. The title showed v0.49.1, a Normal world started, time advanced, and Save & Exit followed by Continue restored Day 1 at 08:40.
+
+### Pursuit and saves
+
+The previous controller considered a player route only when the building field had no goal. Nearby zombies with valid building routes therefore ignored the survivor. Detection now runs before the building choice. The chase flag is per zombie, while nearby pursuers reuse the player route cache. Alternative routes through gates and over walls expire with that cache.
+
+- Checked seven enemy types in both regular and horde scenarios. All 14 acquired the player at the exact radius, remained engaged through the 150% boundary, returned to buildings beyond it, moved toward the player and caused melee damage.
+- Checked disengagement, separation from a building group, reassignment, a saved chase between the two thresholds, priority over an immediately attackable Town Center, boss pursuit, open detours, closed gates, the emergency wall timer, Climbers and the three existing slowing effects.
+- Generated a Day 13 save in the original v0.49 code with an active boss, 500 wave members, radar, learned technology and inventory. Loaded it in v0.49.1 and saved and restored it. Also exercised v0.48.3 migration and overlapping waves totaling 4,025 zombies.
+- Reran horde scheduling, boss rotation and loot, new worlds, power, radar, repair, shields, defense line of sight, drag construction, equipment, combat, inventory, hotbar, crafting, resource caps, production, scrap, lantern and salvage checks. No critical game errors appeared during the final checks.
+
+### Rare loot
+
+Each row used one million calls to the actual rare drop routine with the game's seeded random generator. Counts are successful rolls, including dual drops in both resource columns.
+
+| Variant | Components | Cores | Both |
+|---|---:|---:|---:|
+| Runner | 10,032 | 5,021 | 44 |
+| Tank | 10,020 | 4,952 | 62 |
+| Brute | 10,046 | 4,984 | 51 |
+| Climber | 10,152 | 5,057 | 51 |
+| Total | 40,250 | 20,014 | 208 |
+
+Observed rates were 1.00625% and 0.50035%. The implementation uses independent rolls with targets of 1% and 0.5%, giving an expected 200 dual drops in four million trials. All three quantities occurred for both resources. The quantity counts for 1, 2 and 3 were 13,552 / 13,485 / 13,213 for components and 6,701 / 6,622 / 6,691 for cores.
+
+Verified 100,000 exclusions per ineligible regular type. Separate death-path tests covered both drops at once, a repeated death callback, retained standard loot, collection, approved sprites and six-hour expiration even on a tile with older loot. The boss loot and blueprint routines match the baseline.
+
+### Browser performance
+
+Dispersed Normal zombies in a 1280 × 720 frame. Each row used ten warm-up steps and sixty measured calls to update and render. Time includes JavaScript and canvas command submission, excluding display refresh and GPU completion.
+
+| Active | Mean ms | 95th percentile ms |
+|---:|---:|---:|
+| 100 | 1.04 | 1.20 |
+| 500 | 1.26 | 1.40 |
+| 1,000 | 1.30 | 1.50 |
+| 2,500 | 1.79 | 2.20 |
+| 5,000 | 2.21 | 2.70 |
+
+Saving and restoring 5,000 zombies took 23.1 ms. A concentrated Normal-only crowd averaged 10.1 ms. In a separate 85-step moving-player stress test, the route cache rebuilt four times. With 5,000 zombies clustered within 15 tiles using the standard horde mix, 1,802 were pursuing at the end. Mean update time was 1.20 ms and mean update plus drawing was 18.26 ms, compared with 0.91 ms and 15.40 ms in a baseline run. The first ten steps were excluded from timing.
+
+An extreme equal mix of all seven kinds put 4,195 in pursuit and averaged 1.40 ms for logic and 37.57 ms with drawing, versus 1.03 ms and 33.75 ms in the baseline. Such dense, Special-heavy crowds may stutter. These short measurements vary with desktop load.
+
+## Limits
+
+Early tests exposed assumptions about player position, survival between trials and the route around obstacles. The tests were corrected to reset health, place the target behind the tested wall and measure actual route progress. Large test fixtures also filled the shared test origin on a repeated run. Clearing only disposable test keys between cases let the concurrent-wave save and reload pass. Browser storage quotas remain a limit for very large worlds. No personal saves were used. Long campaigns, other browsers and hardware were not tested.
+
+---
+
 # DEADHOLD v0.49 — Challenge | Local verification
 
 Baseline [f2119f2](https://github.com/ZombiePoet126/DEADHOLD/commit/f2119f20fd86bca1da9619888508e95a1cfc4a65). Windows Chrome, December 16, 2026. Local review candidate. No deployment was performed.
