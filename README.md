@@ -1,4 +1,4 @@
-# DEADHOLD · v0.49.1 — Hotfix and Balance Update
+# DEADHOLD v0.50 — Immerse
 
 **Pre-Alpha Playtest 1**
 
@@ -8,11 +8,20 @@ Defend the Town Center and explore a world of ruined settlements and abandoned m
 
 **Local review build.** Extract the ZIP and open index.html in a desktop browser. This package needs no installation or network connection. Use a separate browser profile for testing. Export a copy of your stable save before importing it into this version.
 
-## Changes in v0.49.1
+## Explore Immerse
+
+Use **+**, **−** and the reset button below the minimap to zoom. The wheel still rotates rectangular buildings. Patricius now wears equipped armor, carries his lantern and turns as you aim. Trees and taller buildings can cover the player as you pass behind them.
+
+- New worlds start at 07:00. Sunlight lasts ten minutes and night lasts ten minutes of active play. Dusk comes at 19:00. Seasons last twelve game days.
+- Watch for shadows, changing weather, lit doorways and combat flashes. Ruins retain their existing movement boundaries.
+- **Settings → Audio** adjusts Master, Music, environmental ambience, combat and effects, and interface levels. Click or press a key to enable browser audio. The Music control has a test click only. No soundtrack is bundled. See the [sound register](AUDIO.md).
+- Common ground loot lasts six game hours, equivalent to five minutes of active play. Components, cores, rare and legendary gear and blueprints stay until picked up, even when other items in the crate expire.
+
+## Zombie encounters
 
 Nearby zombies now turn away from buildings to pursue you. A Normal zombie spots you at eight tiles and gives up only once you are more than twelve tiles away. Other variants can spot you farther out. Check the [pursuit table](PATCH-NOTES.md#zombie-pursuit) before leaving your base.
 
-Special zombies, including Climbers, can drop 1–3 electronic components (1%) and 1–3 power cores (0.5%). Each resource gets its own roll. Press Space near the drop to collect it before six in-game hours pass.
+Special zombies, including Climbers, can drop 1–3 electronic components (1%) and 1–3 power cores (0.5%). Each resource gets its own roll. Press Space near the drop to collect it.
 
 ## The Challenge update
 
@@ -34,7 +43,7 @@ See [patch notes](PATCH-NOTES.md) for mechanics and [local testing](TESTING.md) 
 1. Choose New world and pick a difficulty. Keep the seed if you want to replay the same map.
 2. Walk near trees and rocks and hold Space. Return to the Town Center and press R. Construction and crafting draw from deposited materials.
 3. Open Crafting to make a toolkit. Build a workbench to unlock more structures. Click a placed building to see its next upgrade.
-4. Watch for brass markers on wrecks. Hold Space to salvage. Empty your pack often. Dropped loot lasts six game hours.
+4. Watch for brass markers on wrecks. Hold Space to salvage. Empty your pack often. Collect common drops within six game hours.
 5. Protect the Town Center. Losing it ends the run.
 
 ## Default controls
@@ -62,6 +71,6 @@ Deposit All keeps bread and berry pies in your backpack. Use Store and Take at t
 
 ## Saves and feedback
 
-Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring a copy of your v0.49 or v0.48.3 world into the playtest. Keep the original copy for rollback. v0.49 worlds retain their active hordes and bosses. Older v0.48.3 worlds start with the next scheduled horde without catch-up spawns. Check your day and power capacity before continuing.
+Progress stays in your browser. Export a save before changing devices, opening a new version or switching from offline to online. Use Import save on the title screen to bring a copy of your v0.49.1, v0.49 or v0.48.3 world into the playtest. Keep the original copy for rollback. v0.50 converts the world clock once, preserving the calendar and loot ages. Do not load converted saves into earlier versions. v0.49 worlds retain their active hordes and bosses. Older v0.48.3 worlds start with the next scheduled horde without catch-up spawns. Check your day and power capacity before continuing.
 
 Please include the seed, difficulty, day, build version and steps to reproduce any issue. GitHub issues are public. Keep personal details out of reports.

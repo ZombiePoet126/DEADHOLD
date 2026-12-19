@@ -1,3 +1,26 @@
+# v0.50 — Immerse
+
+## World and characters
+
+- Six zoom levels from 75% to 200%, with world depth, tree occlusion and an independent HUD.
+- New character layers for Patricius, visible equipment, eight-direction movement, weapon and gathering animations, distinct infected silhouettes and boss attack cues.
+- Seasonal terrain, weather, machinery, damage states, industrial ruins and salvageable vehicles have new artwork and animation.
+- Daylight moves from gold to amber. Night brings cool shadows, warm handheld and building lights, storm flashes and brief combat lighting.
+
+## Sound and controls
+
+- Open Settings for the audio mixer or keyboard and mouse bindings. The five volume settings persist separately from your world. Music is reserved for a future soundtrack.
+- Environmental sounds change with location, weather and time. Machinery, weapons, zombies, bosses and menus have their own effects. Distant sounds fade and simultaneous effects are limited during hordes.
+
+## Clock, loot and fixes
+
+- A complete day now lasts 20 active minutes. Daylight and night each last ten minutes. New worlds begin at 07:00. Existing worlds retain their day and clock reading. Horde warnings, boss dates and seasons follow the converted clock.
+- Six game hours after a drop, common items expire. Electronic components, power cores, rare and legendary gear and blueprints remain until collected. Mixed crates keep only the protected contents. Fresh drops on an occupied tile get a new timer.
+- Holding attack without a valid ranged target keeps the player aiming without repeated firing effects. Existing cooldowns, damage, fuel costs and melee swings are preserved.
+- Optimized full-health enemy labels, nearby light checks, target indexing and ground loot expiration. Spawn rates, horde sizes, drop odds and boss-exclusive technology plans are unchanged.
+
+Earlier entries describe their original versions. The v0.50 clock and loot rules above supersede the old timing and expiration rules.
+
 # v0.49.1 — Hotfix and Balance Update
 
 ## Zombie pursuit

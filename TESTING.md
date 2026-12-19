@@ -1,95 +1,55 @@
-# DEADHOLD v0.49.1 — Local test report
+# DEADHOLD v0.50 — Immerse
 
-Windows Chrome, December 16, 2026. The starting HTML matched the live GitHub Pages site and the root index.html from commit d98378b0bc956fc293de1a14232792cd7febb35f. All four backup files matched their Git objects.
+## Local acceptance tests · December 18, 2026
 
-## Outcome
+**60 browser checks passed.** The count includes generated save fixtures and benchmark cases. It excludes six storage cleanup steps, the manual Chrome walkthrough and the separate frame timing comparison. Tests ran locally in Windows Chrome with isolated storage. No tests depended on an existing player's save.
 
-All 13 local checks passed in the final browser run, including two fixture generators and two performance cases. The game ran on isolated local origins. The release HTML was also opened without test instrumentation. The title showed v0.49.1, a Normal world started, time advanced, and Save & Exit followed by Continue restored Day 1 at 08:40.
+| Group | Passed | Coverage |
+| --- | ---: | --- |
+| Previous stages | 49 | Startup, legacy worlds, menus, crafting, storage, production, construction, combat, progression, camera, artwork, lighting, clock and performance |
+| Audio and migration | 6 | Stage 6 boss fixture and reload, controls, all 54 effects, mixer routing and in-game events |
+| Final gameplay checks | 4 | Original v0.49.1 loot fixture, mixed loot persistence, weapon aim and fire, approved backlog |
+| Canvas keyboard input | 1 | WASD, inventory, lantern, hotbar, pause, crafting and construction |
 
-### Pursuit and saves
+### Saves and loot
 
-The previous controller considered a player route only when the building field had no goal. Nearby zombies with valid building routes therefore ignored the survivor. Detection now runs before the building choice. The chase flag is per zombie, while nearby pursuers reuse the player route cache. Alternative routes through gates and over walls expire with that cache.
+- Loaded generated v0.48.3, v0.49 and v0.49.1 saves. Checked an active Day 13 boss with 500 wave members, technology, inventory and progression. Checked earlier development saves and v0.50 save and reload. The clock test covered 11,520 legacy timestamps, both dawn transitions and 100 horde dates.
+- Generated a mixed boss crate, a common supply crate and additional plans in the verified v0.49.1 build. Loaded them in v0.50. Checked the instant before and after six game hours, an exact-boundary restore, six simulated days, a full pack and partial pickup. Both component types, rare and legendary equipment, generic blueprints and all three named plans survived. Empty crates were removed. Collected contents stayed collected after reload.
+- Same-tile drops with different timestamps expired independently. A seeded shotgun comparison initially differed because two kills 0.84 seconds apart now leave separate timers. Comparing the original per-tile totals confirmed unchanged items, damage, kills, cooldowns, fuel, health and gameplay random state. Separate tests verified the new timing.
+- Four million Special death rolls across Runner, Tank, Brute and Climber produced 40,250 component drops, 20,014 core drops and 208 simultaneous successes. The tests covered quantities, duplicate deaths, excluded classes and boss plans.
 
-- Checked seven enemy types in both regular and horde scenarios. All 14 acquired the player at the exact radius, remained engaged through the 150% boundary, returned to buildings beyond it, moved toward the player and caused melee damage.
-- Checked disengagement, separation from a building group, reassignment, a saved chase between the two thresholds, priority over an immediately attackable Town Center, boss pursuit, open detours, closed gates, the emergency wall timer, Climbers and the three existing slowing effects.
-- Generated a Day 13 save in the original v0.49 code with an active boss, 500 wave members, radar, learned technology and inventory. Loaded it in v0.49.1 and saved and restored it. Also exercised v0.48.3 migration and overlapping waves totaling 4,025 zombies.
-- Reran horde scheduling, boss rotation and loot, new worlds, power, radar, repair, shields, defense line of sight, drag construction, equipment, combat, inventory, hotbar, crafting, resource caps, production, scrap, lantern and salvage checks. No critical game errors appeared during the final checks.
+### Gameplay and presentation
 
-### Rare loot
+- Confirmed scattered Day 1 regular spawns, placement within the outer five tiles after Day 1 and protection by the Town Center, watchtowers and four defense tower types. Checked pursuit and disengagement for 14 regular and horde cases, gates, emergency wall behavior, climbing, boss targeting and light effects.
+- Checked all eight playable weapons at ranks 1 and 5 against targets behind, ahead and outside range. Holding aim without a valid target no longer triggers gun recoil. Reentry and turning restore firing. Unarmed attacks, melee misses, armored impacts, flame fuel, action timing and upgrades also received coverage.
+- Verified water crossings and blocking defenses with live turret fire. Tested construction rotation and dragging, power networks, radar, repair, shields, Endurance, manual food transfer, Deposit All, miner progress and partial and full storage for all four automated producers at five tiers.
+- Checked six zoom levels, eight viewport layouts, 512 movement and aim combinations, 880 structure states, 84 vehicle views, 28 weather and season combinations, 48 game days, lantern tiers, occlusion, lightning and combat flashes. Reviewed representative rendered scenes. This is not an exhaustive art comparison.
+- Verified independent channel levels, mutes, settings persistence, signal attenuation and panning. All 54 effects produced distinct buffers. Master mute preserved the other levels. The Music test uses a mechanical click. No soundtrack is installed.
+- In the unmodified local HTML, verified the title and changelog, mixer, new Normal world at 07:00, zoom, inventory, lantern toggle, Save & Exit, page reload and Continue at 07:40 with the lantern still off. Chrome's address bar retained focus for some automated keyboard input, so the separate keyboard check dispatched events directly to the canvas.
+- A startup error in an intermediate build was corrected by initializing the persistent loot keys after the plan key list. The final automated runs reported no critical errors. A capture endpoint and old version and expiry expectations in the test harness were updated separately.
 
-Each row used one million calls to the actual rare drop routine with the game's seeded random generator. Counts are successful rolls, including dual drops in both resource columns.
+## Performance
 
-| Variant | Components | Cores | Both |
-|---|---:|---:|---:|
-| Runner | 10,032 | 5,021 | 44 |
-| Tank | 10,020 | 4,952 | 62 |
-| Brute | 10,046 | 4,984 | 51 |
-| Climber | 10,152 | 5,057 | 51 |
-| Total | 40,250 | 20,014 | 208 |
+The left value in each pair is the verified v0.49.1 baseline. The right value is v0.50. Each sample includes 100 foreground frame intervals after warmup in Chrome at 1280 × 720 and device pixel ratio 1. Both builds used the same dispersed class mix, player equipment and local time of day. The v0.50 run also exercised its live audio graph with periodic effect calls. The benchmark muted its own output after measurement.
 
-Observed rates were 1.00625% and 0.50035%. The implementation uses independent rolls with targets of 1% and 0.5%, giving an expected 200 dual drops in four million trials. All three quantities occurred for both resources. The quantity counts for 1, 2 and 3 were 13,552 / 13,485 / 13,213 for components and 6,701 / 6,622 / 6,691 for cores.
+| Zombies | Mean FPS | p95 frame interval, ms | Mean drawing submission, ms | JS heap sample, MiB |
+| --- | ---: | ---: | ---: | ---: |
+| 100 night | 59.94 / 59.94 | 16.8 / 16.9 | 2.46 / 2.04 | 86.21 / 72.06 |
+| 500 night | 59.93 / 59.93 | 16.9 / 16.9 | 2.32 / 2.41 | 77.73 / 93.64 |
+| 1,000 night | 59.94 / 59.94 | 16.9 / 16.9 | 2.68 / 2.31 | 81.12 / 90.07 |
+| 2,500 night | 59.93 / 59.94 | 16.9 / 16.8 | 3.13 / 2.35 | 78.11 / 89.37 |
+| 5,000 night | 59.94 / 59.94 | 16.8 / 16.8 | 3.08 / 2.15 | 81.93 / 84.34 |
+| 5,000 noon | 59.94 / 59.94 | 16.8 / 16.8 | 2.87 / 2.29 | 91.95 / 92.61 |
 
-Verified 100,000 exclusions per ineligible regular type. Separate death-path tests covered both drops at once, a repeated death callback, retained standard loot, collection, approved sprites and six-hour expiration even on a tile with older loot. The boss loot and blueprint routines match the baseline.
+First frame completion after navigation took 51.8 / 96.4 ms. Initial drawing took 4.3 / 41.0 ms. The richer artwork has a higher startup cost. Heap samples vary with garbage collection and exclude GPU memory.
 
-### Browser performance
+A separate CPU stress test with 5,000 nearby moving zombies measured update plus drawing submission. Audio was unarmed for that test. Baseline ranges cover two runs, compared with one final candidate run.
 
-Dispersed Normal zombies in a 1280 × 720 frame. Each row used ten warm-up steps and sixty measured calls to update and render. Time includes JavaScript and canvas command submission, excluding display refresh and GPU completion.
+| Dense crowd | Baseline mean / p95, ms | v0.50 mean / p95, ms |
+| --- | ---: | ---: |
+| Standard mix | 18.51–22.85 / 54.60–68.70 | 11.26 / 12.40 |
+| Equal mix | 40.12–49.84 / 73.90–121.80 | 15.43 / 18.80 |
 
-| Active | Mean ms | 95th percentile ms |
-|---:|---:|---:|
-| 100 | 1.04 | 1.20 |
-| 500 | 1.26 | 1.40 |
-| 1,000 | 1.30 | 1.50 |
-| 2,500 | 1.79 | 2.20 |
-| 5,000 | 2.21 | 2.70 |
+The dense equal mix can still exceed a 16.7 ms frame budget. These CPU times are not displayed FPS. The v0.50 5,000-enemy save and reload took 24.4 ms.
 
-Saving and restoring 5,000 zombies took 23.1 ms. A concentrated Normal-only crowd averaged 10.1 ms. In a separate 85-step moving-player stress test, the route cache rebuilt four times. With 5,000 zombies clustered within 15 tiles using the standard horde mix, 1,802 were pursuing at the end. Mean update time was 1.20 ms and mean update plus drawing was 18.26 ms, compared with 0.91 ms and 15.40 ms in a baseline run. The first ten steps were excluded from timing.
-
-An extreme equal mix of all seven kinds put 4,195 in pursuit and averaged 1.40 ms for logic and 37.57 ms with drawing, versus 1.03 ms and 33.75 ms in the baseline. Such dense, Special-heavy crowds may stutter. These short measurements vary with desktop load.
-
-## Limits
-
-Early tests exposed assumptions about player position, survival between trials and the route around obstacles. The tests were corrected to reset health, place the target behind the tested wall and measure actual route progress. Large test fixtures also filled the shared test origin on a repeated run. Clearing only disposable test keys between cases let the concurrent-wave save and reload pass. Browser storage quotas remain a limit for very large worlds. No personal saves were used. Long campaigns, other browsers and hardware were not tested.
-
----
-
-# DEADHOLD v0.49 — Challenge | Local verification
-
-Baseline [f2119f2](https://github.com/ZombiePoet126/DEADHOLD/commit/f2119f20fd86bca1da9619888508e95a1cfc4a65). Windows Chrome, December 16, 2026. Local review candidate. No deployment was performed.
-
-## Checks that passed
-
-- Loaded the game in Chrome using a separate local origin and storage keys. Generated a fixture with the v0.48.3 code. Checked import through the restore routine, saved state, fresh Normal start, 60 update/render calls and browser-storage round trips. Checked Day 152 migration and overlapping waves 75 and 76 with 4,025 combined members. No personal saves were used.
-- Verified manual bread and pie transfers, Deposit All exclusions, hotbar, resource caps, multiple drill counters, production through reload, output rates, warehouse capacity, bulk fuel crafting, upgrades, lantern light and obstruction, scrap harvesting, salvage, pickups, automatic kills and Endurance. Checked eight existing weapon families across five upgrade tiers, directional hits, misses, spread and held input. No playable minigun exists in the baseline. Its input test uses a stand-in only.
-- Checked 297 generated wave plans across the three difficulties for exact totals, mix rounding and permitted directions. Checked the day-four warning, day-five launch, outer-edge eligibility, day-thirteen boss, skipped boss appearance, persistence, one-time reward, expiration, full boss rotation, armor, HP progression, projectile generation, aura resistance, plan assignments, collecting plans and duplicate prevention. Sampled 4,000 loot rolls for rare, legendary and core rates and checked probability caps.
-- Checked all five tiers of generation and demand, overlapping generation, loss and restoration, out-of-coverage production, shield absorption and overflow, depletion, destruction, recharge delay, upgrade continuity, construction through a save, single-target repair cost and exclusion, radar weather and power intervals, snapshots and horde intelligence.
-- Tested blocking gates, emergency wall timing, breach routing, long-range approach into melee, Climber traversal, cliff restriction, turret fallback aiming, elevated line of sight, group thresholds, placement previews, horizontal placement cost and obstacle skipping, vertical segment generation, length limit and Escape cancellation. Inspected the technology panel and HUD in Chrome.
-
-## Performance measurements
-
-Local 1280 × 720 test frame. Each dispersed test used active normal infected on open tiles, 10 warm-up calls and 60 measured update plus render calls at a simulated 1/60 second step. The measurements include JavaScript and canvas command submission. Browser composition, GPU completion and monitor refresh are outside this timing. These are not FPS guarantees.
-
-| Active zombies | Mean ms | 95th percentile ms |
-|---:|---:|---:|
-| 100 | 1.15 | 1.60 |
-| 500 | 1.25 | 1.60 |
-| 1,000 | 1.33 | 1.70 |
-| 2,500 | 1.68 | 2.00 |
-| 5,000 | 2.19 | 2.50 |
-
-The final 5,000-zombie browser save and restore took 24.6 ms for 937,479 characters. A separate 30-step stress case clustered all 5,000 around the player and averaged 10.0 ms. Earlier runs varied with desktop load and one clustered run reached 25.1 ms. Timing will vary with the scene, population mix and hardware.
-
-## Implementation decisions
-
-- Preserved the actual 160 × 110 map and 120-second day. A new run starts at 08:00. The first wave arrives 535 gameplay seconds later, then every 240 seconds. Supply and boss crates last 30 gameplay seconds. Future wave numbering follows the calendar, including on migrated saves. A Day 152 world will encounter wave 75 on Day 153. No past defeats or rewards are assumed.
-- Wave reward units equal (wave number + 4) × difficulty factor 1, 2 or 3. Award 5 XP, 2 wood, 1 stone, 3 scrap and 1 fiber per unit. Supply crates appear at the survivor. Each boss grants 250 base XP. Standard XP bonuses apply. Boss HP and probability growth use prior victories only.
-- Rare and legendary gear use the existing Gold and Diamond equipment tiers. Pickups improve an eligible weapon first, then armor. Surplus gear can restore damaged armor from Inventory. Generic salvage blueprints remain resources and cannot unlock boss technologies.
-- Radar uses a deterministic seven-weather cycle based on seed and day, since the baseline had no weather simulation. Initial population estimates vary by up to 25% and Bronze by up to 10%. Silver adds named edges, Gold gives an accurate count and Diamond adds composition. The fastest operating scanner drives updates and the highest tier determines warning detail.
-- Each contiguous coverage network shares its supply. Low power slows heavy tower firing cadence and light radius to a quarter. Per-hit damage stays unchanged. Electric towers count as heavy and rapid-fire turrets count as standard. Looms have no specified demand and remain unpowered. Repair stations prepay one scrap for ten HP and keep unused credit. Overlapping shields select the highest active tier, then the fullest pool.
-- Power Station construction takes 30, 60, 90, 120 and 150 seconds. Other advanced construction follows the specified table. Ordinary segments retain instant placement. The drag starts within normal build range and may extend to 100 tiles with edge panning. All gates retain the baseline behavior of allowing the survivor through while blocking zombies.
-- Shared paths use reverse distance fields and nearby same-target groups with staggered route caches. Individual actors retain movement and combat state. Bosses and Climbers use separate routes. Boss shots travel at six tiles per second toward a fixed aim point.
-- The 125-tile first shield already covers almost the entire map from the center. No radius or world-size adjustments were made. Electrical capacity and route caches are derived again on load.
-
-## Limits
-
-The checks used accelerated scenarios and generated saves. Full-length campaign balance, real player saves, different browsers, prolonged extreme-population play and audible playback quality need playtesting. No uncaught critical errors were observed in the exercised scenarios. Browser storage quotas still apply to very large worlds. Export a backup before trying a new build.
+Main-thread audio scheduling in the foreground test averaged 0.053 ms, with p95 of 0.20 ms and a maximum of 3.5 ms. The worker finished, and 14 simultaneous one-shot voices were observed. Generating a cold effect synchronously took up to 31.7 ms in a separate test. See [AUDIO.md](AUDIO.md) for fallback behavior. Audio thread CPU use, speaker latency, long campaigns, extended memory growth, other browsers and other devices remain unverified.
