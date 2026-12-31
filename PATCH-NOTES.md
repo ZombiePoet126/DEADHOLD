@@ -1,4 +1,19 @@
-# GreenHold v0.50.1 — Supplemental hotfix
+# DEADHOLD v0.50.2 — Immerse
+
+## Directional flame
+
+Hold Mouse1 to fire in the direction you face. Sweep across a group or through empty space. Release to stop the flame and sound immediately. Zombies already burning finish their burn.
+
+- All exposed zombies in the seven-tile arc can catch fire. The previous three-enemy limit is gone. Cover still blocks damage.
+- The new arc is 20% narrower than the previous aiming cone. Animated flames, embers, smoke and flickering light follow your aim.
+- Damage per zombie, burn duration, Combat bonuses and range are unchanged at all five tiers. No player fuel or ammunition is required. Defensive turrets, towers and other weapons are unchanged.
+- Existing v0.50 and v0.50.1 worlds load without a reset. New saves use v0.50.2. Export a backup before moving a world between devices.
+
+## Earlier releases
+
+The notes below describe earlier versions. The v0.50.2 changes above supersede the former player flame targeting rules.
+
+## GreenHold v0.50.1 — Supplemental hotfix
 
 ## HF-011 · Longer player flame stream
 

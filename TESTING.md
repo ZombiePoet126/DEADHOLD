@@ -1,6 +1,21 @@
-# GreenHold v0.50.1 — Verification
+# DEADHOLD v0.50.2 — Verification
 
-## Final verification
+Automated Chrome tests used the game code with simulated inputs and generated worlds. The published HTML excludes all test fixtures.
+
+- All 40 combinations of five tiers and eight directions fired through empty space. All 320 inside placements ignited. All 200 outside placements stayed clear before turning. Tests covered both edges, range, walls, repeated contact, cancellation and release.
+- Pixel sampling covered 32 frames in eight directions. Soft flame edges and sparks are cosmetic. The existing line-of-sight check governs damage.
+- Three seconds of continuous contact at zero Combat bonus dealt 36, 48, 60, 69 and 84 damage per zombie from Basic through Diamond. Checks also covered existing burns, bonuses and fuel use.
+- Offline Web Audio verified a single looping voice, Master and Effects mute, and cleanup on release.
+- Generated v0.50 worlds loaded on Easy, Normal and Hard. A v0.50.1 save retained its skills and spare points. A v0.50.2 save restored the remaining burn time without restarting the attack. Missing or duplicate Town Centers, missing horde state and invalid ore balances were rejected.
+- Regression coverage included other player weapons, ten defensive cases, enemy movement, crafting, armor repair, harvesting, machines, skill upgrades and building timers. A simulated 360-frame sweep used 5,000 zombies. These checks do not represent a full human playthrough or a benchmark across browsers.
+
+## Earlier verification history
+
+The following records predate the directional attack. Earlier expectations about target loss and target limits have been superseded.
+
+## GreenHold v0.50.1 — Verification
+
+### v0.50.1 results
 
 Automated checks ran in Chrome on Windows using a separate instrumented copy generated from the final HTML. Tests used the actual game functions with controlled inputs and simulated worlds. Only the review fixture supplied free points. The game starts without test progression.
 

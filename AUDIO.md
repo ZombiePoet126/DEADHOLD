@@ -1,6 +1,6 @@
 # DEADHOLD · Audio register
 
-v0.50.1 Immerse. Acquisition cost is $0. The audio engine generates its effects from numerical noise, resonances, envelopes and filters in the browser. The game uses no downloaded assets, copied game sounds, sample libraries, speech recordings, external synthesis services or third-party audio code. It works offline.
+v0.50.2 Immerse. Acquisition cost is $0. The audio engine generates its effects from numerical noise, resonances, envelopes and filters in the browser. The game uses no downloaded assets, copied game sounds, sample libraries, speech recordings, external synthesis services or third-party audio code. It works offline.
 
 ## Source and attribution
 
@@ -29,7 +29,7 @@ The following applies to every entry in the table.
 
 ## Sustained effects
 
-The player flame sound uses one looping voice while a valid stream is active. Release and target loss stop the voice. Ordinary shot sounds follow actual attack events.
+Holding attack with the player flamethrower starts one looping voice, even in empty space. Releasing attack, changing equipment or pausing stops the voice. Master and Effects control its volume. Ordinary shot sounds follow actual attack events.
 
 ## Mixer and limitations
 
