@@ -1,3 +1,44 @@
+# GreenHold v0.50.1 — Supplemental hotfix
+
+## HF-011 · Longer player flame stream
+
+The player’s flamethrower now reaches seven tiles at all five ranks, up from 3.5. The effect draws more closely spaced particles as the distance grows and ends at the active target. The existing distance comparison excludes targets exactly on the outer boundary. Damage, delay, burn duration, target cap, aiming arc, sight checks and player fuel use are unchanged. Flame turrets and towers retain their original settings.
+
+## HF-012 · Clockwork Core
+
+Open **Skills** or press **K** by default. Choose an icon on the wheel or a category on the left, then compare the current and next bonuses on the right. Select **Upgrade** to spend one point on the next rank. Select a lamp to inspect that rank without spending a point. When previewing another rank, **View next rank** returns to the next purchase.
+
+- Green lights show learned ranks. Purple marks a rank you can afford. Padlocks show unavailable ranks. The left panel shows remaining points and each branch’s level.
+- Endurance, Combat, Ballistics, Engineering and Gathering retain all ten ranks, existing bonuses and sequential requirements. The reference artwork’s sample labels and values were replaced with the game’s own data.
+- Eleven decorative gears turn in opposite directions where they meet. Their speeds follow their tooth counts. The world stays paused while the wheel moves. A successful purchase moves the central tools, vents steam and requests one brief hiss through Master and Interface audio.
+- Close with the X or the usual menu controls. Small screens stack the wheel and information panels, with scrolling when needed.
+
+The version remains **v0.50.1**. The game retains its DEADHOLD title.
+
+
+---
+
+# v0.50.1 — Immerse hotfix
+
+**December 31, 2026**
+
+| ID | Status | Change |
+|---|---|---|
+| HF-001 | Implemented | Holding attack without a valid ranged target keeps the aiming pose. Only an actual attack produces recoil, muzzle effects and shot audio. Turning away clears the old pose. |
+| HF-002 | Implemented | All five drill tiers now show a helix rotating around a fixed spindle. Its front and back pass in the correct order. Production, power and storage limits are unchanged. |
+| HF-003 | Implemented | Seven infected types and three bosses now have eight directional views, including distinct diagonal and rear views. |
+| HF-004 | Implemented | The player flame stream and its looping sound follow a valid target while attack is held. Releasing or losing the target ends the stream. Existing burns finish normally. Damage cadence, range and damage over time stay the same. The player spends no fuel. Thermal defenses still consume it. |
+| HF-005 | Implemented | Crafting → Armor shows Repair All Armor and a combined quote. The game checks bench access, equipment and funds again at purchase. Individual prices, repairs and experience remain available. |
+| HF-006 | Implemented | Crafting → Weapons combines three melee and five ranged families. All 40 recipes retain their costs, tiers and unlock rules. Eligible consumables retain bulk crafting. |
+| HF-007 | Implemented | Manual metal deposits split the previous combined receipt into about two ore per stone. Each metal carries its own rounding remainder across tools and saves. Common stone, scrap rolls and drill production retain their original rules. |
+| HF-008 | Implemented | Infected face the direction they actually step, including detours. Idle retains the last heading. Attacks, climbing and boss windups use their own poses. Movement speeds and pathfinding are unchanged. |
+| HF-009 | Approved and implemented | Upgrades now take time on all 32 structure types. The cost and duration appear before purchase. The current tier operates until completion. Initial construction and saved countdowns retain their original durations. |
+| HF-010 | Implemented | Katana, Axe and Baseball Bat swings and trails use the same hand position and mirror correctly in all eight directions. Impact starts on the damage event. Combat values are unchanged. |
+
+The title, menu, in-game changelog, issue report and new saves identify v0.50.1. The existing DEADHOLD title and save format remain in place. No new equipment, ammunition, characters, areas or progression systems were added.
+
+---
+
 # v0.50 — Immerse
 
 ## World and characters

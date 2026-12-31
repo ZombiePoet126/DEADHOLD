@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DEADHOLD | v0.50 — Immerse</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DEADHOLD | v0.50.1 — Immerse</title><style>
 :root{color-scheme:dark;--bg:#111b16;--panel:#1d2b22;--line:#43543e;--gold:#e4ce91;--muted:#9eaf99}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e7ebdd;font:14px system-ui,sans-serif;overflow:hidden}button,select{font:inherit;color:inherit;background:#314337;border:1px solid #53684d;border-radius:5px;padding:9px 13px;cursor:pointer}button:hover{background:#465b43}button:disabled{opacity:.4;cursor:default}button.active{background:#bca064;color:#162015;border-color:#e4ce91}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}#game{position:fixed;inset:0;overflow:hidden;background:#35533b}canvas{width:100%;height:100%;display:block;image-rendering:pixelated;outline:none;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none}#hud button,#hud .panel{pointer-events:auto}.top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:12px;align-items:flex-start;justify-content:flex-end}.box,.panel{background:#142019ed;border:1px solid #52634c;border-radius:8px;box-shadow:0 4px 20px #0005}.leftcol{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.stats{padding:11px 14px;width:min(280px,45vw)}#resourceDock{position:absolute;left:12px;bottom:86px;pointer-events:none;z-index:2}.resourceRail{display:flex;flex-direction:column;gap:8px;padding:8px;width:86px}.resItem{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border:1px solid #42543e;background:#203027;border-radius:8px;min-height:76px}.resIcon{width:34px;height:34px;display:flex;align-items:center;justify-content:center}.resIcon svg{width:34px;height:34px;overflow:visible;filter:drop-shadow(0 1px 1px #0007)}.resCount{font-size:18px;font-weight:900;color:#f0e8d4;line-height:1}.resName{font-size:10px;color:var(--muted);line-height:1;text-align:center}.resGain{position:absolute;top:6px;right:6px;font-size:12px;font-weight:900;color:#9fda81;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;text-shadow:0 1px 2px #000}.resGain.show{opacity:1;transform:translateY(0)}.brand{font-size:18px;font-weight:900;letter-spacing:4px;color:var(--gold)}.subtitle{font-size:10px;color:var(--muted);letter-spacing:2px}.stat{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px}.stat span:first-child{width:49px}.stat span:last-child{width:42px;text-align:right}.track{flex:1;height:7px;background:#0a130c;border-radius:5px;overflow:hidden}.fill{height:100%;transition:width .15s}.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.clock{padding:11px 14px;color:var(--gold);font-weight:700}.bottom{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(780px,calc(100% - 24px));display:grid;gap:7px}.notice{text-align:center;color:var(--gold);font-size:13px;text-shadow:0 2px 3px #000;background:#122019da;border-radius:5px;padding:7px}.tabs{display:flex;gap:6px;padding:7px}.tabs button{flex:1;padding:7px}.panel{overflow:hidden}#menuButtons{position:absolute;top:96px;right:12px;width:170px;pointer-events:auto;z-index:3}#menuButtons .panel{overflow:visible}#menuButtons .tabs{display:flex;flex-direction:column;gap:6px;padding:8px}#menuButtons .tabs button{width:100%;padding:8px 10px;text-align:left}#collapse{font-weight:800;text-align:center!important}#menuButtons .menu-mini{font-size:10px;color:var(--muted);padding:0 10px 8px;line-height:1.35}.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:5px;padding:0 7px 7px;max-height:30vh;overflow:auto}.recipe{text-align:left;padding:8px;font-size:12px}.recipe small{display:block;color:#b0c1a9;font-size:10px;margin-top:4px}.recipe.active small{color:#302b19}.hint{font-size:11px;text-align:center;text-shadow:0 2px 2px #000;color:#e0e8d6}.overlay{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:#08120dd9;backdrop-filter:blur(4px);padding:16px;z-index:5}.modal{width:min(620px,100%);max-height:95%;overflow:auto;background:#18251d;border:1px solid #5a6b4d;border-radius:12px;padding:25px;box-shadow:0 15px 60px #0008}.modal h1{font-size:clamp(30px,6vw,60px);margin:10px 0;color:var(--gold);letter-spacing:8px}.modal h2{margin:0 0 12px;color:var(--gold);letter-spacing:2px}.modal p{line-height:1.6;color:#b7c5b0}.center{text-align:center}.primary{background:#bca064;color:#172019;font-weight:800;padding:12px 23px}.controls{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.controls button{min-width:100px;padding:6px 10px}.controls .section{grid-column:1/-1;color:var(--gold);font-weight:700;padding:8px 0 2px;border-bottom:1px solid #43543e}.modalfooter{display:flex;gap:8px;justify-content:space-between;margin-top:15px;flex-wrap:wrap}#map{position:absolute;right:15px;top:74px;width:154px;height:114px;background:#142019e8;border:1px solid #52634c;border-radius:6px;overflow:hidden}#map canvas{width:100%;height:100%}#touch{display:none;position:absolute;left:12px;bottom:185px;pointer-events:auto;gap:5px}#touch button{padding:10px 13px}#touch .dpad{display:grid;grid-template-columns:repeat(3,42px);gap:3px}#touch .actions{display:grid;gap:4px}[hidden]{display:none!important}@media(pointer:coarse){#touch{display:flex}.hint{display:none}}@media(max-width:650px){.top{gap:5px;top:6px;left:6px;right:6px}.stats{padding:7px;width:160px}.brand{font-size:14px}.right{gap:4px}.right button,.clock{font-size:10px;padding:7px}.bottom{bottom:5px;width:calc(100% - 12px)}.recipes{grid-template-columns:repeat(3,1fr);max-height:23vh}.recipe{padding:5px;font-size:10px}.recipe small{font-size:9px}#map{width:90px;height:67px;top:93px;right:8px}.modal{padding:16px}.item{padding:4px}.item b{font-size:14px}}
 
 /* v0.3: compact HUD and dedicated planning panel */
@@ -11,6 +11,13 @@
 .build-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;border-bottom:1px solid var(--line)}.build-head strong{font-size:15px;color:var(--gold)}.build-head small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.build-head button{font-size:17px;line-height:1;padding:5px 9px}.build-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px}.build-categories button{font-size:11px;padding:7px 3px;white-space:nowrap}.build-categories button.active{background:#536e46;color:#f1f4e9;border-color:#94ad78}.build-note{font-size:10px;color:#b9c7ad;padding:0 10px 8px;line-height:1.4}.build-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;gap:5px;padding:0 8px 8px;scrollbar-width:thin;scrollbar-color:#677b5b #17231c}.build-card{display:grid;grid-template-columns:31px minmax(0,1fr);align-items:center;gap:8px;text-align:left;border-left:3px solid var(--tier);padding:5px 7px;line-height:1.1;background:#25362a;min-height:58px;width:100%;flex-shrink:0}.build-card:disabled{opacity:.64;background:#202d25}.build-card.active{background:#bca064;color:#162015;border-color:#e4ce91}.build-card .bicon{width:31px;height:31px;display:block}.build-card .bname{font-size:12px;font-weight:750}.build-card .bmeta{font-size:10px;display:block;color:#b8c7ae;margin-top:2px;line-height:1.2}.build-card .bstat{font-size:10px;color:#d4dfc7;font-weight:600;margin-top:2px;display:block}.build-card .blocked{color:#e1bd83;font-size:10px;display:block;margin-top:2px}.build-card.active .bmeta,.build-card.active .bstat{color:#302b19}.build-footer{border-top:1px solid var(--line);padding:8px 10px;font-size:10px;color:#becdb3;line-height:1.45}.build-footer strong{color:var(--gold)}.build-footer button{font-size:11px;padding:5px 7px;width:100%;margin-top:6px}.bottom.build-open{width:min(460px,calc(100% - 16px));left:calc(50% - 100px)}
 @media(max-height:590px){#buildSidebar{top:45px}#hud.building #map{display:none}}@media(max-width:650px){#buildSidebar{width:min(280px,58vw);top:138px;bottom:72px;right:6px}.build-head{padding:7px}.build-categories{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px}.build-card{padding:5px;grid-template-columns:24px minmax(0,1fr);gap:4px}.build-card .bicon{width:24px;height:24px}.bottom.build-open{left:50%;width:calc(100% - 12px)}.build-footer{padding:5px}.build-note{padding:0 6px 5px}}@media(max-width:650px) and (max-height:590px){#buildSidebar{top:75px}}
 /* v0.9: shared right-side planning menus */
+.weapon-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:5px;flex-shrink:0}
+.weapon-choices .weapon-equip:first-child:nth-last-child(odd){grid-column:1/-1}
+.build-card.repair-all .bmeta{text-wrap:balance}
+.build-card.weapon-equip{display:block;min-height:32px;overflow-wrap:anywhere}
+.build-card.repair-all{--tier:var(--gold)}
+.build-card.repair-all:enabled{background:#354930}
+.build-card.repair-all:enabled:hover{background:#465e39}
 #buildSidebar .build-categories button{white-space:normal;min-height:30px}.build-categories .cat-progress{display:block;font-size:9px;opacity:.8;margin-top:2px}.side-summary{border:1px solid var(--line);background:#202e23;border-radius:5px;padding:8px;margin:0 0 4px;font-size:11px;color:#b9c7ad;flex-shrink:0}.side-summary strong{color:var(--gold);display:block;font-size:12px;margin-bottom:3px}.build-card.learned{background:#2c4430;border-color:#71965f;opacity:1}.build-card.available{border-color:#c9ab67;background:#3c3c28}.build-card .bstat{line-height:1.3}.skill-link{height:11px;width:2px;background:#52634c;flex-shrink:0;margin:-2px 0 -2px 24px}.skill-link.learned{background:#89b575}.build-card .learned-label{color:#b4d39b;font-size:10px;display:block;margin-top:3px}.build-card .ready-label{color:#e5cd8c;font-size:10px;display:block;margin-top:3px}.build-card .bmeta{overflow-wrap:anywhere}
 @media(max-width:650px){#buildSidebar .build-categories button{font-size:10px;min-height:26px}.side-summary{padding:5px;font-size:10px}}
 /* v0.10: low-profile RPG status bars */
@@ -223,12 +230,141 @@
 #soundPanel .mixRow:first-child{padding:12px;background:#263928;border:1px solid #8e815b;border-radius:5px;margin-bottom:6px}
 #mixStatus{min-height:18px;color:#dfc99e}
 @media(max-width:480px){#settings .modal{padding:14px}#settings .mixerTabs button{font-size:12px;padding:8px 4px}.mixRow label{font-size:12px}#soundPanel .mixRow{gap:2px 6px}}
+/* Clockwork Core • HUD-independent, centered skill instrument */
+#cc{position:fixed;inset:0;z-index:85;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;color:#fbefdb;background:radial-gradient(ellipse,#42372a,#0a0b0b 72%);font:16px/1.32 Georgia,"Times New Roman",serif;--bronze:linear-gradient(115deg,#5c280e,#dda459 9%,#fff1a6 14%,#ab6234 22%,#573112 38%,#eba650 48%,#ffe39a 54%,#793716 71%,#f0ae50 85%,#633114);--dark:linear-gradient(#30251c,#0e0e10 14%,#161514 62%,#080807 96%,#423526);--pipe:linear-gradient(90deg,#180d0a,#65371b 15%,#df974d 33%,#fff1b2 40%,#995329 52%,#43210d 73%,#78432a 96%,#120a03);--ink:#110c09;--glow:#aaff56;--violet:#e3a2ff;--cream:#ffe397}
+#cc[hidden]{display:none!important}
+#cc *{box-sizing:border-box}
+.cc-case{position:relative;isolation:isolate;container-type:inline-size;width:min(100vw,178dvh);aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at center,#734b263d,#02020280 85%),repeating-linear-gradient(0deg,#ede6c008 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#292727 0,#1e1d1d 7%,#111 7.1%,#43382d 7.2%,#1a1919 7.35%);box-shadow:inset 0 0 4vw #000,0 0 40px #000}
+#cc button{font-family:inherit;line-height:1.1;text-shadow:0 2px 2px #000;padding:0;margin:0;color:inherit;border:0;background:none;border-radius:0}
+#cc button:focus-visible{outline:2px solid white;outline-offset:2px}
+#cc .cc-icon{width:2.7cqw;height:2.7cqw;flex:none;filter:drop-shadow(0 0 .27cqw #b832f799) drop-shadow(0 .12cqw .1cqw black)}
+#cc [data-branch=gather] .cc-icon{filter:drop-shadow(0 0 .3cqw #4aff0080)}
+.cc-wheel{width:55.6%;aspect-ratio:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 .36cqw .32cqw #030201)}
+.cc-machine{width:100%;height:100%;display:block;overflow:visible}
+.cc-gear{animation:cc-spin 40s linear infinite;transform-origin:0 0;will-change:transform}
+.cc-pulse{animation:cc-pulse 3.4s ease-in-out infinite alternate}
+@keyframes cc-spin{to{transform:rotate(360deg)}}
+@keyframes cc-pulse{from{opacity:.36}to{opacity:.94}}
+#cc .cc-medal,#cc .cc-lamp{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;aspect-ratio:1}
+#cc .cc-medal{width:13.2%;background:radial-gradient(circle,#221827 0%,#0b080c 55%,#956330 57%,#ffe799 59%,#321507 62%,transparent 63%),var(--bronze);box-shadow:inset 0 0 0 .08cqw #553117,0 .26cqw .35cqw #050404,0 0 0 .12cqw #291604}
+#cc .cc-medal .cc-icon{width:59%;height:59%}
+#cc .cc-medal[aria-pressed=true],#cc .cc-medal:hover{box-shadow:0 0 .1cqw .16cqw #faffb8,0 0 .65cqw .42cqw #93fc24,0 0 2.3cqw .4cqw #3ad000}
+#cc .cc-lamp{width:2.06%;background:#120e0c}
+.cc-lamp i,#cc footer i{display:block;position:relative;width:80%;height:80%;border-radius:50%;box-shadow:inset 0 0 0 1px #151011}
+#cc .paid i,#cc footer .paid{background:radial-gradient(circle at 46% 40%,#fffed1 4%,#caff60 24%,#59ec00 47%,#196900 74%);box-shadow:0 0 .5cqw #95ff05}
+#cc .ready i,#cc footer .ready{background:radial-gradient(circle at 45% 40%,#fff 4%,#f891ff 18%,#b000f9 54%,#310949 77%);box-shadow:0 0 .75cqw #ea28ff,inset 0 0 0 1px #f4baff}
+.cc-lamp.ready i{animation:cc-pulse 1.65s ease-in-out infinite alternate}
+#cc .locked i,#cc footer .locked{background:linear-gradient(#353332,#171718);border:1px solid #554939}
+#cc .locked i:before,#cc footer .locked:before{content:"";position:absolute;top:39%;left:23%;width:54%;height:42%;background:#afa699;border-radius:15%}
+#cc .locked i:after,#cc footer .locked:after{content:"";position:absolute;top:13%;left:30%;width:40%;height:44%;box-sizing:border-box;border:1px solid #bcb5a9;border-radius:50%}
+#cc .cc-lamp:hover,#cc .cc-lamp.cc-focus{box-shadow:0 0 0 2px #fff7ca,0 0 .6cqw #fcdb9b;z-index:4}
+#cc h1,#cc h2,.cc-logo,.cc-panel,#cc footer,#cc .cc-points,#cc .cc-price,#cc #cc-up,#cc #cc-close,#cc nav button{--cut:.8cqw;--fill:var(--dark);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));position:relative;isolation:isolate;background:var(--bronze)}
+#cc h1:before,#cc h2:before,.cc-logo:before,.cc-panel:before,#cc footer:before,#cc .cc-points:before,#cc .cc-price:before,#cc #cc-up:before,#cc #cc-close:before,#cc nav button:before{content:"";position:absolute;inset:var(--edge,.14cqw);background:var(--fill);clip-path:inherit;z-index:-1;box-shadow:inset 0 0 .3cqw #000,inset 0 0 0 .12cqw #67421e}
+#cc h1,.cc-logo,#cc #cc-close,#cc footer,.cc-panel{position:absolute}
+#cc h1,#cc h2,#cc footer,.cc-logo{display:flex;align-items:center;justify-content:center;text-transform:uppercase;margin:0;letter-spacing:.045em;color:var(--cream);text-shadow:0 .12cqw 0 #62380c,0 .22cqw .22cqw black}
+#cc h1{z-index:2;top:0;left:37%;width:26%;height:7.7%;font-size:2.95cqw;--cut:1.3cqw;--edge:.28cqw;--fill:radial-gradient(ellipse,#29331a,#100e0b 79%)}
+#cc h1:after{content:"";position:absolute;background:radial-gradient(#fffbd0,#83ed0c,#196300);border-radius:50%;width:.8cqw;height:.8cqw;left:1.6cqw;box-shadow:0 0 .55cqw #98ff00,22cqw 0 #85db17,22cqw 0 .55cqw #98ff00}
+#cc .cc-logo{top:3.1%;left:2.6%;width:17%;height:11.3%;flex-direction:column;font-weight:bold;font-size:2.32cqw;--cut:1.3cqw;--fill:radial-gradient(ellipse,#203513,#100c08 78%)}
+.cc-logo small{font:600 .74cqw/1.5 system-ui;letter-spacing:.16em;color:#dfc893}
+#cc #cc-close{right:1.3%;top:1.9%;font:bold 2.6cqw/1 Georgia;color:var(--cream);width:3.45cqw;aspect-ratio:1;--cut:.42cqw;--edge:.23cqw}
+#cc #cc-close:hover{--fill:#522c28}
+#cc .cc-panel{top:17.5%;height:70.5%;width:23.1%;padding:.7cqw 1.1cqw 1.35cqw;display:flex;flex-direction:column;justify-content:space-between;gap:.42cqw;--cut:1.35cqw;--edge:.44cqw;--fill:radial-gradient(circle at 4% 2%,#edbb66 0 .12cqw,#402310 .15cqw,transparent .32cqw),radial-gradient(circle at 96% 2%,#edbb66 0 .12cqw,#402310 .15cqw,transparent .32cqw),linear-gradient(112deg,#30251a,#0c0d0e 29%,#131411 74%,#21180d)}
+#cc .cc-left{left:.55%}
+#cc .cc-right{right:.55%}
+#cc h2{flex:none;font-size:1.47cqw;letter-spacing:.015em;height:3.35cqw;--edge:.13cqw}
+#cc #cc-name{--fill:linear-gradient(110deg,#190d20,#153409,#0b0a07);gap:.55cqw;font-size:1.69cqw;color:#c3fa73}
+#cc nav{display:grid;gap:.48cqw}
+#cc nav button{height:3.77cqw;display:flex;align-items:center;padding:0 1.15cqw;gap:.65cqw;width:100%;--cut:1.23cqw;--edge:.095cqw;font-size:1.21cqw;letter-spacing:.005em;font-weight:bold;text-align:left;--fill:linear-gradient(#271f17,#0c0b0d,#13100e)}
+#cc nav button small{margin-left:auto;font:600 .89cqw/1.1 system-ui;white-space:nowrap}
+#cc nav button[aria-pressed=true],#cc nav button:hover{--fill:linear-gradient(#183209,#09150a 50%,#265d0d);--edge:.19cqw;background:linear-gradient(135deg,#bffc70,#f5cb7c,#89ff09);color:#fbf9db}
+#cc nav button:focus-visible{background:white}
+.cc-divider{text-align:center;font-size:1.64cqw;color:#d59639;line-height:1;background:linear-gradient(transparent 41%,#fada95 42%,#76411c 53%,transparent 61%)}
+#cc .cc-points{font-weight:bold;font-size:1.45cqw;text-align:center;padding:.5cqw;color:var(--cream);--fill:radial-gradient(ellipse at bottom,#233a0c,#0e100c 74%)}
+#cc-count{display:block;color:#c4ff58;text-shadow:0 0 .78cqw #5bab00;font-size:2.8cqw;line-height:1.22}
+#cc-info,.cc-comparison div{font:500 1.02cqw/1.35 system-ui;color:#f1eee7;padding:0 .72cqw}
+#cc-info{min-height:4.25cqw;display:block}
+#cc-info b,.cc-comparison b{color:#ffdfa4}
+.cc-comparison strong{display:block;font-size:1.27cqw;color:var(--cream);padding:.21cqw .75cqw;border-block:1px solid #8b6b38;background:linear-gradient(90deg,#39260e,transparent);margin-bottom:.27cqw}
+#cc-next strong{color:var(--violet);border-color:#653c77;background:linear-gradient(90deg,#341841,transparent)}
+.cc-comparison div{color:#d0e9a2}
+#cc .cc-price{text-align:center;color:var(--cream);font-size:1.08cqw;font-weight:bold;padding:.53cqw .28cqw;--edge:.07cqw;--fill:linear-gradient(90deg,#12110d,#281431,#14130e)}
+#cc #cc-up{align-self:center;color:#ceff8b;font:bold 1.78cqw/1.1 Georgia;text-transform:uppercase;height:4.4cqw;flex:none;width:84%;--cut:1.68cqw;--edge:.32cqw;--fill:linear-gradient(#9526b6,#39134e 23%,#100c15 58%,#621373);text-shadow:0 0 .5cqw #76c523}
+#cc #cc-up:hover:enabled{--fill:linear-gradient(#d86eff,#661d82 35%,#1e0d27 78%,#cf66e8)}
+#cc #cc-up:disabled{opacity:1;color:#c2b8a8;--fill:linear-gradient(#453d38,#201b18);text-shadow:none;filter:saturate(.42)}
+#cc footer{bottom:.65%;height:5.6%;width:41%;left:29.5%;gap:1.2cqw;--edge:.16cqw;font:bold .76cqw/1.1 system-ui}
+#cc footer span{display:flex;align-items:center;gap:.4cqw}
+#cc footer i{width:1cqw;height:1cqw}
+#cc footer span:first-child{color:#bcf877}
+#cc-cloud{position:absolute;inset:0;pointer-events:none}
+#cc-cloud i{position:absolute;top:48%;width:8%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#fff,#e4dfed99 38%,transparent 70%);opacity:0;animation:cc-steam .8s ease-out both}
+@keyframes cc-steam{0%{opacity:0;transform:scale(.2)}15%{opacity:.82}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.55)}}.cc-pipes{position:absolute;inset:0 50% 0 0;pointer-events:none}
+.cc-p1{transform:scaleX(-1);left:50%;right:0}
+.cc-pipes:before,.cc-pipes:after,.cc-pipes b,.cc-pipes i,.cc-pipes em{content:"";position:absolute;display:block;box-shadow:0 .4cqw .65cqw #000,inset 0 0 .19cqw #000;border:1px solid #492b12}
+.cc-pipes:before{top:0;bottom:0;width:1.28cqw;left:4%;background:var(--pipe);box-shadow:11cqw 0 0 #3c2616,21cqw 0 0 #633616}
+.cc-pipes:after{width:95%;height:1.6cqw;bottom:4.8%;background:linear-gradient(#2e170b,#efa951 26%,#fce0a8 38%,#623315 55%,#27150c 77%,#885129);border-radius:10px}
+.cc-pipes em{width:90%;height:1.25cqw;top:7%;background:linear-gradient(#a46023,#f8d585,#522614,#291913);border-radius:1.8cqw}
+.cc-pipes i,.cc-pipes b{z-index:1;left:38%;top:-1%;width:3.2cqw;height:19%;background:linear-gradient(#2e1707,#ba6927 10%,#2e1707 18%,#ffc67c 22%,#683015 26%,transparent 27% 67%,#9b6324 68%,#ffc67c 70%,#703b19 74%,#42230f 85%,#e9ae64),linear-gradient(90deg,#220334,#8323a8 24%,#ffbbff 35%,#ac09ee 58%,#39085a 81%,#260a39);box-shadow:0 0 1.2cqw #b20df443}
+.cc-pipes b{top:auto;bottom:-3%;left:25%;filter:hue-rotate(160deg);width:1.9cqw}
+.cc-pipes i:before,.cc-pipes b:before{content:"";position:absolute;inset:28% 21% 34%;background:radial-gradient(ellipse,#fff8ff,#feacff5c,transparent 70%);animation:cc-pulse 2.6s ease-in-out alternate infinite}
+@media(max-width:980px),(max-height:535px){
+ #cc{display:block;overflow:auto}
+ #cc .cc-case{width:min(100vw,800px);min-height:100%;height:auto;aspect-ratio:auto;margin:auto;display:grid;grid-template-columns:40% 60%;grid-template-rows:auto auto 1fr;align-items:start;padding:52px 5px 8px;gap:0}
+ #cc .cc-logo,.cc-pipes{display:none}
+ #cc h1{font-size:24px;width:60%;left:20%;height:44px}
+ #cc #cc-close{width:40px;height:40px;top:4px;right:5px;font-size:27px}
+ #cc h1:after{display:none}
+ #cc .cc-wheel{width:min(100%,460px);position:relative;grid-column:1/-1;transform:none;left:auto;top:auto;margin:auto}
+ #cc .cc-panel{position:relative;left:auto;right:auto;top:auto;width:100%;height:auto;align-self:stretch;padding:9px;gap:8px;--edge:3px}
+ #cc h2,#cc #cc-name{font-size:clamp(13px,3cqw,19px);height:34px}
+ #cc .cc-icon{width:24px;height:24px}
+ #cc nav{gap:5px}
+ #cc nav button{font-size:clamp(13px,3cqw,18px);height:49px;display:grid;grid-template-columns:auto 1fr;gap:1px 6px;text-align:left;padding:4px 6px;--edge:1px}
+ #cc nav button .cc-icon{grid-row:1/3}
+ #cc nav button small{margin:0;font-size:11px}
+ #cc .cc-points,#cc .cc-price,#cc-info,.cc-comparison div{font-size:13px;line-height:1.25;padding:4px}
+ #cc-count{font-size:24px}
+ .cc-comparison strong{font-size:16px;padding:3px}
+ #cc #cc-up{font-size:17px;height:42px;--edge:2px;width:94%}
+ #cc footer{position:relative;grid-column:1/-1;width:100%;height:30px;left:auto;bottom:auto;font-size:clamp(8px,2.1cqw,11px);justify-content:space-evenly;gap:0}
+ #cc footer i{width:11px;height:11px}
+ #cc #cc-close{position:sticky;margin-top:-48px;grid-row:1;grid-column:2;justify-self:end;z-index:5}
+ #cc .cc-wheel{grid-row:1}
+ #cc .cc-left,#cc .cc-right{grid-row:3}
+}
+@media(max-width:420px){
+ #cc .cc-panel{padding:7px}
+ #cc nav button .cc-icon{width:17px;height:17px}
+ #cc nav button{gap:1px 3px}
+ #cc h2{font-size:11px}
+ #cc .cc-comparison strong{font-size:13px}
+ #cc-info,.cc-comparison div{font-size:12px}
+}
+@media(max-width:350px){#cc nav button .cc-icon{display:none}#cc nav button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}/* Patinated bands, inspection ports and fittings */
+.cc-pipes{z-index:-1}
+.cc-pipes b{filter:none;background:linear-gradient(#2e1707,#ba6927 10%,#2e1707 18%,#ffc67c 22%,#683015 26%,transparent 27% 67%,#9b6324 68%,#ffc67c 70%,#703b19 74%,#42230f 85%,#e9ae64),linear-gradient(90deg,#122203,#509716 24%,#edffba 35%,#71d605 58%,#1b5307 81%,#0a260b)}
+.cc-pipes b:before{filter:hue-rotate(160deg)}
+.cc-pipes em:before,.cc-pipes em:after{content:"";position:absolute;left:15%;height:155%;top:-27%;width:1.4cqw;background:linear-gradient(#32180b,#df9e4c 18%,#ffe08e 26%,#8d4b1b 53%,#391a0d 69%,#a25e21);border-inline:.14cqw double #3e2410;box-shadow:0 .15cqw .15cqw #000}
+.cc-pipes em:after{left:51%}
+.cc-pipes i:after,.cc-pipes b:after{content:"";position:absolute;inset:23% -14% 30%;background:linear-gradient(#35200d,#dfa852 5%,#522915 15%,transparent 16% 81%,#683718 82%,#ffcf6c 86%,#4c2812 99%)}
+#cc .cc-panel{--edge:.46cqw}
+#cc .cc-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at .99cqw .99cqw,#fff1ae .05cqw,#c58234 .17cqw,#482205 .22cqw,transparent .3cqw),radial-gradient(circle at calc(100% - .99cqw) .99cqw,#fff1ae .05cqw,#c58234 .17cqw,#482205 .22cqw,transparent .3cqw),radial-gradient(circle at calc(100% - .99cqw) calc(100% - .99cqw),#fff1ae .05cqw,#c58234 .17cqw,#482205 .22cqw,transparent .3cqw),radial-gradient(circle at .99cqw calc(100% - .99cqw),#fff1ae .05cqw,#c58234 .17cqw,#482205 .22cqw,transparent .3cqw)}
+#cc .cc-left,#cc .cc-right{--fill:repeating-linear-gradient(128deg,#fff1b503,#fff1b503 1px,transparent 2px,transparent 7px),linear-gradient(112deg,#30251a,#0c0d0e 29%,#131411 74%,#21180d)}
+.cc-machine{filter:drop-shadow(0 .16cqw .12cqw #000)}
+#cc .cc-wheel{filter:none}
+#cc .cc-lamp.ready i{animation:cc-ready 2s ease-in-out infinite alternate}
+@keyframes cc-ready{from{opacity:.78}to{opacity:1;transform:scale(1.14)}}
+#cc .cc-medal[data-branch=speed]{width:12%;top:11.85%!important}
+#cc .cc-case{width:min(100%,177.6dvh)}
+.cc-gauge{position:absolute;left:23.8%;bottom:3%;width:5.8%;aspect-ratio:1;border-radius:100%;background:radial-gradient(circle,#311704 3%,#ce8c49 7%,transparent 8%),conic-gradient(transparent 0 314deg,#342009 315deg 318deg,transparent 319deg),radial-gradient(circle,#e0c699 0,#cca66c 44%,transparent 45%),repeating-conic-gradient(#372315 0 1deg,#bea371 2deg 14deg,#3f2310 15deg);box-shadow:0 .2cqw .5cqw #000,0 0 0 .12cqw #703812,inset 0 .12cqw .15cqw #ffffb5,inset 0 0 0 .28cqw #c18945,inset 0 0 0 .42cqw #3b210b,inset 0 0 .83cqw .46cqw #1b0903}
+.cc-gauge:after{content:"";position:absolute;background:#402415;bottom:48%;left:49%;width:3%;height:38%;transform-origin:bottom;transform:rotate(40deg)}
+@media(max-width:980px),(max-height:535px){#cc .cc-case{width:min(100%,800px)}.cc-gauge{display:none}#cc .cc-panel{--edge:3px}}
+@media(min-width:981px) and (min-height:536px){#cc{overflow:hidden}#cc h1{height:6.9%;font-size:2.55cqw}#cc .cc-medal[data-branch=speed]{top:12.75%!important;width:11.7%}}
 </style></head><body><dialog id="buildingInfo" aria-label="Building upgrades"></dialog><div id="game"><canvas id="world" tabindex="0"></canvas><div id="hud"><div class="top"><div class="right"><button id="full">Fullscreen</button><button id="controlsBtn">Settings</button><button id="pause">Pause</button></div></div><div id="planningStatus" class="planning-status" hidden>PLANNING PAUSED</div><div id="map"><canvas id="minimap" width="154" height="114"></canvas>
 <div id="lens" role="group" aria-label="Camera zoom">
 <button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
 <button type="button" id="zoomReset" aria-label="Reset zoom" title="Reset zoom to 100%">100%</button>
 <button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
-</div></div><div id="resourceDock"><div class="box resourceRail" id="resources"></div></div><div id="progressHud" aria-label="Day and experience"><div class="box clock" id="clock"></div><div class="vital"><div class="vital-label"><span id="lvl">LEVEL 1</span><span id="sp">0 SP</span></div><div class="vital-track"><div id="xpbar" class="fill"></div></div></div></div><div id="playerHud" aria-label="Player status"><div class="vitals"><div class="vital"><div class="vital-label"><span>HUNGER</span><span id="food">100</span></div><div class="vital-track" role="presentation"><div id="foodbar" class="fill"></div></div></div><button class="vital" id="waterControl"><div class="vital-label"><span id="waterLabel">WATER</span><span id="hydration">100</span></div><div class="vital-track"><div id="waterbar" class="fill"></div></div></button><div class="vital health"><div class="vital-label"><span>HEALTH</span><span id="hp">100</span></div><div class="vital-track"><div id="hpbar" class="fill"></div></div></div><div class="vital armor-vital"><div class="vital-label"><span id="armorLabel">ARMOR · NONE</span><span id="armorValue">0 / 0</span></div><div class="vital-track"><div id="armorbar" class="fill"></div></div></div></div><div id="pieBuff" hidden></div><div id="kills"></div></div><div class="bottom"><div class="notice" id="notice">Gather supplies before nightfall.</div><div class="hint" id="hint"></div><nav id="quickbar" aria-label="Hotbar"></nav></div><div id="rightDock"><nav id="menuButtons" aria-label="Planning menus"><div class="panel"><div class="tabs"><button data-tab="craft">Crafting</button><button data-tab="build">Construction</button><button data-tab="skills">Skills</button><button id="packButton">Backpack</button><button id="townStatus">Town Center</button><button id="collapse" title="Open or close planning menu" hidden>Menu</button></div></div></nav><aside id="buildSidebar" class="panel" hidden aria-label="Construction menu"><div class="build-head"><div><strong id="sidebarTitle">Construction</strong><small>WORLD PAUSED</small></div><button id="closeBuild" aria-label="Close menu and resume" title="Close menu and resume">×</button></div><div class="build-categories" id="buildCategories"></div><div class="build-note" id="buildNote"></div><div class="build-list" id="buildList"></div><div class="build-footer" id="buildFooter"></div></aside></div><div id="touch"><div class="dpad"><span></span><button data-move="up">↑</button><span></span><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><div class="actions"><button data-action="gather">Gather</button><button data-action="attack">Attack</button><button data-action="eat">Eat</button></div></div></div><div id="menu" class="overlay"><div class="modal center foundation"><div class="subtitle">PRE-ALPHA PLAYTEST 1 • v0.50 — Immerse</div><h1 id="menutitle">DEADHOLD</h1><p id="menutext">L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.</p><div id="saveInfo" class="save-info" role="status">Checking local save…</div><div class="menu-main"><button class="primary" id="start">New world</button><button id="continue">Continue saved world</button><button id="saveNow" hidden>Save world</button><button id="saveExit" hidden>Save &amp; Exit to Menu (Shift+M)</button><button id="exportExit" hidden>Export Save &amp; Exit to Menu</button><button id="quitGame">Exit Game</button><button id="restart" hidden>New world setup</button></div><div id="newSetup" class="new-setup" hidden><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Relaxed survival</option><option value="normal" selected>Normal survival</option><option value="hard">Hardcore survival</option></select><label for="worldSeed">World seed</label><div class="seed-row"><input id="worldSeed" maxlength="64" value="2187" spellcheck="false" autocomplete="off"><button id="randomSeed">Random</button></div><small>Use the same seed to generate the same world. Your current save is replaced only when you confirm.</small><div class="seed-row"><button id="cancelSetup">Back</button><button class="primary" id="createWorld">Create world</button></div></div><div class="menu-links"><button id="menuFull">Fullscreen</button><button id="menuControls">Settings</button><button id="showChanges">Changelog</button><button id="showCredits">Credits</button><button id="showBug">Report a bug</button><button id="exportSave">Export save</button><button id="importSave">Import save</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div><p class="menu-foot">Local saves • Single player • Offline capable</p></div></div><div id="infoOverlay" class="overlay" hidden><div class="modal info-modal"><div class="info-head"><h2 id="infoTitle"></h2><button id="closeInfo" aria-label="Close information">×</button></div><div id="infoContent"></div></div></div><div class="overlay" id="settings" hidden><div class="modal"><div class="mixerTabs"><button id="audioTab" aria-pressed="true">Audio</button><button id="keysTab" aria-pressed="false">Keyboard &amp; mouse</button></div>
+</div></div><div id="resourceDock"><div class="box resourceRail" id="resources"></div></div><div id="progressHud" aria-label="Day and experience"><div class="box clock" id="clock"></div><div class="vital"><div class="vital-label"><span id="lvl">LEVEL 1</span><span id="sp">0 SP</span></div><div class="vital-track"><div id="xpbar" class="fill"></div></div></div></div><div id="playerHud" aria-label="Player status"><div class="vitals"><div class="vital"><div class="vital-label"><span>HUNGER</span><span id="food">100</span></div><div class="vital-track" role="presentation"><div id="foodbar" class="fill"></div></div></div><button class="vital" id="waterControl"><div class="vital-label"><span id="waterLabel">WATER</span><span id="hydration">100</span></div><div class="vital-track"><div id="waterbar" class="fill"></div></div></button><div class="vital health"><div class="vital-label"><span>HEALTH</span><span id="hp">100</span></div><div class="vital-track"><div id="hpbar" class="fill"></div></div></div><div class="vital armor-vital"><div class="vital-label"><span id="armorLabel">ARMOR · NONE</span><span id="armorValue">0 / 0</span></div><div class="vital-track"><div id="armorbar" class="fill"></div></div></div></div><div id="pieBuff" hidden></div><div id="kills"></div></div><div class="bottom"><div class="notice" id="notice">Gather supplies before nightfall.</div><div class="hint" id="hint"></div><nav id="quickbar" aria-label="Hotbar"></nav></div><div id="rightDock"><nav id="menuButtons" aria-label="Planning menus"><div class="panel"><div class="tabs"><button data-tab="craft">Crafting</button><button data-tab="build">Construction</button><button data-tab="skills">Skills</button><button id="packButton">Backpack</button><button id="townStatus">Town Center</button><button id="collapse" title="Open or close planning menu" hidden>Menu</button></div></div></nav><aside id="buildSidebar" class="panel" hidden aria-label="Construction menu"><div class="build-head"><div><strong id="sidebarTitle">Construction</strong><small>WORLD PAUSED</small></div><button id="closeBuild" aria-label="Close menu and resume" title="Close menu and resume">×</button></div><div class="build-categories" id="buildCategories"></div><div class="build-note" id="buildNote"></div><div class="build-list" id="buildList"></div><div class="build-footer" id="buildFooter"></div></aside></div><div id="touch"><div class="dpad"><span></span><button data-move="up">↑</button><span></span><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><div class="actions"><button data-action="gather">Gather</button><button data-action="attack">Attack</button><button data-action="eat">Eat</button></div></div></div><div id="menu" class="overlay"><div class="modal center foundation"><div class="subtitle">PRE-ALPHA PLAYTEST 1 • v0.50.1 — Immerse</div><h1 id="menutitle">DEADHOLD</h1><p id="menutext">L toggles your lantern. Hold Space to harvest or salvage. Press R near the Town Center to deposit. B builds, C crafts, I opens inventory.</p><div id="saveInfo" class="save-info" role="status">Checking local save…</div><div class="menu-main"><button class="primary" id="start">New world</button><button id="continue">Continue saved world</button><button id="saveNow" hidden>Save world</button><button id="saveExit" hidden>Save &amp; Exit to Menu (Shift+M)</button><button id="exportExit" hidden>Export Save &amp; Exit to Menu</button><button id="quitGame">Exit Game</button><button id="restart" hidden>New world setup</button></div><div id="newSetup" class="new-setup" hidden><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Relaxed survival</option><option value="normal" selected>Normal survival</option><option value="hard">Hardcore survival</option></select><label for="worldSeed">World seed</label><div class="seed-row"><input id="worldSeed" maxlength="64" value="2187" spellcheck="false" autocomplete="off"><button id="randomSeed">Random</button></div><small>Use the same seed to generate the same world. Your current save is replaced only when you confirm.</small><div class="seed-row"><button id="cancelSetup">Back</button><button class="primary" id="createWorld">Create world</button></div></div><div class="menu-links"><button id="menuFull">Fullscreen</button><button id="menuControls">Settings</button><button id="showChanges">Changelog</button><button id="showCredits">Credits</button><button id="showBug">Report a bug</button><button id="exportSave">Export save</button><button id="importSave">Import save</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div><p class="menu-foot">Local saves • Single player • Offline capable</p></div></div><div id="infoOverlay" class="overlay" hidden><div class="modal info-modal"><div class="info-head"><h2 id="infoTitle"></h2><button id="closeInfo" aria-label="Close information">×</button></div><div id="infoContent"></div></div></div><div class="overlay" id="settings" hidden><div class="modal"><div class="mixerTabs"><button id="audioTab" aria-pressed="true">Audio</button><button id="keysTab" aria-pressed="false">Keyboard &amp; mouse</button></div>
 <section id="soundPanel"><h2>Audio mixer</h2><p>Test each channel and adjust its volume. Master controls the whole mix.</p><div id="mixRows"></div><p>Music is reserved for a future soundtrack. Its test plays a mechanical click.</p><p id="mixStatus" role="status"></p></section>
 <section id="keyPanel" hidden><p>Select a key binding, then press the new key. Conflicting bindings are swapped automatically. Escape cancels rebinding. Keys 1-9 are reserved for the hotbar.</p><div class="controls" id="bindlist"></div><p>Left-click to attack by default. Click structures for upgrades or the Town Center to deposit or click a building site to place a selected structure. Scroll to rotate rectangular buildings. Right-click cancels placement. To bind Mouse 1, click the attack binding twice. Crafting, construction and skills pause the world. Close the panel to resume. Browser-reserved keys may not be available.</p></section><div class="modalfooter"><button id="soundDefaults">Reset audio</button><button id="defaults" hidden>Restore defaults</button><button class="primary" id="closeSettings">Done</button></div></div></div></div><script>
 'use strict';(()=>{
@@ -277,7 +413,7 @@ const metals=['bronze','silver','gold','platinum'];
 const tiers=[{name:'Basic',color:'#9a825e',mult:1},{name:'Bronze',metal:'bronze',color:colors.bronze,mult:1.6},{name:'Silver',metal:'silver',color:colors.silver,mult:2.4},{name:'Gold',metal:'gold',color:colors.gold,mult:3.5},{name:'Diamond',metal:'platinum',color:colors.platinum,mult:5}];
 const kits=[{name:'Hands',yield:1,delay:.35},{name:'Stone',yield:2,delay:.28},{name:'Bronze',yield:3,delay:.22},{name:'Silver',yield:4,delay:.17},{name:'Gold',yield:5,delay:.12},{name:'Diamond',yield:6,delay:.085}];
 const weapons=[{name:'Unarmed',damage:22,delay:.45,hits:1,color:'#a78350'},{name:'Stone',damage:32,delay:.42,hits:2,color:'#a7ada5'},{name:'Bronze',damage:42,delay:.38,hits:3,color:colors.bronze},{name:'Silver',damage:52,delay:.34,hits:3,color:colors.silver},{name:'Gold',damage:62,delay:.30,hits:3,color:colors.gold},{name:'Diamond',damage:75,delay:.26,hits:3,color:colors.platinum}];
-const weaponFamilies={sword:{name:'Katana',base:32,delay:.42,range:1.85,hits:2},axe:{name:'Axe',base:44,delay:.65,range:1.65,hits:1},bat:{name:'Bat',base:24,delay:.36,range:2,hits:3},pistol:{name:'M9 pistol',base:35,delay:.65,range:7,hits:1,ranged:true},shotgun:{name:'SPAS-12 shotgun',base:48,delay:1.15,range:4.5,hits:3,ranged:true},rifle:{name:'M16 rifle',base:28,delay:.30,range:10,hits:1,ranged:true},flame:{name:'Flamethrower',base:12,delay:1.0,range:3.5,hits:3,ranged:true,burning:true},sniper:{name:'Sniper rifle',base:125,delay:3.2,range:20,hits:1,ranged:true}};
+const weaponFamilies={sword:{name:'Katana',base:32,delay:.42,range:1.85,hits:2},axe:{name:'Axe',base:44,delay:.65,range:1.65,hits:1},bat:{name:'Bat',base:24,delay:.36,range:2,hits:3},pistol:{name:'M9 pistol',base:35,delay:.65,range:7,hits:1,ranged:true},shotgun:{name:'SPAS-12 shotgun',base:48,delay:1.15,range:4.5,hits:3,ranged:true},rifle:{name:'M16 rifle',base:28,delay:.30,range:10,hits:1,ranged:true},flame:{name:'Flamethrower',base:12,delay:1.0,range:7,hits:3,ranged:true,burning:true},sniper:{name:'Sniper rifle',base:125,delay:3.2,range:20,hits:1,ranged:true}};
 const weaponKeys=Object.keys(weaponFamilies);
 function emptyLoadout(){return Object.fromEntries(weaponKeys.map(k=>[k,0]))}
 function weaponPower(key,rank){if(!rank||!Object.hasOwn(weaponFamilies,key))return {...weapons[0],range:1.65,ranged:false,name:'Unarmed'};let f=weaponFamilies[key],t=weapons[rank];return {...f,name:t.name+' '+f.name,damage:Math.round(f.base*t.damage/32),delay:f.delay*t.delay/.42,hits:key==='sword'?t.hits:f.hits,color:t.color}}
@@ -354,7 +490,7 @@ function productionOutput(type,tier){if(type==='farm')return {grain:[2,3,4,5,6][
 function productionText(type,tier){return Object.entries(productionOutput(type,tier)).filter(([k])=>k!=='stone').map(([k,v])=>v+' '+names[k]).join(' + ')+' / '+productionTime[tier]+'s'+(type==='drill'?' + 1 Stone every 10 cycles':'')}
 const packSizes=[50,75,100,200,350,500];
 function packLimit(player=p){return packSizes[player.packRank??0]}
-const craft=[...tiers.slice(1).map((t,i)=>({id:'lamp'+(i+1),lampTier:i+1,title:t.name+' lantern',cost:{scrap:4+2*i,[t.metal]:3+2*i},req:'bench',desc:lampInfo(i+1),color:t.color})),...tiers.slice(1).map((t,j)=>({id:'flask'+(j+1),flaskTier:j+1,title:t.name+' canteen',req:'bench',color:t.color,cost:{fiber:3+j*2,scrap:4+j*2,[t.metal]:3+j*2},desc:'Holds '+(j+4)+' drinks · +'+sipGain(j+1)+'% hydration per drink'})),...tiers.map((t,i)=>({id:'pack'+(i+1),packRank:i+1,title:(i?t.name:'Canvas')+' backpack',color:t.color,cost:{fiber:8+i*4,scrap:4+i*2,...(i?{[t.metal]:4+i*2}:{})},req:i?'bench':null,desc:'Carry '+packSizes[i+1]+' units (+'+(packSizes[i+1]-packSizes[i])+')'})),{id:'makeFuel',title:'Craft fuel',cost:{scrap:2},desc:'Makes 12 fictional fuel units for flame weapons and turrets',req:'fuelbench'},{id:'bread',title:'Bake bread',cost:{grain:3,wood:1},desc:'Makes 1 bread from farm-grown grain · restores 55 hunger when eaten',req:'cookbench'},...kits.slice(1).map((kit,i)=>({id:'kit'+(i+1),title:kit.name+' toolkit',rank:i+1,cost:i===0?{wood:4,stone:3}:{[metals[i-1]]:6+i*2,wood:4+i*2,stone:3+i*2,scrap:2+i*2},desc:kit.yield+' base wood/stone · '+kit.delay.toFixed(3).replace(/0+$/,'')+'s per harvest'+(i<4?' · unlocks '+tiers[i+1].name+' nodes':' · maximum tier'),color:i?tiers[i].color:'#9aa19a',req:i?'bench':null})),...weaponKeys.flatMap((key,j)=>weapons.slice(1).map((w,i)=>{let a=weaponPower(key,i+1);return {id:'weapon_'+key+'_'+(i+1),title:a.name,weaponFamily:key,weaponRank:i+1,color:w.color,cost:i===0?(a.ranged?{wood:3,stone:3,scrap:8+j*2}:{wood:3,stone:5,scrap:2+j}):{[metals[i-1]]:5+i*2+(a.ranged?2:0),wood:3+i,scrap:3+i+(a.ranged?3:0)},desc:a.damage+(a.burning?' burn DPS for 3s · ':' base damage · ')+a.delay.toFixed(2)+'s · '+a.range+' tiles · '+a.hits+' target(s)',req:'weaponbench'}})),...gearSlots.flatMap(k=>armors.slice(1).flatMap((a,i)=>{let rank=i+1,scale=gearScale[k],cost=i===0?{stone:Math.ceil(8*scale),fiber:Math.ceil(4*scale),scrap:Math.ceil(2*scale)}:{[metals[i-1]]:Math.ceil((8+i*2)*scale),fiber:Math.ceil((4+i)*scale),scrap:Math.ceil((3+i)*scale)},repair=i===0?{stone:Math.ceil(3*scale),fiber:Math.ceil(2*scale)}:{[metals[i-1]]:Math.ceil((3+i)*scale),fiber:Math.ceil(2*scale)};return [{id:'armor_'+k+'_'+rank,title:a.name+' '+gearNames[k].toLowerCase(),armorSlot:k,armorRank:rank,color:a.color,cost,desc:gearMax(k,rank)+' armor HP · auto-equipped',req:'armorbench'},{id:'repair_'+k+'_'+rank,title:'Repair '+a.name.toLowerCase()+' '+gearNames[k].toLowerCase(),armorSlot:k,repairRank:rank,color:a.color,cost:repair,desc:'Restore this piece to full durability',req:'armorbench'}]})),{id:'bandage',title:'Bandage',cost:{fiber:3},desc:'Restore 30 health'},{id:'pie',title:'Bake berry pie',cost:{food:3,bread:1},desc:'Makes 1 pie · +65 hunger · +25 max HP and +2 HP/s for 120s',req:'cookbench'}];
+const craft=[...tiers.slice(1).map((t,i)=>({id:'lamp'+(i+1),lampTier:i+1,title:t.name+' lantern',cost:{scrap:4+2*i,[t.metal]:3+2*i},req:'bench',desc:lampInfo(i+1),color:t.color})),...tiers.slice(1).map((t,j)=>({id:'flask'+(j+1),flaskTier:j+1,title:t.name+' canteen',req:'bench',color:t.color,cost:{fiber:3+j*2,scrap:4+j*2,[t.metal]:3+j*2},desc:'Holds '+(j+4)+' drinks · +'+sipGain(j+1)+'% hydration per drink'})),...tiers.map((t,i)=>({id:'pack'+(i+1),packRank:i+1,title:(i?t.name:'Canvas')+' backpack',color:t.color,cost:{fiber:8+i*4,scrap:4+i*2,...(i?{[t.metal]:4+i*2}:{})},req:i?'bench':null,desc:'Carry '+packSizes[i+1]+' units (+'+(packSizes[i+1]-packSizes[i])+')'})),{id:'makeFuel',title:'Craft fuel',cost:{scrap:2},desc:'Makes 12 fuel units for flame turrets and towers',req:'fuelbench'},{id:'bread',title:'Bake bread',cost:{grain:3,wood:1},desc:'Makes 1 bread from farm-grown grain · restores 55 hunger when eaten',req:'cookbench'},...kits.slice(1).map((kit,i)=>({id:'kit'+(i+1),title:kit.name+' toolkit',rank:i+1,cost:i===0?{wood:4,stone:3}:{[metals[i-1]]:6+i*2,wood:4+i*2,stone:3+i*2,scrap:2+i*2},desc:kit.yield+' base wood/stone · '+kit.delay.toFixed(3).replace(/0+$/,'')+'s per harvest'+(i<4?' · unlocks '+tiers[i+1].name+' nodes':' · maximum tier'),color:i?tiers[i].color:'#9aa19a',req:i?'bench':null})),...weaponKeys.flatMap((key,j)=>weapons.slice(1).map((w,i)=>{let a=weaponPower(key,i+1);return {id:'weapon_'+key+'_'+(i+1),title:a.name,weaponFamily:key,weaponRank:i+1,color:w.color,cost:i===0?(a.ranged?{wood:3,stone:3,scrap:8+j*2}:{wood:3,stone:5,scrap:2+j}):{[metals[i-1]]:5+i*2+(a.ranged?2:0),wood:3+i,scrap:3+i+(a.ranged?3:0)},desc:a.damage+(a.burning?' burn DPS for 3s · ':' base damage · ')+a.delay.toFixed(2)+'s · '+a.range+' tiles · '+a.hits+' target(s)',req:'weaponbench'}})),...gearSlots.flatMap(k=>armors.slice(1).flatMap((a,i)=>{let rank=i+1,scale=gearScale[k],cost=i===0?{stone:Math.ceil(8*scale),fiber:Math.ceil(4*scale),scrap:Math.ceil(2*scale)}:{[metals[i-1]]:Math.ceil((8+i*2)*scale),fiber:Math.ceil((4+i)*scale),scrap:Math.ceil((3+i)*scale)},repair=i===0?{stone:Math.ceil(3*scale),fiber:Math.ceil(2*scale)}:{[metals[i-1]]:Math.ceil((3+i)*scale),fiber:Math.ceil(2*scale)};return [{id:'armor_'+k+'_'+rank,title:a.name+' '+gearNames[k].toLowerCase(),armorSlot:k,armorRank:rank,color:a.color,cost,desc:gearMax(k,rank)+' armor HP · auto-equipped',req:'armorbench'},{id:'repair_'+k+'_'+rank,title:'Repair '+a.name.toLowerCase()+' '+gearNames[k].toLowerCase(),armorSlot:k,repairRank:rank,color:a.color,cost:repair,desc:'Restore this piece to full durability',req:'armorbench'}]})),{id:'bandage',title:'Bandage',cost:{fiber:3},desc:'Restore 30 health'},{id:'pie',title:'Bake berry pie',cost:{food:3,bread:1},desc:'Makes 1 pie · +65 hunger · +25 max HP and +2 HP/s for 120s',req:'cookbench'}];
 const baseDef=[{id:'wall',title:'Wood wall',cost:{wood:3},hp:85,desc:'Blocks zombies'},{id:'gate',title:'Wood gate',cost:{wood:5},hp:65,desc:'Survivor can pass'},{id:'trap',title:'Barricade',cost:{wood:4,stone:3},hp:120,desc:'Reinforced barrier',req:'bench'}];
 const turretStats=[{damage:14,range:4,delay:1.2,hp:90},{damage:22,range:5,delay:1,hp:145},{damage:32,range:6,delay:.85,hp:220},{damage:45,range:7,delay:.7,hp:320},{damage:60,range:8,delay:.55,hp:450}];
 function turretPower(t,r){let a=turretStats[t];return {damage:Math.round(a.damage*(1+.10*r)),range:a.range+.3*r,delay:a.delay/(1+.1*r)}}
@@ -638,31 +774,62 @@ function nextPlan(b){
  if(!base)return null;
  return {tier:i,hp:Math.round(base*t.mult),req:b.type==='bench'?null:'bench',cost:{wood:factor*(6+3*i),stone:factor*(4+2*i),scrap:factor*(2+i),[t.metal]:factor*(3+i*2)}}
 }
-function applyTier(b,r,hp){sound.ui('upgrade');invalidate();if(r.advanced){beginSite(b,r,false);return}
- b.invested=b.invested||{};
- for(const [k,n] of Object.entries(r.cost))b.invested[k]=(b.invested[k]||0)+n;
- b.tier=r.tier;b.hp=b.max=hp;b.productionClock=0
+const upgradeTimes={"town":[30,60,90,120],
+ "fire":[5,10,15,20],
+ "bed":[5,10,15,20],
+ "roast":[5,10,15,20],
+ "pump":[5,10,15,20],
+ "warehouse":[10,20,30,45],
+ "bench":[10,20,30,45],
+ "weaponbench":[10,20,30,45],
+ "armorbench":[10,20,30,45],
+ "cookbench":[10,20,30,45],
+ "fuelbench":[10,20,30,45],
+ "farm":[15,30,45,60],
+ "drill":[15,30,45,60],
+ "sawmill":[15,30,45,60],
+ "loom":[15,30,45,60],
+ "wall":[3,5,8,10],
+ "gate":[5,10,15,20],
+ "trap":[3,5,8,10],
+ "wire":[3,5,8,10],
+ "sandbag":[3,5,8,10],
+ "turret":[15,30,45,60],
+ "rapid":[15,30,45,60],
+ "flameturret":[15,30,45,60],
+ "watchtower":[10,20,30,45],
+ "ballistic":[20,40,60,90],
+ "blast":[20,40,60,90],
+ "arc":[20,40,60,90],
+ "flametower":[20,40,60,90],
+ "generator":[60,90,120,150],
+ "radar":[120,180,240,300],
+ "repair":[180,270,360,450],
+ "shield":[300,450,600,750]}; 
+function applyTier(b,r,hp){
+ if(b.site||b.tier+1!==r.tier)return;
+ sound.ui('upgrade');beginSite(b,r,false,hp)
 }
 function inspectBuilding(b,notice=''){
  const box=$('buildingInfo'),r=nextPlan(b),base=builds.find(a=>(a.type||a.id)===b.type&&!a.tier);
  const title=b.type==='town'?'Town Center':(base?.title||b.type).replace(/^(Basic|Stone) /,'');
  const storageBuilding=['town','warehouse'].includes(b.type);
  const inRange=footprint(b).some(q=>dist(q,p)<=BUILD_RANGE);
- const hp=r?.advanced?r.hp:r?Math.round(r.hp*(1+p.skills.build*.25)):0;
+ const hp=b.site?.targetHP??(r?.advanced?r.hp:r?Math.round(r.hp*(1+p.skills.build*.25)):0);
  const allowed=r&&!b.site&&inRange&&unlock(r)&&can(r.cost);
- const stats=i=>b.type==='town'?'Storage '+townCaps[i]+' each · '+lightRadius('town',i)+' tiles · +'+((i+1)/2)+'/s health, food and water':b.type==='pump'?'Refill range · '+pumpReach(i).toFixed(2)+' tiles':towerKeys.includes(b.type)?towerText(b.type,i)+(b.type==='flametower'?' · Fuel in base '+inv.fuel:''):storageBuilding?'Storage contribution · '+storage({type:b.type,tier:i}).toLocaleString('en-US')+' per resource':productionTypes.includes(b.type)?productionText(b.type,i):builds.find(a=>a.type===b.type&&a.tier===i)?.desc||'';
+ const stats=i=>tech[b.type]?techStats(b.type,i).replace(/ · [0-9]+s build$/,''):b.type==='town'?'Storage '+townCaps[i]+' each · '+lightRadius('town',i)+' tiles · +'+((i+1)/2)+'/s health, food and water':b.type==='pump'?'Refill range · '+pumpReach(i).toFixed(2)+' tiles':towerKeys.includes(b.type)?towerText(b.type,i)+(b.type==='flametower'?' · Fuel in base '+inv.fuel:''):storageBuilding?'Storage contribution · '+storage({type:b.type,tier:i}).toLocaleString('en-US')+' per resource':productionTypes.includes(b.type)?productionText(b.type,i):builds.find(a=>a.type===b.type&&a.tier===i)?.desc||'';
  if(!box.open){keys.clear();touch.clear();target=null;sound.ui('open');box.showModal()}
  box.innerHTML='<header><div>STRUCTURE &nbsp; / &nbsp; WORLD PAUSED</div><button id="dismiss">Close · Esc</button></header><h2>'+title+'</h2><b>'+tiers[b.tier].name+' · '+Math.ceil(b.hp)+' / '+b.max+' HP</b><p>'+stats(b.tier)+'<br>'+stationReadout(b)+'</p>'+
  (b.type==='town'?'<p>Auto-defense · '+townDefense[b.tier].damage+' damage every '+townDefense[b.tier].delay+'s · '+townDefense[b.tier].range+' tiles from center.</p>':'')+
  (storageBuilding?'<p>Base capacity · '+capacity()+' per resource</p>':'')+
- (r?'<section><strong>Upgrade to '+tiers[r.tier].name+' · '+hp+' HP</strong><p>'+stats(r.tier)+(b.type==='town'?'<br>Auto-defense · '+townDefense[r.tier].damage+' damage per hit':'')+'</p>'+Object.entries(r.cost).map(([k,v])=>'<div class="bill '+(inv[k]<v?'short':'')+'">'+itemLabel(k)+'<span>'+inv[k]+' / '+v+'</span></div>').join('')+'<p>'+(!inRange?'Move within '+BUILD_RANGE+' tiles.':!unlock(r)?lockReason(r):!can(r.cost)?'Deposit the missing materials at the Town Center.':r.advanced?'Paid at start. Existing tier runs until completion.':'Paid from base storage. Restores full health.')+'</p><button id="upgradeNow" '+(allowed?'':'disabled')+'>Upgrade to '+tiers[r.tier].name+'</button></section>':'<p>Maximum tier reached.</p>')+
+ (r?'<section><strong>Upgrade to '+tiers[r.tier].name+' · '+hp+' HP · '+(b.site&&!b.site.initial?b.site.duration:upgradeSeconds(b.type,r.tier))+'s</strong><p>'+stats(r.tier)+(b.type==='town'?'<br>Auto-defense · '+townDefense[r.tier].damage+' damage per hit':'')+'</p>'+Object.entries(r.cost).map(([k,v])=>'<div class="bill '+(inv[k]<v?'short':'')+'">'+itemLabel(k)+'<span>'+inv[k]+' / '+v+'</span></div>').join('')+'<p>'+(b.site?(b.site.initial?'Finish construction first.':'Already paid. Close this panel to resume work.'):!inRange?'Move within '+BUILD_RANGE+' tiles.':!unlock(r)?lockReason(r):!can(r.cost)?'Deposit the missing materials at the Town Center.':r.advanced?'Paid at start. Existing tier runs until completion.':'Paid at start. Current tier stays active. Restores full health on completion.')+'</p><button id="upgradeNow" '+(allowed?'':'disabled')+'>Upgrade to '+tiers[r.tier].name+'</button></section>':'<p>Maximum tier reached.</p>')+
  (b.type==='town'?'<footer><button id="storeHere" '+(!nearTown()||!depositKeys().length?'disabled':'')+'>Deposit all</button><button id="fillHere" '+(!nearTown()?'disabled':'')+'>Drink & refill</button></footer>'+(nearTown()?'':'<p>Move closer to deposit or refill.</p>'):'')+(b.type==='pump'?'<footer><button id="pumpFill" '+(atPump(b)?'':'disabled')+'>Drink & refill</button><span>'+(atPump(b)?'Canteen '+p.sips+'/'+flaskMax():'Move closer to refill')+'</span></footer>':'')+'<div role="status" id="structureNote"></div>';
  $('structureNote').textContent=notice;
  $('dismiss').onclick=()=>box.close();
  if(b.type==='pump')$('pumpFill').onclick=()=>{if(atPump(b)){drink();inspectBuilding(b,$('notice').textContent)}};
  if(r)$('upgradeNow').onclick=()=>{
  if(b.site||!box.open||!buildings.includes(b)||b.tier+1!==r.tier||!inRange||!unlock(r)||!can(r.cost))return;
- motion.play('build',.52,centerOf(b));pay(r.cost);applyTier(b,r,hp);xp(6);refresh();inspectBuilding(b,(r.advanced?'Upgrading to ':'Upgraded to ')+tiers[b.tier].name+'.')
+ motion.play('build',.52,centerOf(b));pay(r.cost);applyTier(b,r,hp);xp(6);refresh();inspectBuilding(b,'Upgrading to '+tiers[b.tier].name+'.')
  };
  if(b.type==='town'){
  $('storeHere').onclick=()=>{unloadPack();inspectBuilding(b,$('notice').textContent)};
@@ -866,10 +1033,10 @@ function drawPack(note){
 function openPack(){if(!started||dead||paused||settingsOpen)return;if(planning())closePanel();keys.clear();touch.clear();target=buildMode=null;page='pack';selected=null;drawPack();sound.ui('open');$('cargo').showModal()}
 $('packButton').onclick=openPack;$('townStatus').onclick=()=>nearTown()?unloadPack():openPack();$('unload').onclick=unloadPack;$('shutPack').onclick=()=>$('cargo').close();
 $('cargo').onclose=()=>{sound.ui('close');keys.clear();touch.clear();c.focus()};
-function init(){sound.reset();dawnPaid=false;motion.reset();scenery.reset();toolUntil=0;groundCache.clear();cursor=null;aimTime=attackFx=0;lampStamp='';piles=[];seed=seedNumber(worldSeed);miniDirty=true;elapsed=spawnTime=nights=0;dead=paused=nightBefore=false;buildMode=target=null;tab='craft';collapsed=true;gainFx={wood:{amt:0,t:0},stone:{amt:0,t:0},scrap:{amt:0,t:0},food:{amt:0,t:0},fiber:{amt:0,t:0}};p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},x:SX,y:SY+2,hp:100,pieTime:0,food:100,xp:0,level:1,points:0,kills:0,face:1,cool:0,gcool:0,hit:0,skills:{gather:0,combat:0,speed:0,build:0,ballistics:0},tools:{},kit:0,weapon:0,loadout:emptyLoadout(),equipped:"unarmed",armorRank:0,armorHP:0,gear:emptyGear()};routeCache.clear();routeEpoch=-1;inv={components:0,cores:0,blueprints:0,wood:8,stone:4,scrap:0,food:4,fiber:0,bronze:0,silver:0,gold:0,platinum:0,grain:0,bread:0,fuel:0,pie:0};tiles=[];objects=[];buildings=[];zombies=[];particles=[];shots=[];keys.clear();touch.clear();generateWorld();foundTown();placeWrecks();resetChallenge();camera(1);syncPanel();refresh();message('Click buildings to upgrade. Drink or refill at the Town Center, pump or shore with '+keyName(binds.drink)+'.');}
+function init(){stopStream();sound.reset();infectedArt.reset();dawnPaid=false;motion.reset();scenery.reset();toolUntil=0;groundCache.clear();cursor=null;aimTime=attackFx=0;lampStamp='';piles=[];seed=seedNumber(worldSeed);miniDirty=true;elapsed=spawnTime=nights=0;dead=paused=nightBefore=false;buildMode=target=null;tab='craft';collapsed=true;gainFx={wood:{amt:0,t:0},stone:{amt:0,t:0},scrap:{amt:0,t:0},food:{amt:0,t:0},fiber:{amt:0,t:0}};p={lampOn:true,lampTier:0,manualSlots:0,hotbar:initialBar(),thirst:100,sips:3,flaskTier:0,packRank:0,pack:{},x:SX,y:SY+2,hp:100,pieTime:0,food:100,xp:0,level:1,points:0,kills:0,face:1,cool:0,gcool:0,hit:0,skills:{gather:0,combat:0,speed:0,build:0,ballistics:0},tools:{},kit:0,weapon:0,loadout:emptyLoadout(),equipped:"unarmed",armorRank:0,armorHP:0,gear:emptyGear()};routeCache.clear();routeEpoch=-1;inv={components:0,cores:0,blueprints:0,wood:8,stone:4,scrap:0,food:4,fiber:0,bronze:0,silver:0,gold:0,platinum:0,grain:0,bread:0,fuel:0,pie:0};tiles=[];objects=[];buildings=[];zombies=[];particles=[];shots=[];keys.clear();touch.clear();generateWorld();foundTown();placeWrecks();resetChallenge();camera(1);syncPanel();refresh();message('Click buildings to upgrade. Drink or refill at the Town Center, pump or shore with '+keyName(binds.drink)+'.');}
 function xp(n){p.xp+=n*(1+xpBonus());while(p.xp>=p.level*45){p.xp-=p.level*45;p.level++;p.points++;message('Level '+p.level+'! Spend a skill point.')}}function can(cost){return Object.entries(cost).every(([k,v])=>inv[k]>=v)}function pay(cost){for(let k in cost)inv[k]-=cost[k]}function near(id,r=3){return buildings.some(b=>b.type===id&&footprint(b).some(q=>dist(q,p)<r))}function unlock(r){if(r.advanced)return !techLock(r);return (!r.lampTier||r.lampTier===p.lampTier+1)&&(!r.flaskTier||r.flaskTier===p.flaskTier+1)&&(!r.packRank||r.packRank===p.packRank+1)&&(!r.ballistic||p.skills.ballistics>=r.ballistic)&&(!r.rank||p.kit>=r.rank-1)&&(!r.weaponRank||weaponRank(r.weaponFamily)>=r.weaponRank-1)&&(!r.armorRank||gearRank(r.armorSlot)>=r.armorRank-1)&&(!r.repairRank||gearRank(r.armorSlot)===r.repairRank)&&(!r.req||(r.req==='bench'?buildings.some(b=>b.type==='bench'):near(r.req)))}function lockReason(r){if(r.advanced)return techLock(r);if(r.ballistic&&p.skills.ballistics<r.ballistic)return 'Requires Ballistics rank '+r.ballistic;if(r.rank&&p.kit<r.rank-1)return 'Requires '+kits[r.rank-1].name+' toolkit';if(r.weaponRank&&weaponRank(r.weaponFamily)<r.weaponRank-1)return 'Requires '+weaponPower(r.weaponFamily,r.weaponRank-1).name;if(r.armorRank&&gearRank(r.armorSlot)<r.armorRank-1)return 'Requires '+armors[r.armorRank-1].name+' '+gearNames[r.armorSlot].toLowerCase();if(r.repairRank&&gearRank(r.armorSlot)!==r.repairRank)return 'Requires equipped '+armors[r.repairRank].name+' '+gearNames[r.armorSlot].toLowerCase();return r.req==='bench'?'Build a workbench first.':'Requires nearby '+names[r.req]}function costText(cost){return Object.entries(cost).map(([k,v])=>v+' '+itemLabel(k)).join(' · ')}function refresh(){if(gridDirty)rebuildGrid();challengeHUD();drawHotbar();const cap=capacity(),tc=town();
 if(tc){$('packButton').textContent='Inventory '+keyName(binds.pack)+' · '+loadSize()+'/'+packLimit();$('townStatus').innerHTML='Town Center<br>'+Math.max(0,Math.ceil(tc.hp))+' / '+tc.max+'<br>'+(nearTown()?keyName(binds.unload)+' Deposit':direction());$('townStatus').classList.toggle('danger',tc.hp<tc.max*.4)}const total=armorTotal(),max=armorMax();$('armorLabel').textContent='ARMOR · '+gearSlots.filter(k=>gearRank(k)>0).length+'/4 PIECES';$('armorValue').textContent=Math.ceil(total)+' / '+max;$('armorbar').style.width=(max?100*total/max:0)+'%';$('hp').textContent=Math.ceil(p.hp)+' / '+maxHealth();$('hpbar').style.width=100*p.hp/maxHealth()+'%';$('pieBuff').textContent=p.pieTime>0?'PIE · +25 MAX HP · +2 HP/s · '+Math.ceil(p.pieTime)+'s':'';$('pieBuff').hidden=!(p.pieTime>0);$('waterLabel').textContent=keyName(binds.drink)+' Water '+p.sips+'/'+flaskMax();$('hydration').textContent=Math.ceil(p.thirst);$('waterbar').style.width=p.thirst+'%';$('waterControl').title='Drink · +'+sipGain()+'% hydration. Refill at Town Center, pump or shore.';$('waterControl').classList.toggle('low',p.thirst<=20);$('food').textContent=Math.ceil(p.food);$('foodbar').style.width=p.food+'%';$('lvl').textContent='LEVEL '+p.level;$('sp').textContent=p.points+' SP';$('xpbar').style.width=100*p.xp/(p.level*45)+'%';$('kills').textContent=p.kills+' kills • '+mode.toUpperCase()+' • HORDE '+Math.round(zombieMultiplier()*100)+'% · '+activeWeapon().name+(xpBonus()?' · XP +'+Math.round(xpBonus()*100)+'%':'')+(shelterRegen()?' · Regen '+shelterRegen()+'/s':'')+(hungerRegen()?' · Hunger +'+hungerRegen()+'/s':'');$('clock').textContent='Day '+currentDay()+' · '+clockText()+(night()?' • NIGHT':'');let railHTML=['wood','stone','food','grain','bread','pie','fuel','scrap','fiber',...metals].map(k=>{let fx=gainFx[k]||{amt:0,t:0};return `<div class="resItem" style="border-top:2px solid ${colors[k]}"><div class="resGain ${fx.t>0&&fx.amt>0?'show':''}">${fx.t>0&&fx.amt>0?`+${fx.amt}`:''}</div><div class="resIcon">${resourceIcon(k)}</div><div class="resCount" style="font-size:${Math.max(cap,inv[k])>=10000?9:11}px;white-space:nowrap;color:${inv[k]>=cap?'#ffba71':'inherit'}">${inv[k]}/${cap}</div><div class="resName">${names[k]}</div></div>`}).join('');if(railHTML!==railSig){railSig=railHTML;$('resources').innerHTML=railHTML}drawPanel()}
-let railSig='',buildSig='',categorySig='',buildCategory='all',craftCategory='tools',skillCategory='gather';
+let railSig='',buildSig='',categorySig='',buildCategory='all',craftCategory='tools',skillCategory='speed';
 const buildCats=[
 {id:'all',label:'All (27)'},
 {id:'camp',label:'Camp',types:['fire','bed','roast','pump','warehouse']},
@@ -906,10 +1073,10 @@ function drawBuild(){
  $('buildFooter').innerHTML='<button id="takeDown">Demolish</button><span>Recover 50% of invested materials</span>';
  $('takeDown').onclick=()=>{choose('demolish');c.focus()}
 }
-const craftCats=[{id:'tools',label:'Tools',note:'Upgrade equipment here. Build a workbench to improve your lantern.'},{id:'combat',label:'Melee',note:'Craft and upgrade melee weapons near a weapons bench. Equip owned weapons anywhere.'},{id:'ranged',label:'Ranged',note:'Craft and upgrade ranged weapons near a weapons bench. Equip owned weapons anywhere.'},{id:'armor',label:'Armor',note:'Craft and repair armor within three tiles of an armor bench.'},{id:'fuel',label:'Fuel',note:'Craft repeatable fuel packs within three tiles of a fuel workbench. Both flame weapons share this supply.'},{id:'survival',label:'Survival',note:'Bake bread and berry pies within three tiles of a cooking bench. Berries are crafting ingredients only. Press F to eat.'}];
+const craftCats=[{id:'tools',label:'Tools',note:'Upgrade equipment here. Build a workbench to improve your lantern.'},{id:'weapons',label:'Weapons',note:'Craft and upgrade weapons near a weapons bench. Equip owned weapons anywhere.'},{id:'armor',label:'Armor',note:'Craft and repair armor within three tiles of an armor bench.'},{id:'fuel',label:'Fuel',note:'Craft repeatable fuel packs within three tiles of a fuel workbench. Flame turrets and towers share this supply.'},{id:'survival',label:'Survival',note:'Bake bread and berry pies within three tiles of a cooking bench. Berries are crafting ingredients only. Press F to eat.'}];
 const branchColors={gather:'#8ab573',combat:'#c77c68',speed:'#80a6d0',build:'#c6a45e',ballistics:'#79c6c0'};
 function renderCategories(cats,selected,progress=false){let html=cats.map(a=>`<button data-category="${a.id}" class="${a.id===selected?'active':''}" aria-pressed="${a.id===selected}">${a.label||a.title}${progress?`<span class="cat-progress">${p.skills[a.id]}/${a.nodes.length}</span>`:''}</button>`).join('');if(html!==categorySig){categorySig=html;$('buildCategories').innerHTML=html}}
-function setSideList(sig,html){if(sig!==buildSig){buildSig=sig;$('buildList').innerHTML=html;$('buildList').querySelectorAll('[data-recipe]').forEach(b=>b.onclick=()=>{choose(b.dataset.recipe);c.focus()})}}
+function setSideList(sig,html){if(sig!==buildSig){buildSig=sig;$('buildList').innerHTML=html;$('buildList').querySelectorAll('[data-recipe]').forEach(b=>b.onclick=()=>{if(b.dataset.recipe==='repairAll'&&!b.isConnected)return;choose(b.dataset.recipe);c.focus()})}}
 function craftIcon(r){if(r.lampTier)return lampIcon();if(r.flaskTier)return flaskIcon();
  if(r.packRank)return survivorArt.icon('pack',r.packRank);
  if(r.weaponFamily)return survivorArt.icon(r.weaponFamily,r.weaponRank);
@@ -924,17 +1091,258 @@ function recipeFor(r){
  const room=fits(out)&&(r.id!=='bandage'||p.hp+30*(count-1)<maxHealth());
  return {...r,count,out,room,cost:Object.fromEntries(Object.entries(r.cost).map(([k,v])=>[k,v*count])),title:(count>1?count+'× ':'')+r.title,desc:count===1?r.desc:r.id==='bandage'?'Restore up to '+30*count+' health':'Produces '+Object.values(out)[0]+' '+names[Object.keys(out)[0]]}
 }
-function drawCraft(){renderCategories(craftCats,craftCategory);let cat=craftCats.find(a=>a.id===craftCategory),arr=craft.filter(r=>r.lampTier?craftCategory==='tools'&&r.lampTier===p.lampTier+1:r.flaskTier?craftCategory==='tools'&&r.flaskTier===p.flaskTier+1:r.packRank?craftCategory==='tools'&&r.packRank===p.packRank+1:craftCategory==='tools'?r.rank:['combat','ranged'].includes(craftCategory)?r.weaponRank&&!!weaponFamilies[r.weaponFamily].ranged===(craftCategory==='ranged')&&r.weaponRank===weaponRank(r.weaponFamily)+1:craftCategory==='armor'?r.armorSlot&&(r.armorRank===gearRank(r.armorSlot)+1||r.repairRank===gearRank(r.armorSlot)):craftCategory==='fuel'?r.id==='makeFuel':r.id!=='makeFuel'&&!r.rank&&!r.weaponRank&&!r.armorRank&&!r.repairRank);let html=(craftCategory==='tools'?`<div class="side-summary"><strong>Backpack · ${packLimit()} units ${p.packRank===5?'(max)':''}</strong><strong>Equipped: ${kits[p.kit].name}</strong>Axe, pickaxe & salvage tool · ${kits[p.kit].yield} base yield · ${kits[p.kit].delay}s harvest</div>`:['combat','ranged'].includes(craftCategory)?`<div class="side-summary"><strong>Equipped: ${activeWeapon().name}</strong>${activeWeapon().damage+p.skills.combat*11} ${activeWeapon().burning?'burn DPS':'damage'} with skills · ${activeWeapon().delay.toFixed(2)}s · ${activeWeapon().range} tiles</div>`+['unarmed',...weaponKeys.filter(k=>!!weaponFamilies[k].ranged===(craftCategory==='ranged'))].filter(k=>k==='unarmed'||weaponRank(k)).map(k=>`<button class="build-card ${p.equipped===k?'active':''}" data-recipe="equip:${k}" ${p.equipped===k?'disabled':''}><span class="bname">${p.equipped===k?'Equipped: ':'Equip: '}${weaponPower(k,weaponRank(k)).name}</span></button>`).join(''):craftCategory==='armor'?`<div class="side-summary"><strong>Armor set · ${Math.ceil(armorTotal())} / ${armorMax()} HP</strong>${gearSlots.map(k=>`${gearNames[k]}: ${armors[gearRank(k)].name} ${Math.ceil(gearHP(k))}/${gearMax(k,gearRank(k))}`).join('<br>')}<br>Damage is absorbed before health</div>`:'')+arr.map(original=>{let r=recipeFor(original),owned=r.rank?p.kit>=r.rank:r.weaponRank?weaponRank(r.weaponFamily)>=r.weaponRank:r.armorRank?gearRank(r.armorSlot)>=r.armorRank:r.repairRank?gearHP(r.armorSlot)>=gearMax(r.armorSlot,gearRank(r.armorSlot)):!!p.tools[r.id],locked=!unlock(r),afford=can(r.cost)&&r.room;if(owned)return '';return `<button class="build-card ${owned?'learned':''}" style="--tier:${r.color||'#8c9d7d'}" data-recipe="${r.id}" ${owned||locked||!afford?'disabled':''}>${craftIcon(r)}<span><span class="bname">${r.title}</span><span class="bmeta">${costText(r.cost)}</span><span class="bstat">${r.desc}</span>${owned?`<span class="learned-label">${(r.rank&&p.kit>r.rank)||(r.weaponRank&&weaponRank(r.weaponFamily)>r.weaponRank)?'Upgraded':'Equipped'}</span>`:locked?`<span class="blocked">${lockReason(r)}</span>`:!r.room?'<span class="blocked">Insufficient room or already healed</span>':!afford?'<span class="blocked">Not enough materials</span>':''}</span></button>`}).join('');if(craftCategory==='tools'&&p.kit===kits.length-1)html+='<div class="side-summary">All toolkit upgrades complete.</div>';setSideList('craft'+craftCategory+html,html);$('buildNote').textContent=cat.note;if(arr.some(r=>['bread','pie','makeFuel','bandage'].includes(r.id))){let group=document.createElement('div'); group.style='display:flex;gap:3px;margin-top:5px';for(let n of [1,2,5,10,50]){let btn=document.createElement('button');btn.textContent=n+'×';btn.style='flex:1;padding:6px 0;background:'+(quantity===n?'#617944':'#324336');btn.onclick=()=>{quantity=n;drawCraft()};group.append(btn)}$('buildNote').append(group)}$('buildFooter').textContent='Choose an available recipe to craft immediately. Close the menu to resume.'}
-function skillIcon(i,col,owned){return `<svg class="bicon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="${owned?col:'#26382c'}" stroke="${col}" stroke-width="1.6"/><text x="16" y="21" text-anchor="middle" font-size="15" font-weight="bold" fill="${owned?'#142019':col}">${i}</text></svg>`}
-function drawSkills(){renderCategories(skills,skillCategory,true);let branch=skills.find(a=>a.id===skillCategory),rank=p.skills[branch.id],col=branchColors[branch.id];let html=`<div class="side-summary"><strong>Survivor · Level ${p.level}</strong>${p.points} skill point${p.points===1?'':'s'} available · ${rank}/${branch.nodes.length} ranks learned</div>`+branch.nodes.map((name,i)=>{let r=i+1,owned=rank>=r,ready=rank===i&&p.points>0,locked=rank<i;if(owned)return '';return `${i>rank?`<div class="skill-link ${rank>=i?'learned':''}"></div>`:''}<button class="build-card ${owned?'learned':ready?'available':''}" style="--tier:${col}" data-recipe="${branch.id}:${r}" ${ready?'':'disabled'}>${skillIcon(r,col,owned)}<span><span class="bname">${name}</span><span class="bstat">${branch.benefit(r)}</span><span class="${owned?'learned-label':ready?'ready-label':'blocked'}">${owned?'Learned':locked?'Requires previous rank':ready?'Unlock · 1 skill point':'Requires 1 skill point'}</span></span></button>`}).join('');if(rank===branch.nodes.length)html+='<div class="side-summary">Branch complete. All bonuses are active.</div>';setSideList('skills'+skillCategory+html,html);$('buildNote').textContent=branch.title+' · Unlock ranks sequentially.';$('buildFooter').textContent='Earn 1 skill point per level. Bonuses shown are cumulative.'}
+// Sum the existing per-slot recipes after their individual rounding. The
+// chest uses separate save fields, so always read and write through gear APIs.
+function armorRepairPlan(){
+ const pieces=[],cost={};
+ let blocked='';
+ for(const slot of gearSlots){
+  const rank=gearRank(slot);
+  if(!rank||gearHP(slot)>=gearMax(slot,rank))continue;
+  const r=recipeFor(craft.find(a=>a.armorSlot===slot&&a.repairRank===rank));
+  if(!r||!Object.values(r.cost).length||!Object.values(r.cost).every(n=>Number.isInteger(n)&&n>0)){
+   return {pieces:[],cost:{},blocked:'Repair unavailable',key:''}
+  }
+  pieces.push(r);
+  for(const [k,v] of Object.entries(r.cost))cost[k]=(cost[k]||0)+v;
+  if(!unlock(r))blocked=lockReason(r);
+  else if(!r.room||p.tools[r.id])blocked='Repair unavailable'
+ }
+ if(!pieces.length)blocked=armorMax()?'No repairs needed':'No armor equipped';
+ else if(!blocked&&!can(cost))blocked='Not enough materials';
+ return {pieces,cost,blocked,key:pieces.map(r=>r.id).join(',')}
+}
+function armorReadout(hp,max){
+ if(Number.isInteger(hp))return hp;
+ const shown=Number(hp.toFixed(1));
+ if(shown===max&&hp<max)return '&lt;'+max;
+ return shown||'&lt;0.1'
+}
+function repairAllCard(){
+ const {pieces,cost,blocked,key}=armorRepairPlan();
+ const count=pieces.length;
+ return `<button type="button" class="build-card repair-all" data-recipe="repairAll" data-pieces="${key}" ${blocked?'disabled':''}>
+  ${survivorArt.icon('chest',gearRank('chest')||1)}
+  <span><span class="bname">Repair All Armor</span>
+   ${count?`<span class="bmeta">Total · ${costText(cost).replace(/(\d+) /g,'$1&nbsp;')}</span><span class="bstat">${count} damaged ${count===1?'piece':'pieces'}</span>`:''}
+   ${blocked?`<span class="blocked">${blocked}</span>`:''}</span>
+ </button>`
+}
+function repairAllArmor(){
+ if(tab!=='craft'||craftCategory!=='armor')return;
+ const button=$('buildList').querySelector('[data-recipe="repairAll"]');
+ const plan=armorRepairPlan();
+ // A change of equipped pieces invalidates the quote. Never charge a
+ // different set, even when a second input arrives after an individual repair.
+ if(!button||button.disabled||plan.blocked||button.dataset.pieces!==plan.key){drawCraft();return}
+ button.disabled=true;
+ pay(plan.cost);
+ for(const r of plan.pieces){
+  setGear(r.armorSlot,r.repairRank,gearMax(r.armorSlot,r.repairRank));
+  xp(12*r.count)
+ }
+ sound.ui('craft');
+ message('Repaired '+plan.pieces.length+' armor '+(plan.pieces.length===1?'piece.':'pieces.'));
+ refresh()
+}
+function drawCraft(){renderCategories(craftCats,craftCategory);let cat=craftCats.find(a=>a.id===craftCategory),arr=craft.filter(r=>r.lampTier?craftCategory==='tools'&&r.lampTier===p.lampTier+1:r.flaskTier?craftCategory==='tools'&&r.flaskTier===p.flaskTier+1:r.packRank?craftCategory==='tools'&&r.packRank===p.packRank+1:craftCategory==='tools'?r.rank:craftCategory==='weapons'?r.weaponRank&&r.weaponRank===weaponRank(r.weaponFamily)+1:craftCategory==='armor'?r.armorSlot&&(r.armorRank===gearRank(r.armorSlot)+1||r.repairRank===gearRank(r.armorSlot)):craftCategory==='fuel'?r.id==='makeFuel':r.id!=='makeFuel'&&!r.rank&&!r.weaponRank&&!r.armorRank&&!r.repairRank);let html=(craftCategory==='tools'?`<div class="side-summary"><strong>Backpack · ${packLimit()} units ${p.packRank===5?'(max)':''}</strong><strong>Equipped: ${kits[p.kit].name}</strong>Axe, pickaxe & salvage tool · ${kits[p.kit].yield} base yield · ${kits[p.kit].delay}s harvest</div>`:craftCategory==='weapons'?`<div class="side-summary"><strong>Equipped: ${activeWeapon().name}</strong>${activeWeapon().damage+p.skills.combat*11} ${activeWeapon().burning?'burn DPS':'damage'} with skills · ${activeWeapon().delay.toFixed(2)}s · ${activeWeapon().range} tiles</div>`+'<div class="weapon-choices">'+['unarmed',...weaponKeys].filter(k=>k==='unarmed'||weaponRank(k)).map(k=>`<button class="build-card weapon-equip ${p.equipped===k?'active':''}" data-recipe="equip:${k}" ${p.equipped===k?'disabled':''}><span class="bname">${p.equipped===k?'Equipped: ':'Equip: '}${weaponPower(k,weaponRank(k)).name}</span></button>`).join('')+'</div>':craftCategory==='armor'?`<div class="side-summary"><strong>Armor set · ${armorReadout(armorTotal(),armorMax())} / ${armorMax()} HP</strong>${gearSlots.map(k=>`${gearNames[k]}: ${armors[gearRank(k)].name} ${armorReadout(gearHP(k),gearMax(k,gearRank(k)))}/${gearMax(k,gearRank(k))}`).join('<br>')}<br>Damage is absorbed before health</div>`+repairAllCard():'')+arr.map(original=>{let r=recipeFor(original),owned=r.rank?p.kit>=r.rank:r.weaponRank?weaponRank(r.weaponFamily)>=r.weaponRank:r.armorRank?gearRank(r.armorSlot)>=r.armorRank:r.repairRank?gearHP(r.armorSlot)>=gearMax(r.armorSlot,gearRank(r.armorSlot)):!!p.tools[r.id],locked=!unlock(r),afford=can(r.cost)&&r.room;if(owned)return '';return `<button class="build-card ${owned?'learned':''}" style="--tier:${r.color||'#8c9d7d'}" data-recipe="${r.id}" ${owned||locked||!afford?'disabled':''}>${craftIcon(r)}<span><span class="bname">${r.title}</span><span class="bmeta">${costText(r.cost)}</span><span class="bstat">${r.desc}</span>${owned?`<span class="learned-label">${(r.rank&&p.kit>r.rank)||(r.weaponRank&&weaponRank(r.weaponFamily)>r.weaponRank)?'Upgraded':'Equipped'}</span>`:locked?`<span class="blocked">${lockReason(r)}</span>`:!r.room?'<span class="blocked">Insufficient room or already healed</span>':!afford?'<span class="blocked">Not enough materials</span>':''}</span></button>`}).join('');if(craftCategory==='tools'&&p.kit===kits.length-1)html+='<div class="side-summary">All toolkit upgrades complete.</div>';setSideList('craft'+craftCategory+html,html);$('buildNote').textContent=cat.note;if(arr.some(r=>['bread','pie','makeFuel','bandage'].includes(r.id))){let group=document.createElement('div'); group.style='display:flex;gap:3px;margin-top:5px';for(let n of [1,2,5,10,50]){let btn=document.createElement('button');btn.textContent=n+'×';btn.style='flex:1;padding:6px 0;background:'+(quantity===n?'#617944':'#324336');btn.onclick=()=>{quantity=n;drawCraft()};group.append(btn)}$('buildNote').append(group)}$('buildFooter').textContent='Choose an available recipe to craft immediately. Close the menu to resume.'}
+// Clockwork Core. All progression stays in skills, p.skills and choose().
+const clockCore=(()=>{
+ const root=document.createElement('div');
+ root.id='cc';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Skill tree');
+ $('game').append(root);
+ const branches=['speed','combat','ballistics','build','gather'].map(id=>skills.find(b=>b.id===id));
+ const angles=[0,63,140,220,297],detail={
+  speed:'Move faster and slow the drain on hunger and thirst.',
+  combat:'Increase damage from your equipped weapon.',
+  ballistics:'Improve turret damage, firing speed and reach. The first five ranks unlock new tiers.',
+  build:'Give newly built and upgraded structures more health.',
+  gather:'Collect more resources with each successful harvest.'
+ };
+ const get=k=>root.querySelector('#cc-'+k),many=s=>root.querySelectorAll(s);
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const vec=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
+ const brass='url(#cc-brass)',rim='url(#cc-rim)',steel='url(#cc-steel)';
+ const ring=(r,w,c,f='none')=>`<circle r="${r}" stroke="${c}" stroke-width="${w}" fill="${f}"/>`;
+ const bolts=(n,r,d=3)=>repeat(n,i=>`<g transform="rotate(${360*i/n}) translate(0 -${r})"><circle r="${d+1}" fill="#2d170a"/><circle r="${d}" fill="${brass}"/><path d="M-${d*.68} 0H${d*.68}" stroke="#412108" transform="rotate(42)"/></g>`);
+ function gradient(id,colors,radial=false){
+  const tag=radial?'radialGradient':'linearGradient';
+  return `<${tag} id="cc-${id}" ${radial?'':'x1="0" x2=".28" y1="0" y2="1"'}>${colors.split(' ').map((col,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${col}"/>`).join('')}</${tag}>`
+ }
+ function gear(teeth,step,reverse=false,phase=0){
+  const r=teeth*step,h=step*1.8,pts=[];
+  for(let t=0;t<teeth;t++)for(const [u,d] of [[-.5,-1],[-.28,-1],[-.18,1],[.18,1],[.28,-1]]){
+   pts.push(vec((t+u)*360/teeth,r+h*d).map(q=>q.toFixed(2)).join(','))
+  }
+  const path='M'+pts.join('L')+'Z M0 '+(-r*.77)+'a'+r*.77+' '+r*.77+' 0 1 0 .01 0Z';
+  return `<g transform="rotate(${phase})"><g class="cc-gear" style="animation-duration:${teeth*1.7}s;animation-direction:${reverse?'reverse':'normal'}">
+    <path d="${path}" transform="translate(1 4)" fill="#211004" fill-rule="evenodd" stroke="#090704" stroke-width="4"/>
+    ${repeat(8,i=>`<path d="M-${r*.065} 0L-${r*.042} -${r*.84}H${r*.042}L${r*.065} 0Z" transform="rotate(${45*i})" fill="${brass}" stroke="#3c1f0e" stroke-width="1.4"/>`)}
+    <path d="${path}" fill="${brass}" fill-rule="evenodd" stroke="#f3ba62" stroke-width="1"/>
+    ${ring(r*.81,2,'#5b3316')+ring(r*.84,1,'#ecc583')+bolts(8,r*.89,2.4)+ring(r*.27,3,'#402309',brass)+ring(r*.175,2,'#e7ab4b',steel)+ring(r*.086,1,'#2f1706',brass)}
+   </g></g>`
+ }
+ const art={
+  speed:'<path d="M32 55C27 50 6 36 6 21C6 6 24 5 32 18C40 5 58 6 58 21C58 36 37 50 32 55Z" fill="#491c5b"/><path d="M5 31H20L25 22L31 43L38 24L42 31H59" stroke="#fff4f7"/>',
+  combat:'<g id="cc-blade"><path d="M12 55L22 45M13 40L26 52M20 40L47 10L57 6L54 17L25 45Z" fill="#b96edd"/><path d="M23 42L53 11" stroke="#fff1ff" stroke-width="1.6"/><circle cx="10" cy="56" r="3"/></g><use href="#cc-blade" transform="translate(64) scale(-1 1)"/>',
+  ballistics:'<circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="11" stroke-width="1.7"/><path d="M32 2V23M32 41V62M2 32H23M41 32H62"/><circle cx="32" cy="32" r="3" fill="white"/>',
+  build:'<g fill="#8e44ac">'+repeat(8,i=>`<path transform="rotate(${45*i} 32 32)" d="M27 14V4H37V14Z"/>`)+'</g><circle cx="32" cy="32" r="20" fill="#9b55c0"/><circle cx="32" cy="32" r="11" fill="#170b21"/><path d="M16 32A16 16 0 0 1 48 32" stroke="#fff8e7" stroke-width="1.6"/>',
+  gather:'<g fill="#438b22" stroke="#bfff7a"><path d="M28 29Q8 28 9 6Q30 10 28 29M35 36Q33 13 56 12Q56 34 35 36M28 48Q6 49 4 29Q23 28 28 48Z"/><path d="M32 60Q34 30 15 15M32 49Q32 37 49 20M32 53L11 35" fill="none" stroke-width="2"/></g>'
+ };
+ const icon=id=>`<svg class="cc-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#cc-art-${id}"/></svg>`;
+ function wheel(){
+  let g=`<svg class="cc-machine" viewBox="0 0 920 920" aria-hidden="true"><defs>
+   ${gradient('brass','fff1a5 ca8839 75441f e7ad60 915427 593117 c7954c ffe490')+gradient('rim','542707 ffe58a 965621 44230b ffd474 68391a')+gradient('steel','434345 141517 262422 080707')+gradient('green','ddff8d 89fa16 24a300 103908 030604',true)+gradient('violet','ffe5ff f177ff 9935ea 461369 11061b',true)}
+   <pattern id="cc-teeth" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7" stroke="#a89678" opacity=".13"/></pattern>
+   ${branches.map(b=>`<g id="cc-art-${b.id}" stroke="#edb2ff" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round">${art[b.id]}</g>`).join('')}
+   <g id="cc-tool"><path d="M-4 47V-33H4V47Q0 52 -4 47M-18 -30V-44L12 -44L22 -34L11 -30Z" fill="${brass}" stroke="#ffe1a1" stroke-width="1.6"/></g>
+   </defs><g transform="translate(460 460)">${ring(451,8,rim,steel)+ring(436,15,brass)+ring(424,3,'#fff1a3')+bolts(48,435,4)}
+   ${repeat(48,i=>`<g transform="rotate(${7.5*i})"><path d="M-25 -417L-23 -387H23L25 -417Z" fill="url(#cc-${i%4===0?'violet':'green'})" opacity="${i%3===0?.62:.32}"/></g>`)}
+   ${ring(380,12,brass)+ring(370,3,rim)+ring(341,2,'#86603b')+ring(318,13,brass,steel)+ring(306,3,'#ffdb85','url(#cc-teeth)')+bolts(36,317)+ring(237,8,rim)+ring(154,10,brass)}
+   ${repeat(120,i=>`<path transform="rotate(${i*3})" d="M0 -331v${i%5?6:12}" stroke="#db9d50" stroke-width="2"/>`)}
+   ${repeat(5,i=>{
+    // Pitch radii 100, 75 and 50. Mating gears share the same tooth pitch.
+    return `<g transform="rotate(${36+72*i}) translate(0 -175)">${gear(30,2.5,true,6)}<g transform="translate(0 -125)">${gear(20,2.5,false)}</g></g>`
+   })}
+   ${gear(40,2.5)+ring(77,7,rim,'#0d160d')+ring(66,8,'#528616')+ring(61,3,'#f7d777',steel)}
+   <g class="cc-pulse">${ring(66,5,'#a9ff2d')}</g>
+   <g id="cc-tools"><use href="#cc-tool" transform="rotate(-45) translate(0 -7)"/><use href="#cc-tool" transform="rotate(45) translate(0 -7)"/></g>
+   ${repeat(2,j=>`<g transform="scale(${j?1:-1} 1)"><path d="M0 50Q39 46 49 14" stroke="#bdf45e" stroke-width="2" fill="none"/>${repeat(6,i=>`<path transform="rotate(${-10*i}) translate(6 48)" d="M0 0Q-6 -5 -5 -11Q1 -9 0 0Q6 1 9 6Q3 7 0 0" fill="#b1d842"/>`)}</g>`)}
+   ${angles.map(a=>`<g transform="rotate(${a})"><rect x="-14" y="-353" width="28" height="245" fill="${rim}" stroke="#f8c66e" rx="10"/><path d="M0 -350V-113" stroke="#271507" stroke-width="17"/>${repeat(10,k=>`<g transform="translate(0 -${288-19*k})">${ring(9.6,2,brass,'#150b04')}</g>`)}</g>`).join('')}
+   </g></svg>`;
+  for(const [i,b] of branches.entries()){
+   const pos=r=>{const [x,y]=vec(angles[i],r);return `left:${50+x/9.2}%;top:${50+y/9.2}%`};
+   g+=`<button class="cc-medal" data-branch="${b.id}" style="${pos(363)}" aria-label="${b.title}">${icon(b.id)}</button>`;
+   g+=repeat(10,k=>`<button class="cc-lamp" style="${pos(302-k*20.5)}" data-branch="${b.id}" data-lvl="${k+1}"><i></i></button>`)
+  }
+  return g
+ }
+ function layout(){
+  const pipes=repeat(2,j=>`<div class="cc-pipes cc-p${j}"><i></i><b></b><em></em></div>`);
+  return `<section class="cc-case">
+    ${pipes}<div class="cc-wheel">${wheel()}<div id="cc-cloud" aria-hidden="true"></div></div>
+    <div class="cc-logo"><div>DEADHOLD</div><small id="cc-level"></small></div>
+    <div class="cc-gauge" aria-hidden="true"></div><h1>Skill Tree</h1><button id="cc-close" aria-label="Close skill tree">×</button>
+    <section class="cc-panel cc-left"><h2>Skill Categories</h2>
+     <nav>${branches.map(b=>`<button data-branch="${b.id}">${icon(b.id)}<span>${b.title}</span><small></small></button>`).join('')}</nav>
+     <div class="cc-divider">◆</div><div class="cc-points">Available Skill Points<strong id="cc-count" aria-live="polite"></strong></div>
+    </section>
+    <section class="cc-panel cc-right">
+     <h2 id="cc-name"></h2><div id="cc-info"></div>
+     <div class="cc-comparison" id="cc-current"></div>
+     <div class="cc-comparison" id="cc-next"></div>
+     <div class="cc-price" id="cc-price"></div>
+     <button id="cc-up"></button>
+    </section>
+    <footer><span>World paused</span><span><i class="paid"></i>Learned</span><span><i class="ready"></i>Available</span><span><i class="locked"></i>Locked</span></footer>
+   </section>`
+ }
+ let signature='',peek=0;
+ const visible=()=>!root.hidden;
+ const label=(b,r)=>r?b.nodes[r-1]:'Untrained';
+ const status=(b,r)=>r<=p.skills[b.id]?'Learned':r===p.skills[b.id]+1&&p.points>0?'Available':'Locked';
+ function refresh(){
+  if(!visible())return;
+  const nextSig=[skillCategory,peek,p.points,p.level,...branches.map(b=>p.skills[b.id])].join('/');
+  if(signature===nextSig)return;
+  signature=nextSig;
+  const b=branches.find(t=>t.id===skillCategory),r=p.skills[b.id],max=r===b.nodes.length;
+  get('level').textContent='Survivor  •  Level '+p.level;
+  get('count').textContent=p.points;
+  for(const btn of many('[data-branch]')){
+   const id=btn.dataset.branch,branch=branches.find(t=>t.id===id),n=+btn.dataset.lvl,lv=p.skills[id];
+   if(n){
+    const state=status(branch,n);
+    btn.className='cc-lamp '+({Learned:'paid',Available:'ready',Locked:'locked'})[state]+(id===b.id&&peek===n?' cc-focus':'');
+    btn.title=branch.title+' '+n+' • '+label(branch,n)+' • '+state+'\n'+branch.benefit(n);
+    btn.setAttribute('aria-label',btn.title);btn.tabIndex=-1
+   }else{
+    btn.setAttribute('aria-pressed',id===b.id);
+    const sub=btn.querySelector('small');
+    if(sub)sub.textContent=lv===10?'MAX  10/10':'Lv. '+lv+' / 10';
+    btn.title=branch.title+' · '+lv+'/10'
+   }
+  }
+  get('name').innerHTML=icon(b.id)+'<span>'+b.title+'</span>';
+  const info=get('info');
+  info.textContent=detail[b.id];
+  if(peek)info.innerHTML=`<b>${peek} · ${label(b,peek)} — ${status(b,peek)}</b><br>${b.benefit(peek)}`;
+  function compare(head,lv){
+   const bonus=lv?b.benefit(lv):'No bonus yet';
+   return `<strong>${head} · ${lv} / 10</strong><div><b>${label(b,lv)}</b><br>${bonus}</div>`
+  }
+  get('current').innerHTML=compare('Current level',r);
+  get('next').innerHTML=max?'<strong>Mastered</strong><div>All ten ranks learned.</div>':compare('Next level',r+1);
+  const examining=peek&&peek!==r+1;
+  get('price').textContent=max?'Maximum level':examining?(peek<=r?'Already learned':'Requires '+label(b,peek-1)):p.points?'Upgrade cost · 1 skill point':'Requires 1 skill point';
+  const up=get('up');
+  up.textContent=max?'Mastered':examining?'View next rank':'Upgrade';
+  up.disabled=max||(!examining&&p.points<1);
+  up.dataset.target=b.id+':'+(r+1);
+  up.setAttribute('aria-label',up.textContent+(max||examining?'':' '+b.title+' to level '+(r+1)));
+ }
+ function show(on){
+  if(!on){if(!root.hidden)root.getAnimations({subtree:true}).forEach(a=>a.cancel());root.hidden=true;signature='';peek=0;if(get('cloud'))get('cloud').replaceChildren();return}
+  if(!root.firstElementChild)root.innerHTML=layout();
+  if(root.hidden){root.hidden=false;root.scrollTop=0}refresh()
+ }
+ function award(id,r){
+  peek=0;skillCategory=id;refresh();
+  // This event only follows a committed deduction. The UI bus stays live during pause.
+  sound.play('steam',.23,{bus:'ui',group:'skillHiss',gap:0,rate:2.15});
+  const cloud=get('cloud');
+  cloud.innerHTML=repeat(2,j=>repeat(7,i=>`<i style="--dx:${(j?1:-1)*(42+i*9)}%;--dy:${-98-i*17}%;left:${j?59:41}%;animation-delay:${i*31}ms"></i>`));
+  cloud.lastElementChild.onanimationend=()=>cloud.replaceChildren();
+  get('tools').animate([{transform:'rotate(0)'},{transform:'rotate(-13deg)',offset:.32},{transform:'rotate(15deg)',offset:.67},{transform:'rotate(0)'}],{duration:510,easing:'ease-in-out'});
+  root.querySelector(`[data-branch="${id}"][data-lvl="${r}"] i`).animate([{transform:'scale(1)'},{transform:'scale(1.65)'},{transform:'scale(1)'}],430);
+  get('count').animate([{opacity:.45},{opacity:1}],350)
+ }
+ function select(id,n=0){
+  skillCategory=id;peek=n;refresh();
+  if(root.clientWidth<981||root.clientHeight<536)get('up').scrollIntoView({block:'nearest'})
+ }
+ root.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn||btn.disabled||!visible())return;
+  if(btn.id==='cc-close'){closePanel();return}
+  if(btn.dataset.branch){select(btn.dataset.branch,+btn.dataset.lvl||0);return}
+  if(btn.id==='cc-up'){
+   if(peek&&peek!==p.skills[skillCategory]+1){select(skillCategory);return}
+   if(e.detail>1)return;
+   choose(btn.dataset.target)
+  }
+ });
+ function navigate(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.key==='Tab'&&!e.shiftKey&&e.code===binds.panel)return false;
+  if(e.key==='Tab'||e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();
+   const i=branches.findIndex(b=>b.id===skillCategory);
+   const dir=e.shiftKey||['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+   if(e.key==='Tab'){
+    const list=[...many('nav button,#cc-up:not(:disabled),#cc-close')],index=list.indexOf(document.activeElement);
+    list[(index+(index<0?1:dir)+list.length)%list.length].focus()
+   }else{
+    select(branches[(i+dir+branches.length)%branches.length].id);
+    root.querySelector('nav button[aria-pressed=true]').focus()
+   }
+   return true
+  }
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();if(!e.repeat&&root.contains(document.activeElement))document.activeElement.click();return true
+  }
+  return false
+ }
+ return {show,visible,refresh,award,navigate}
+})();
 $('buildCategories').onclick=e=>{let b=e.target.closest('[data-category]');if(!b||collapsed)return;let id=b.dataset.category;if(tab==='build'){buildCategory=id;buildMode=null;hover=null}else if(tab==='craft')craftCategory=id;else skillCategory=id;$('buildList').scrollTop=0;drawPanel();c.focus()};$('closeBuild').onclick=()=>closePanel();
 function planning(){return started&&!collapsed&&!dead}
 function frozen(){return $('buildingInfo').open||$('cargo').open||paused||planning()||settingsOpen}
-function syncPanel(){const open=!collapsed;$('rightDock').classList.toggle('plans',open&&tab==='build');$('buildSidebar').hidden=!open;$('hud').classList.toggle('building',open);document.querySelector('.bottom').classList.toggle('build-open',open);$('collapse').textContent=open?'×':'+';$('collapse').title=open?'Close menu and resume':'Open planning menu';document.querySelector('.bottom').classList.remove('planning');$('planningStatus').hidden=!planning()||paused||settingsOpen;$('planningStatus').textContent=(tab==='build'?'CONSTRUCTION':tab==='skills'?'SKILL TREE':'CRAFTING')+' • WORLD PAUSED';drawPanel()}
-function drawPanel(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',!collapsed&&b.dataset.tab===tab));if(collapsed)return;let title=tab==='build'?'Construction':tab==='skills'?'Skill tree':'Crafting';$('sidebarTitle').textContent=title;$('buildSidebar').setAttribute('aria-label',title+' menu');if(tab==='build'){renderCategories(buildCats,buildCategory);drawBuild()}else if(tab==='craft')drawCraft();else drawSkills()}
-function choose(id){if(!started||paused||settingsOpen||dead||collapsed)return;if(tab==='skills'){let [branch,r]=id.split(':');r=Number(r);if(p.points>0&&skills.some(s=>s.id===branch)&&r===p.skills[branch]+1&&r<=skills.find(s=>s.id===branch).nodes.length){p.points--;p.skills[branch]=r;message('Learned '+skills.find(s=>s.id===branch).nodes[r-1]+'.');refresh()}return}if(tab==='build'){turned=false;buildMode=buildMode===id?null:id;target=null;if(buildMode){collapsed=true;keys.clear();touch.clear();syncPanel();camera(1);c.focus();message((id==='demolish'?'Dismantle':builds.find(r=>r.id===id).title)+' | '+placementTip());return}if(id==='demolish'){message(buildMode?'Demolition active. Click your building within five tiles.':'Demolition canceled.');drawPanel();return}message(buildMode?((builds.find(r=>r.id===id)?.production||builds.find(r=>r.id===id)?.upgradeable)&&builds.find(r=>r.id===id)?.tier?'Click a matching previous-tier building to upgrade. World paused.':'Click nearby tiles to build '+names[id]+'. World paused.'):'Placement canceled.');drawPanel();return}if(id.startsWith("equip:")){let k=id.slice(6);if(k==="unarmed"||(Object.hasOwn(weaponFamilies,k)&&weaponRank(k))){p.equipped=k;p.weapon=weaponRank(k);sound.ui("handle");message("Equipped "+activeWeapon().name);refresh()}return}let r=recipeFor(craft.find(a=>a.id===id));if(!r||!r.room||!can(r.cost)||!unlock(r)||p.tools[id]||(r.rank&&p.kit>=r.rank)||(r.weaponRank&&weaponRank(r.weaponFamily)>=r.weaponRank)||(r.armorRank&&gearRank(r.armorSlot)>=r.armorRank)||(r.repairRank&&gearHP(r.armorSlot)>=gearMax(r.armorSlot,gearRank(r.armorSlot))))return;if(id==='bandage'&&p.hp>=maxHealth()){message('Already full.');return}pay(r.cost);if(Object.keys(r.out).length){for(let [k,v] of Object.entries(r.out))deposit(k,v)}else if(id==='bandage')p.hp=Math.min(maxHealth(),p.hp+30*r.count);else if(r.lampTier)p.lampTier=r.lampTier;else if(r.flaskTier)p.flaskTier=r.flaskTier;else if(r.packRank)p.packRank=r.packRank;else if(r.rank)p.kit=r.rank;else if(r.weaponRank){if(!weaponRank(r.weaponFamily))addQuick(r.weaponFamily);p.loadout[r.weaponFamily]=r.weaponRank;p.equipped=r.weaponFamily;p.weapon=r.weaponRank;}else if(r.armorRank){setGear(r.armorSlot,r.armorRank,gearMax(r.armorSlot,r.armorRank))}else if(r.repairRank)setGear(r.armorSlot,r.repairRank,gearMax(r.armorSlot,r.repairRank));else p.tools[id]=true;xp(12*r.count);sound.ui('craft');message('Crafted '+r.title+'.');refresh()}
+function syncPanel(){const open=!collapsed;$('rightDock').classList.toggle('plans',open&&tab==='build');$('buildSidebar').hidden=!open||tab==='skills';clockCore.show(open&&tab==='skills'&&planning()&&!paused&&!settingsOpen);$('hud').classList.toggle('building',open);document.querySelector('.bottom').classList.toggle('build-open',open);$('collapse').textContent=open?'×':'+';$('collapse').title=open?'Close menu and resume':'Open planning menu';document.querySelector('.bottom').classList.remove('planning');$('planningStatus').hidden=!planning()||paused||settingsOpen;$('planningStatus').textContent=(tab==='build'?'CONSTRUCTION':tab==='skills'?'SKILL TREE':'CRAFTING')+' • WORLD PAUSED';drawPanel()}
+function drawPanel(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',!collapsed&&b.dataset.tab===tab));if(collapsed)return;let title=tab==='build'?'Construction':tab==='skills'?'Skill tree':'Crafting';$('sidebarTitle').textContent=title;$('buildSidebar').setAttribute('aria-label',title+' menu');if(tab==='build'){renderCategories(buildCats,buildCategory);drawBuild()}else if(tab==='craft')drawCraft();else clockCore.refresh()}
+function choose(id){if(!started||paused||settingsOpen||dead||collapsed)return;if(tab==='skills'){if(!clockCore.visible())return;let [branch,r]=id.split(':');r=Number(r);if(p.points>0&&skills.some(s=>s.id===branch)&&r===p.skills[branch]+1&&r<=skills.find(s=>s.id===branch).nodes.length){p.points--;p.skills[branch]=r;refresh();clockCore.award(branch,r)}return}if(tab==='build'){turned=false;buildMode=buildMode===id?null:id;target=null;if(buildMode){collapsed=true;keys.clear();touch.clear();syncPanel();camera(1);c.focus();message((id==='demolish'?'Dismantle':builds.find(r=>r.id===id).title)+' | '+placementTip());return}if(id==='demolish'){message(buildMode?'Demolition active. Click your building within five tiles.':'Demolition canceled.');drawPanel();return}message(buildMode?((builds.find(r=>r.id===id)?.production||builds.find(r=>r.id===id)?.upgradeable)&&builds.find(r=>r.id===id)?.tier?'Click a matching previous-tier building to upgrade. World paused.':'Click nearby tiles to build '+names[id]+'. World paused.'):'Placement canceled.');drawPanel();return}if(id==="repairAll"){repairAllArmor();return}if(id.startsWith("equip:")){let k=id.slice(6);if(k==="unarmed"||(Object.hasOwn(weaponFamilies,k)&&weaponRank(k))){p.equipped=k;p.weapon=weaponRank(k);sound.ui("handle");message("Equipped "+activeWeapon().name);refresh()}return}let r=recipeFor(craft.find(a=>a.id===id));if(!r||!r.room||!can(r.cost)||!unlock(r)||p.tools[id]||(r.rank&&p.kit>=r.rank)||(r.weaponRank&&weaponRank(r.weaponFamily)>=r.weaponRank)||(r.armorRank&&gearRank(r.armorSlot)>=r.armorRank)||(r.repairRank&&gearHP(r.armorSlot)>=gearMax(r.armorSlot,gearRank(r.armorSlot))))return;if(id==='bandage'&&p.hp>=maxHealth()){message('Already full.');return}pay(r.cost);if(Object.keys(r.out).length){for(let [k,v] of Object.entries(r.out))deposit(k,v)}else if(id==='bandage')p.hp=Math.min(maxHealth(),p.hp+30*r.count);else if(r.lampTier)p.lampTier=r.lampTier;else if(r.flaskTier)p.flaskTier=r.flaskTier;else if(r.packRank)p.packRank=r.packRank;else if(r.rank)p.kit=r.rank;else if(r.weaponRank){if(!weaponRank(r.weaponFamily))addQuick(r.weaponFamily);p.loadout[r.weaponFamily]=r.weaponRank;p.equipped=r.weaponFamily;p.weapon=r.weaponRank;}else if(r.armorRank){setGear(r.armorSlot,r.armorRank,gearMax(r.armorSlot,r.armorRank))}else if(r.repairRank)setGear(r.armorSlot,r.repairRank,gearMax(r.armorSlot,r.repairRank));else p.tools[id]=true;xp(12*r.count);sound.ui('craft');message('Crafted '+r.title+'.');refresh()}
 function closePanel(){sound.ui('close');camera(1);collapsed=true;buildMode=null;target=null;hover=null;keys.clear();touch.clear();syncPanel();message('Planning closed.');c.focus()}
-function selectTab(t){if(!started||paused||settingsOpen||dead)return;if(!collapsed&&tab===t){closePanel();return}if(tab==='build'&&t!=='build')camera(1);sound.ui('open');tab=t;if(t==='craft')quantity=1;if(t==='build')buildCategory='all';$('buildList').scrollTop=0;buildMode=null;target=null;hover=null;collapsed=false;keys.clear();touch.clear();syncPanel();message(t==='build'?'Select a structure, then click empty ground.':t==='skills'?'Spend skill points to unlock a branch.':'Select a recipe to craft.');c.focus()}
+function selectTab(t){if(!started||paused||settingsOpen||dead)return;if(!collapsed&&tab===t){closePanel();return}if(tab==='build'&&t!=='build')camera(1);sound.ui('open');tab=t;if(t==='craft')quantity=1;if(t==='build')buildCategory='all';$('buildList').scrollTop=0;buildMode=null;target=null;hover=null;collapsed=false;keys.clear();touch.clear();syncPanel();message(t==='build'?'Select a structure, then click empty ground.':t==='skills'?'Select a skill to review its next rank.':'Select a recipe to craft.');c.focus()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));function togglePanel(){if(!started||paused||settingsOpen||dead)return;if(collapsed)selectTab(tab);else closePanel()}$('collapse').onclick=togglePanel;
 let turned=false;
 function shape(type){if(tech[type])return [...tech[type].shape];if(towerKeys.includes(type)&&type!=='rapid')return [2,2];
@@ -969,12 +1377,30 @@ c.addEventListener('wheel',e=>{
  e.preventDefault();turned=!turned;trackCursor(e);hover=worldPoint(cursor);message(placementTip())
 },{passive:false});
 function occupies(b,x,y,r=.7){return footprint(b).some(q=>Math.abs(q.x-x)<r&&Math.abs(q.y-y)<r)}
-function solid(x,y,z=false){if(x<.35||y<.35||x>W-.35||y>H-.35||blockedTerrain(x,y))return true;for(let yy=Math.floor(y)-1;yy<=Math.floor(y)+1;yy++)for(let xx=Math.floor(x)-1;xx<=Math.floor(x)+1;xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let o=resourceGrid.get(yy*W+xx);if(o&&(o.type==='tree'||o.type==='rock')&&Math.abs(o.x-x)<.45&&Math.abs(o.y-y)<.42)return true}return buildings.some(b=>occupies(b,x,y,.55)&&((b.turned!==undefined&&(b.type==='bench'||stations.includes(b.type)))||tech[b.type]||b.type==='town'||b.type==='pump'||b.type==='warehouse'||b.type==='watchtower'||b.type==='roast'||b.type==='wall'||b.type==='trap'||isTurret(b.type)||productionTypes.includes(b.type)||z&&b.type==='gate'))}function move(e,dx,dy,z=false){let oldX=e.x,oldY=e.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.19));for(let i=0;i<n;i++){if(!solid(e.x+dx/n,e.y,z))e.x+=dx/n;if(!solid(e.x,e.y+dy/n,z))e.y+=dy/n}return Math.abs(e.x-oldX)+Math.abs(e.y-oldY)>.0001}function upgradeTarget(r,x,y){return (r?.production||r?.upgradeable)&&r.tier>0&&dist(p,{x,y})<=BUILD_RANGE?buildings.find(b=>b.type===r.type&&b.tier===r.tier-1&&occupies(b,x,y)):null}
+function solid(x,y,z=false){if(x<.35||y<.35||x>W-.35||y>H-.35||blockedTerrain(x,y))return true;for(let yy=Math.floor(y)-1;yy<=Math.floor(y)+1;yy++)for(let xx=Math.floor(x)-1;xx<=Math.floor(x)+1;xx++){if(xx<0||xx>=W||yy<0||yy>=H)continue;let o=resourceGrid.get(yy*W+xx);if(o&&(o.type==='tree'||o.type==='rock')&&Math.abs(o.x-x)<.45&&Math.abs(o.y-y)<.42)return true}return buildings.some(b=>occupies(b,x,y,.55)&&((b.turned!==undefined&&(b.type==='bench'||stations.includes(b.type)))||tech[b.type]||b.type==='town'||b.type==='pump'||b.type==='warehouse'||b.type==='watchtower'||b.type==='roast'||b.type==='wall'||b.type==='trap'||isTurret(b.type)||productionTypes.includes(b.type)||z&&b.type==='gate'))}function move(e,dx,dy,z=false){let oldX=e.x,oldY=e.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.19));for(let i=0;i<n;i++){if(!solid(e.x+dx/n,e.y,z))e.x+=dx/n;if(!solid(e.x,e.y+dy/n,z))e.y+=dy/n}return Math.abs(e.x-oldX)+Math.abs(e.y-oldY)>.0001}function upgradeTarget(r,x,y){return (r?.production||r?.upgradeable)&&r.tier>0&&dist(p,{x,y})<=BUILD_RANGE?buildings.find(b=>!b.site&&b.type===r.type&&b.tier===r.tier-1&&occupies(b,x,y)):null}
 function demolitionTarget(x,y){return dist(p,{x,y})<=5?buildings.find(b=>b.type!=='town'&&occupies(b,x,y)):null}
 function demolish(x,y){let b=demolitionTarget(x,y);if(!b){message('Select one of your buildings within five tiles.');return}buildings.splice(buildings.indexOf(b),1);invalidate();let recovered=[];for(const [k,n] of Object.entries(b.invested||{})){let refund=Math.floor(n/2);refund=deposit(k,refund);if(refund){recovered.push(refund+' '+names[k])}}message('Structure removed'+(recovered.length?' · Recovered '+recovered.join(', '):'')+'.');refresh()}
-function validPlace(x,y){if(buildMode==='demolish')return !!demolitionTarget(x,y);let r=builds.find(a=>a.id===buildMode);if((r?.production||r?.upgradeable)&&r.tier>0)return !!upgradeTarget(r,x,y);return footprint(blueprint(r,x,y)).every(q=>q.x>=.5&&q.x<W&&q.y>=.5&&q.y<H&&!blockedTerrain(q.x,q.y)&&(lineReach||dist(p,q)<=BUILD_RANGE)&&dist(p,q)>=.85&&!resourceGrid.has(Math.floor(q.y)*W+Math.floor(q.x))&&!buildings.some(b=>occupies(b,q.x,q.y))&&!zombies.some(z=>dist(z,q)<.7))}function place(x,y){let r=builds.find(a=>a.id===buildMode);x=Math.floor(x)+.5;y=Math.floor(y)+.5;if(buildMode==='demolish'){demolish(x,y);return}if(!r||!can(r.cost)||!unlock(r))return;if(!validPlace(x,y)){message((r.production||r.upgradeable)&&r.tier?'Select a matching previous-tier building within 55 tiles.':'Choose an empty tile within 55 tiles of you.');return}motion.play('build',.52,{x,y});let old=upgradeTarget(r,x,y);pay(r.cost);let hp=r.advanced?r.hp:r.hp*(1+p.skills.build*.25);if(old){applyTier(old,r,hp)}else buildings.push({...blueprint(r,x,y),tier:r.tier||0,hp,max:hp,cool:0,angle:0,productionClock:0,invested:{...r.cost}});if(!old)sound.ui('build');if(r.advanced)beginSite(buildings.at(-1),r,true);invalidate();xp(6);message((r.advanced?'Started ':old?'Upgraded to ':'Built ')+r.title+'.');if(!can(r.cost)||((r.production||r.upgradeable)&&r.tier&&!buildings.some(b=>b.type===r.type&&b.tier===r.tier-1)))buildMode=null;refresh()}
+function validPlace(x,y){if(buildMode==='demolish')return !!demolitionTarget(x,y);let r=builds.find(a=>a.id===buildMode);if((r?.production||r?.upgradeable)&&r.tier>0)return !!upgradeTarget(r,x,y);return footprint(blueprint(r,x,y)).every(q=>q.x>=.5&&q.x<W&&q.y>=.5&&q.y<H&&!blockedTerrain(q.x,q.y)&&(lineReach||dist(p,q)<=BUILD_RANGE)&&dist(p,q)>=.85&&!resourceGrid.has(Math.floor(q.y)*W+Math.floor(q.x))&&!buildings.some(b=>occupies(b,q.x,q.y))&&!zombies.some(z=>dist(z,q)<.7))}function place(x,y){let r=builds.find(a=>a.id===buildMode);x=Math.floor(x)+.5;y=Math.floor(y)+.5;if(buildMode==='demolish'){demolish(x,y);return}if(!r||!can(r.cost)||!unlock(r))return;if(!validPlace(x,y)){message((r.production||r.upgradeable)&&r.tier?'Select a matching previous-tier building within 55 tiles.':'Choose an empty tile within 55 tiles of you.');return}motion.play('build',.52,{x,y});let old=upgradeTarget(r,x,y);pay(r.cost);let hp=r.advanced?r.hp:r.hp*(1+p.skills.build*.25);if(old){applyTier(old,r,hp)}else buildings.push({...blueprint(r,x,y),tier:r.tier||0,hp,max:hp,cool:0,angle:0,productionClock:0,invested:{...r.cost}});if(!old)sound.ui('build');if(r.advanced&&!old)beginSite(buildings.at(-1),r,true);invalidate();xp(6);message((r.advanced?'Started ':old?'Upgrading to ':'Built ')+r.title+'.');if(!can(r.cost)||((r.production||r.upgradeable)&&r.tier&&!buildings.some(b=>!b.site&&b.type===r.type&&b.tier===r.tier-1)))buildMode=null;refresh()}
+// Keep the old combined receipt even at a backpack or per-resource cap.
+// Splitting after the capacity check avoids stone-first bias in the last slots.
+// The remainder is measured in thirds, independently for each deposit metal.
+function splitOre(batch,tier){
+ const metal=metals[tier-1],limit=capacity();
+ const room=k=>Math.max(0,Math.floor(limit-inv[k]-(p.pack[k]||0)));
+ const stoneRoom=room('stone'),oreRoom=room(metal);
+ const total=Math.min(Math.max(0,packLimit()-loadSize()),
+  Math.min(batch.stone,stoneRoom)+Math.min(batch[metal],oreRoom));
+ const thirds=total*2+(p.oreThirds?.[tier-1]??0);
+ // A hard storage limit can force one component. Never bank the blocked
+ // material as credit, nor substitute beyond the old accepted total.
+ const ore=clamp(Math.floor(thirds/3),total-stoneRoom,oreRoom);
+ batch[metal]=ore;batch.stone=total-ore;
+ return total>0?thirds%3:null
+}
 function gather(){if(!started||frozen()||dead||p.gcool>0)return;if(nearby().length&&hasLootRoom()){p.gcool=.35;takeNearby();return}const wreck=nearbyWreck();if(wreck){if(loadSize()>=packLimit()&&!scrapRoom()){message('Backpack full.');return}salvage(wreck);return}let o=closestResource();p.gcool=.35;if(!o){message('Move closer to a resource.');return}let tier=o.tier||0;if(o.type!=='bush'&&p.kit<tier){message('Requires '+kits[tier].name+' toolkit to harvest '+nodeNames[o.type][tier]+'.');return}let k=o.type==='tree'?'wood':o.type==='rock'?'stone':o.type==='bush'?'food':'scrap',kit=kits[p.kit],n=(o.type==='bush'?2:kit.yield+(o.type==='scrap'?1:0)+tier)+p.skills.gather;p.gcool=o.type==='bush'?.35:kit.delay;let batch={[k]:n};if(o.type==='bush')batch.fiber=1;else if(tier&&o.type!=='tree')batch[metals[tier-1]]=1+Math.floor((p.kit-tier)/2);if(o.type==='rock'&&scrapRoom()>0&&loadSize()<packLimit()&&rand()<.04*(tier+1))batch.scrap=1;
-const receipt=harvestBatch(batch);if(!receipt){message(k==='scrap'?'Scrap storage full.':'No room for this harvest.');return}if(o.type==='bush')motion.play('bush',.35,o);if(o.type!=='bush')showTool(o.type==='tree'?'hatchet':o.type==='rock'?'pick':'salvage',o);o.hp--;if(!o.hp){objects.splice(objects.indexOf(o),1);if(o.type==='tree')groundCache.delete(Math.floor(o.y/chunkSide)*chunkSide*W+Math.floor(o.x/chunkSide)*chunkSide);resourceGrid.delete(Math.floor(o.y)*W+Math.floor(o.x));miniDirty=true;invalidate()}for(let i=0;i<6;i++)particles.push({x:o.x,y:o.y,vx:(rand()-.5)*3,vy:(rand()-.5)*3,life:.5,color:tier?tiers[tier].color:colors[k]});xp(5+tier);message(receipt);refresh()}
+const remainder=o.type==='rock'&&tier?splitOre(batch,tier):null;
+const receipt=harvestBatch(batch);if(!receipt){message(k==='scrap'?'Scrap storage full.':'No room for this harvest.');return}if(remainder!==null)(p.oreThirds??=[0,0,0,0])[tier-1]=remainder;
+if(o.type==='bush')motion.play('bush',.35,o);if(o.type!=='bush')showTool(o.type==='tree'?'hatchet':o.type==='rock'?'pick':'salvage',o);o.hp--;if(!o.hp){objects.splice(objects.indexOf(o),1);if(o.type==='tree')groundCache.delete(Math.floor(o.y/chunkSide)*chunkSide*W+Math.floor(o.x/chunkSide)*chunkSide);resourceGrid.delete(Math.floor(o.y)*W+Math.floor(o.x));miniDirty=true;invalidate()}for(let i=0;i<6;i++)particles.push({x:o.x,y:o.y,vx:(rand()-.5)*3,vy:(rand()-.5)*3,life:.5,color:tier?tiers[tier].color:colors[k]});xp(5+tier);message(receipt);refresh()}
 function baseFood(){return inv}function eat(){if(!started||frozen()||dead)return;consume(nearTown()&&!p.pack.bread&&!p.pack.pie?baseFood():p.pack)}function consume(inv,choice){let usePie=choice?choice==='pie':inv.pie>0&&(!(p.pieTime>0)||(!inv.bread&&p.food<98));if(usePie){let fresh=!(p.pieTime>0);inv.pie--;p.pieTime=PIE_DURATION;p.food=Math.min(100,p.food+65);if(fresh)p.hp=Math.min(maxHealth(),p.hp+PIE_MAX_HP);motion.play('pie',.64);message('Ate berry pie. +25 max HP and +2 HP/s for 120s.');}else if(inv.bread>0&&p.food<98){inv.bread--;p.food=Math.min(100,p.food+55);motion.play('bread',.64);message('Ate bread.')}else{message(p.food>=98&&(inv.bread||inv.pie)?'Already well fed.':'Take bread or pie from the Town Center before traveling.');return}refresh()}
 function clearShot(z,origin=p,source=null){let d=dist(z,origin),n=Math.ceil(d*5);for(let i=1;i<n;i++){let x=origin.x+(z.x-origin.x)*i/n,y=origin.y+(z.y-origin.y)*i/n;if(source&&occupies(source,x,y,.55))continue;if(origin!==p&&Math.hypot(x-origin.x,y-origin.y)<.8)continue;if(origin!==p&&tile(x,y)?.kind==='water')continue;if(solid(x,y,true))return false}return true}
 let cursor=null,aimAngle=0,aimTime=0;
@@ -985,28 +1411,81 @@ function viewPoint(e){
 function worldPoint(q){return {x:(q.x+cam.x)/T,y:(q.y+cam.y)/T}}
 function trackCursor(e){cursor=viewPoint(e)}
 function recordShot(s){shots.push(s);sound.trace(s)}
-function playerTrace(z,flame){
+// Player-only stream. It never owns damage ticks, enemy state or inventory.
+const stream=[];
+function stopStream(){
+ if(!stream.length)return;
+ stream.length=0;motion.cancelFire('flame');sound.jet(false)
+}
+function aimTargets(w){
+ const half=w.ranged?({sniper:.045,shotgun:.40,flame:.58,minigun:.13}[p.equipped]??.13):1.1;
+ const ux=Math.cos(aimAngle),uy=Math.sin(aimAngle),threshold=Math.cos(half);
+ // Keep nearest-first ordering and the original tie break for coincident ranges.
+ const hits=[];
+ for(const z of zombies){
+  const dx=z.x-p.x,dy=z.y-p.y;
+  if(z.hp<=0||Math.abs(dx)>=w.range||Math.abs(dy)>=w.range)continue;
+  const d=Math.hypot(dx,dy);
+  if(d>=w.range||dx*ux+dy*uy<=threshold*d||(w.ranged&&!clearShot(z)))continue;
+  let i=hits.length;
+  while(i&&dist(hits[i-1],p)>d)i--;
+  if(i<w.hits){hits.splice(i,0,z);if(hits.length>w.hits)hits.pop()}
+ }
+ return hits
+}
+function followStream(hits){
  const offset=survivorArt.muzzle(survivorArt.pose(p));
- recordShot({x:p.x,y:p.y,tx:z.x,ty:z.y,life:flame?.28:.14,color:flame?'#ffad43':'#f4d69d',
-  flame,weapon:p.equipped,offset,metal:z.plate>0||z.kind==='elite'})
+ stream.length=hits.length;
+ for(let i=0;i<hits.length;i++){
+  const z=hits[i],s=stream[i]??={weapon:'flame',flame:true,stream:true};
+  s.x=p.x;s.y=p.y;s.tx=z.x;s.ty=z.y;s.offset=offset;s.target=z
+ }
+ sound.jet(true)
+}
+function checkStream(){
+ if(!stream.length)return;
+ if(!down('attack')||p.equipped!=='flame'||dead||!started||frozen()||document.hidden){stopStream();return}
+ // The final target may die to a defense or a burn after the input step.
+ const hits=aimTargets(activeWeapon());
+ if(hits.length)followStream(hits);else stopStream()
 }
 function attack(){
- if(!started||frozen()||dead)return;
+ if(!started||frozen()||dead){stopStream();return}
  const dx=cursor?cursor.x+cam.x-p.x*T:p.face,dy=cursor?cursor.y+cam.y-p.y*T:0;
- if(Math.hypot(dx,dy)<.001)return;
- let w=activeWeapon();
+ if(Math.hypot(dx,dy)<.001){stopStream();motion.cancelFire(p.equipped,true);return}
+ const w=activeWeapon();
+ if(!w.burning)stopStream();
  if(p.cool>0&&!w.ranged)return;
  if(dx)p.face=Math.sign(dx);
  aimAngle=Math.atan2(dy,dx);aimTime=.2;
- if(p.cool>0)return;
- const half=w.ranged?({sniper:.045,shotgun:.40,flame:.58,minigun:.13}[p.equipped]??.13):1.1;
- const ux=Math.cos(aimAngle),uy=Math.sin(aimAngle),threshold=Math.cos(half);
- function inArc(z){return (z.x-p.x)*ux+(z.y-p.y)*uy>threshold*dist(z,p)}
- p.cool=w.delay;attackFx=w.ranged?0:.18;let hits=zombies.filter(z=>dist(z,p)<w.range&&inArc(z)&&(!w.ranged||clearShot(z))).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,w.hits);
- // Holding aim still consumes the usual cooldown. Recoil and muzzle flash
- // require the same target as the shot. Melee swings can still miss.
- if(!w.burning&&(!w.ranged||hits.length)){motion.fire(w);sound.weapon(p.equipped)}
- if(w.burning){if(!hits.length)return;if(inv.fuel<1){message('Out of fuel. Craft more at a fuel workbench.');return}motion.fire(w);sound.weapon(p.equipped);inv.fuel--;for(let z of hits){ignite(z,w.damage+p.skills.combat*11);playerTrace(z,true);}refresh();return}for(let z of hits){if(w.ranged)playerTrace(z,false);else motion.impact(z,z.plate>0||z.kind==='elite'?'metal':'flesh');damageZombie(z,w.damage+p.skills.combat*11);if(!w.ranged){let d=dist(z,p)||1;move(z,(z.x-p.x)/d*.4,(z.y-p.y)/d*.4,true)}defeatZombie(z)}refresh()}
+ if(w.burning){
+  const hits=aimTargets(w);
+  if(!hits.length){stopStream();return}
+  if(!stream.length)motion.fire(w);
+  followStream(hits);
+  if(p.cool<=0){
+   p.cool=w.delay;attackFx=0;
+   for(const z of hits)ignite(z,w.damage+p.skills.combat*11);
+   refresh()
+  }
+  return
+ }
+ if(p.cool>0){motion.checkFire(w);return}
+ const hits=aimTargets(w);
+ p.cool=w.delay;attackFx=w.ranged?0:.18;
+ if(w.ranged&&!hits.length){motion.cancelFire(p.equipped);return}
+ motion.fire(w,hits);sound.weapon(p.equipped);
+ for(const z of hits){
+  if(w.ranged){
+   const offset=survivorArt.muzzle(survivorArt.pose(p));
+   recordShot({x:p.x,y:p.y,tx:z.x,ty:z.y,life:.14,color:'#f4d69d',flame:false,weapon:p.equipped,offset,metal:z.plate>0||z.kind==='elite'})
+  }else motion.impact(z,z.plate>0||z.kind==='elite'?'metal':'flesh');
+  damageZombie(z,w.damage+p.skills.combat*11);
+  if(!w.ranged){const d=dist(z,p)||1;move(z,(z.x-p.x)/d*.4,(z.y-p.y)/d*.4,true)}
+  defeatZombie(z)
+ }
+ refresh()
+}
 function protectedSpawn(x,y){return buildings.some(b=>{let r=actualLight(b);return r>0&&b.hp>0&&dist(centerOf(b),{x,y})<=r})}
 function spawn(){
  if(zombies.reduce((a,z)=>a+(!z.wave&&!z.boss?1:0),0)>=Math.min(W*H,Math.floor(45*zombieMultiplier()+1e-9)))return;
@@ -1040,14 +1519,14 @@ function update(dt){elapsed+=dt;upkeep(dt);events(dt);
  const tc=town(),safe=tc&&dist(p,tc)<=lightRadius('town',tc.tier),bonus=safe?(tc.tier+1)*dt/2:0;
  if(bonus){p.hp=Math.min(maxHealth(),p.hp+bonus);p.thirst=Math.min(100,p.thirst+bonus);p.food=Math.min(100,p.food+bonus)}
  expireLoot();
-updateProduction(dt);p.cool=Math.max(0,p.cool-dt);p.gcool=Math.max(0,p.gcool-dt);p.hit=Math.max(0,p.hit-dt);attackFx=Math.max(0,attackFx-dt);aimTime=Math.max(0,aimTime-dt);for(const k in gainFx){if(gainFx[k].t>0){gainFx[k].t=Math.max(0,gainFx[k].t-dt);if(!gainFx[k].t)gainFx[k].amt=0}}let dx=Number(down('right'))-Number(down('left')),dy=Number(down('down'))-Number(down('up'));const wasX=p.x,wasY=p.y;if(dx||dy){let l=Math.hypot(dx,dy),s=(4.4+p.skills.speed*.55)*dt;if(dx&&aimTime<=0)p.face=Math.sign(dx);if(!move(p,dx/l*s,dy/l*s))target=null}motion.step(wasX,wasY);if(down('gather'))gather();if(down('attack'))attack();let prevWater=p.thirst;p.thirst=Math.max(0,p.thirst-dt*(mode==='hard'?.43:mode==='easy'?.15:.28)/(1+p.skills.speed*.22));if(prevWater>20&&p.thirst<=20)message('Low water. Press '+keyName(binds.drink)+' to drink or refill by the shore, pump or Town Center.');if(!p.thirst){p.hp-=dt*1.4;if(prevWater)message('Dehydrated! Drink now.')}p.food=Math.max(0,p.food-dt*(mode==='hard'?.36:mode==='easy'?.12:.23)/(1+p.skills.speed*.22));p.food=Math.min(100,p.food+dt*hungerRegen());if(!p.food)p.hp-=dt*1.4;if(p.thirst>0&&p.food>35)p.hp=Math.min(maxHealth(),p.hp+dt*shelterRegen());if(p.pieTime>0){let tick=Math.min(dt,p.pieTime);p.hp=Math.min(maxHealth(),p.hp+tick*pieRegen());p.pieTime=Math.max(0,p.pieTime-dt);p.hp=Math.min(p.hp,maxHealth())}if(night()&&!nightBefore){if(!Object.keys(challenge.waves).length)message('Nightfall — stay alert.');const wave=(mode==='hard'?7:mode==='easy'?2:4)*zombieMultiplier();for(let i=0,n=Math.floor(wave)+(rand()<wave%1?1:0);i<n;i++)spawn()}if(!night()&&nightBefore&&!dawnPaid){nights++;xp(45);message('Dawn! Night '+nights+' survived.')}if(!night())dawnPaid=false;nightBefore=night();spawnTime+=dt;const interval=(night()?(mode==='hard'?2.8:mode==='easy'?7:4.5):20)/zombieMultiplier();while(spawnTime>=interval){spawnTime-=interval;spawn()}updateTurrets(dt);updateBurns(dt);runAI(dt);if(dead)return;
+updateProduction(dt);p.cool=Math.max(0,p.cool-dt);p.gcool=Math.max(0,p.gcool-dt);p.hit=Math.max(0,p.hit-dt);attackFx=Math.max(0,attackFx-dt);aimTime=Math.max(0,aimTime-dt);for(const k in gainFx){if(gainFx[k].t>0){gainFx[k].t=Math.max(0,gainFx[k].t-dt);if(!gainFx[k].t)gainFx[k].amt=0}}let dx=Number(down('right'))-Number(down('left')),dy=Number(down('down'))-Number(down('up'));const wasX=p.x,wasY=p.y;if(dx||dy){let l=Math.hypot(dx,dy),s=(4.4+p.skills.speed*.55)*dt;if(dx&&aimTime<=0)p.face=Math.sign(dx);if(!move(p,dx/l*s,dy/l*s))target=null}motion.step(wasX,wasY);if(down('gather'))gather();if(down('attack'))attack();else stopStream();let prevWater=p.thirst;p.thirst=Math.max(0,p.thirst-dt*(mode==='hard'?.43:mode==='easy'?.15:.28)/(1+p.skills.speed*.22));if(prevWater>20&&p.thirst<=20)message('Low water. Press '+keyName(binds.drink)+' to drink or refill by the shore, pump or Town Center.');if(!p.thirst){p.hp-=dt*1.4;if(prevWater)message('Dehydrated! Drink now.')}p.food=Math.max(0,p.food-dt*(mode==='hard'?.36:mode==='easy'?.12:.23)/(1+p.skills.speed*.22));p.food=Math.min(100,p.food+dt*hungerRegen());if(!p.food)p.hp-=dt*1.4;if(p.thirst>0&&p.food>35)p.hp=Math.min(maxHealth(),p.hp+dt*shelterRegen());if(p.pieTime>0){let tick=Math.min(dt,p.pieTime);p.hp=Math.min(maxHealth(),p.hp+tick*pieRegen());p.pieTime=Math.max(0,p.pieTime-dt);p.hp=Math.min(p.hp,maxHealth())}if(night()&&!nightBefore){if(!Object.keys(challenge.waves).length)message('Nightfall — stay alert.');const wave=(mode==='hard'?7:mode==='easy'?2:4)*zombieMultiplier();for(let i=0,n=Math.floor(wave)+(rand()<wave%1?1:0);i<n;i++)spawn()}if(!night()&&nightBefore&&!dawnPaid){nights++;xp(45);message('Dawn! Night '+nights+' survived.')}if(!night())dawnPaid=false;nightBefore=night();spawnTime+=dt;const interval=(night()?(mode==='hard'?2.8:mode==='easy'?7:4.5):20)/zombieMultiplier();while(spawnTime>=interval){spawnTime-=interval;spawn()}updateTurrets(dt);updateBurns(dt);runAI(dt);checkStream();if(dead)return;
 
 
 
 
 
 
-p.hp=clamp(p.hp,0,maxHealth());particles=particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;return a.life>0});if(dragLine)panLine(dt);else camera(Math.min(1,dt*9));if(noticeTime>0&&(noticeTime-=dt)<=0)$('notice').textContent=buildMode?placementTip():night()?'Survive until dawn.':'Gather, craft and expand your camp.';uiTime+=dt;if(uiTime>.25){uiTime=0;refresh()}if(p.hp<=0){dead=true;paused=true;refresh();motion.die();showMenu('FALLEN',`You survived ${nights} night(s) and defeated ${p.kills} zombies.`,false)}}
+p.hp=clamp(p.hp,0,maxHealth());particles=particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;return a.life>0});if(dragLine)panLine(dt);else camera(Math.min(1,dt*9));if(noticeTime>0&&(noticeTime-=dt)<=0)$('notice').textContent=buildMode?placementTip():night()?'Survive until dawn.':'Gather, craft and expand your camp.';uiTime+=dt;if(uiTime>.25){uiTime=0;refresh()}if(p.hp<=0){stopStream();dead=true;paused=true;refresh();motion.die();showMenu('FALLEN',`You survived ${nights} night(s) and defeated ${p.kills} zombies.`,false)}}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}function ell(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
 // Decorative world layers never call rand() or write into simulation objects.
 // Tile textures are shared across chunks. Only exposed edges need extra work.
@@ -1624,8 +2103,66 @@ const scenery=(()=>{
   const cap=storageLimit??(storageLimit=capacity()),output=productionOutput(b.type,b.tier);
   return Object.keys(output).some(k=>inv[k]<cap)
  }
+ // A fixed vertical axle. Project one pitched helix along it, drawing the
+ // far half behind the spindle and then the near half in front.
+ const augerFrames=new Map(),drillMotion=new WeakMap();
+ function drillTime(b,run){
+  let state=drillMotion.get(b);
+  if(!state){
+   state={time:elapsed,angle:b.productionClock||0,running:run};
+   drillMotion.set(b,state)
+  }
+  if(run&&state.running)state.angle+=Math.max(0,elapsed-state.time)*powerFactor(b);
+  state.time=elapsed;state.running=run;
+  return state.angle
+ }
+ function auger(height,phase){
+  const key=height*48+phase;
+  if(augerFrames.has(key))return augerFrames.get(key);
+  const sheet=document.createElement('canvas');
+  sheet.width=18;sheet.height=height;
+  const g=sheet.getContext('2d'),pitch=11;
+  function bar(x,w,color){g.fillStyle=color;g.fillRect(x,0,w,height)}
+  function flight(front){
+   // A half turn covers x = -radius to +radius. The inverse projection
+   // keeps the thickness uniform right up to both silhouette edges.
+   for(let x=-8;x<=8;x++){
+    const a=Math.asin(x/8),depth=Math.cos(a)*(front?1:-1);
+    const turn=(front?a:Math.PI-a)/(2*Math.PI);
+    const offset=Math.round(pitch*(turn+phase/48)-depth*1.4);
+    for(let y=offset-pitch*2;y<height;y+=pitch){
+     g.fillStyle=ink;g.fillRect(x+9,y,1,5);
+     g.fillStyle=front?steel:iron;g.fillRect(x+9,y+1,1,3);
+     g.fillStyle=!front?steel:x<-5||x>5?steel:x<1?ice:silver;
+     g.fillRect(x+9,y+1,1,2)
+    }
+   }
+  }
+  flight(false);
+  bar(4,11,black);bar(5,8,iron);bar(6,4,steel);bar(7,1,silver);
+  flight(true);
+  // Narrow worn patches follow material points on the rim. Each one passes
+  // behind the spindle for half a turn, making axial rotation legible.
+  for(let j=1;j<height/3;j++){
+   const axial=j*pitch/3,theta=(j/3-phase/48)*2*Math.PI;
+   const depth=Math.cos(theta);
+   if(depth<=0||axial>=height-2)continue;
+   const x=9+Math.round(7*Math.sin(theta)),y=Math.round(axial-depth*1.4);
+   g.fillStyle=depth>.6?'#f8fff6':silver;g.fillRect(x-1,y+1,2,1);
+   g.fillStyle=iron;g.fillRect(x,y+2,1,1)
+  }
+  augerFrames.set(key,sheet);return sheet
+ }
+ function drillHead(d,t,run){
+  const top=11-d,height=6-top,phase=Math.round((t%1)*48)%48;
+  rect(-9,top-3,18,4,black);rect(-8,top-2,16,2,bronze);
+  ctx.drawImage(auger(height,phase),-9,top);
+  rect(-8,6,16,7,bronze);rect(-7,6,14,2,copper);
+  rect(-3,13,6,5,brass);
+  if(run&&phase>=40)combatArt.sparks(0,17,(phase-40)/8,brass,4,.47)
+ }
  function animate(b,w,h,trim){
-  const k=b.type,run=working(b),t=run?elapsed*powerFactor(b):0;
+  const k=b.type,run=working(b),t=k==='drill'?drillTime(b,run):run?elapsed*powerFactor(b):0;
   const a=w/2,d=h/2,tick=Math.round(Math.sin(t*4)*4);
   if(k==='town'){
    const theta=hour()*Math.PI/6;
@@ -1655,12 +2192,7 @@ const scenery=(()=>{
     rect(3-a,y,w-6,3,steel);rect(4-a,y,w-8,1,silver);
     if(run)for(let x=8-a;x<a-3;x+=10)rect(x,y+4+tick/2,2,2,glass)
    }
-   if(k==='drill'){
-    rect(-7,-d+11,14,d+tick-1,black);rect(-5,-d+11,10,d+tick,steel);
-    for(let j=-d+12;j<tick+9;j+=6)rect(-5,j,10,2,silver);
-    rect(-8,tick+6,16,7,bronze);rect(-3,tick+13,6,5,brass);
-    if(run&&tick===4)combatArt.sparks(0,17,t%.25*4,brass,4,.47)
-   }
+   if(k==='drill')drillHead(d,t,run);
    if(k==='sawmill')gear(0,-3,17,t*4,silver);
    if(k==='loom'){rect(10-a,tick*3,w-20,6,wood);rect(12-a,tick*3,w-24,2,gold)}
    gear(8-a,6-d,7,t*2,trim);if(run&&(k==='sawmill'||k==='drill'))steam(a-9,-d,t*.6);
@@ -1899,14 +2431,25 @@ const motion=(()=>{
   const direction=source?Math.atan2(source.y-p.y,source.x-p.x):heading??(p.face<0?Math.PI:0);
   event={kind,direction,start:elapsed,end:elapsed+duration}
  }
- function fire(w){
-  event={kind:'attack',direction:aimAngle,weapon:p.equipped,start:elapsed,end:elapsed+Math.min(w.delay,w.ranged?.32:.29)};
+ function fire(w,targets=[]){
+  event={kind:'attack',direction:aimAngle,weapon:p.equipped,ranged:!!w.ranged,targets,
+   start:elapsed,end:elapsed+Math.min(w.delay,w.ranged?.32:.29)};
   heading=aimAngle
+ }
+ function cancelFire(key,rangedOnly=false){
+  if(event?.weapon===key&&(!rangedOnly||event.ranged))event=null
+ }
+ function checkFire(w){
+  if(!event?.ranged||event.weapon!==p.equipped)return;
+  // The projectile and its damage have already been recorded. Never move
+  // their recoil or flash onto a new aim point as the player turns.
+  if(Math.cos(aimAngle-event.direction)<.9998||
+     !event.targets.some(z=>z.hp>0&&dist(p,z)<w.range&&zombies.includes(z)&&clearShot(z)))event=null
  }
  function read(a){
   const live=event&&elapsed<event.end&&(!event.weapon||event.weapon===a.equipped)?event:null;
   const act=live&&(!aimTime||live.weapon)?live:null,aim=aimTime>0;
-  const angle=aim?aimAngle:act?.direction??heading??(a.face<0?Math.PI:0);
+  const angle=act?.weapon&&act.weapon!=='flame'?act.direction:aim?aimAngle:act?.direction??heading??(a.face<0?Math.PI:0);
   return {dir:sector(angle),angle,walk,travel,moving,kind:act?.kind,
    age:act?elapsed-act.start:0,u:act?(elapsed-act.start)/(act.end-act.start):0,fall}
  }
@@ -1942,7 +2485,7 @@ const motion=(()=>{
   fall=Math.min(1,fall+dt/.69);
   if(fall===1)$('menu').classList.remove('falling')
  }
- return {reset,step,play,fire,read,strike,strikeAt,bolt,boltKind,defeat,fallen,impact,bursts,die,advance}
+ return {reset,step,play,fire,checkFire,cancelFire,read,strike,strikeAt,bolt,boltKind,defeat,fallen,impact,bursts,die,advance}
 })();
 // Patricius Beaumont. Native-pixel cutouts share a 48 × 58 registration
 // frame. The grip is (33,32), feet at 53. Only equipped layers are cached.
@@ -2310,10 +2853,25 @@ const survivorArt=(()=>{
  },40,25)}
  const equipped=k=>gearHP(k)>0?gearRank(k):0;
  const barrels={pistol:14,rifle:36,sniper:47,shotgun:31,minigun:40,flame:34};
+ // Local sprite coordinates. Drawing and the trail share this pivot and path.
+ // At u=0 the hit has already been resolved, so start at contact and follow through.
+ function swing(key,aim,u){
+  const bat=key==='bat',extent=key==='axe'?1.12:bat?-.97:1.03;
+  const f=Math.min(1,Math.abs(u)/(u<0?.21:.53));
+  const eased=f*(2-f)*Math.sign(u);
+  return aim+extent*eased
+ }
+ function edge(s,u){
+  const angle=swing(s.held,s.aim,u);
+  const radius=s.held==='sword'?42:s.held==='axe'?23:25;
+  const y=s.held==='axe'?8:s.held==='sword'?1:0;
+  const co=Math.cos(angle),sn=Math.sin(angle);
+  return {x:s.face*(s.lean+s.gripX+co*radius-sn*y),y:s.bob+s.gripY+sn*radius+co*y}
+ }
  function pose(a){
   const m=motion.read(a),working=elapsed<toolUntil&&a.kit>0&&aimTime<=0&&m.kind===toolShown;
   if(['bread','pie','drink'].includes(m.kind))m.dir=2;
-  const held=working?toolShown:a.equipped,face=aimTime>0?a.face:m.dir>=3&&m.dir<=5?-1:1;
+  const held=working?toolShown:a.equipped,face=m.kind==='attack'?(Math.cos(m.angle)<-1e-7?-1:1):aimTime>0?a.face:m.dir>=3&&m.dir<=5?-1:1;
   const aim=Math.atan2(Math.sin(m.angle),Math.cos(m.angle)*face);
   const swinging=m.kind==='attack'&&!barrels[held],u=m.u;
   const pulse=Math.sin(Math.PI*u),drive=Math.min(1,u*2.6),sweep=drive*drive*(3-2*drive);
@@ -2324,7 +2882,7 @@ const survivorArt=(()=>{
   const kick=m.kind==='attack'&&!swinging?(1-Math.min(1,m.age/.135))**2:0;
   let angle=melee.includes(held)?aim-.65:aimTime>0?aim:.21;
   if(m.kind==='attack'){
-   angle=swinging?aim+(held==='axe'?-1.26+2.1*sweep:held==='bat'?.95-1.92*sweep:-1.05+2.08*sweep)
+   angle=swinging?melee.includes(held)?swing(held,aim,u):aim-1.05+2.08*sweep
     :aim-kick*({pistol:.19,shotgun:.11,rifle:.054,sniper:.071,minigun:.026,flame:0}[held]||0)
   }else if(tool){
    const swing=m.kind==='salvage'?.45*Math.sin(u*10):m.kind==='pick'?-1.45+1.91*sweep:m.kind==='build'?-1.17+1.6*Math.abs(Math.sin(u*6.28)):-1+1.56*sweep;
@@ -2332,7 +2890,7 @@ const survivorArt=(()=>{
   }else if(use)angle=m.kind==='drink'?-.91*pulse:0;
   else if(!aimTime&&m.dir!==0&&m.dir!==4)angle=aim*.52+(melee.includes(held)?-.46:.1);
   const hurt=clamp(a.hit/.15,0,1),step=m.moving?Math.sin(m.walk):0;
-  const recoil=kick*({shotgun:5,sniper:4,rifle:3,pistol:2,minigun:2,flame:1}[held]||0);
+  const recoil=kick*({shotgun:5,sniper:4,rifle:3,pistol:2,minigun:2,flame:0}[held]||0);
   const reach=thrust?Math.round((held==='unarmed'?10:5)*pulse):0;
   const bob=Math.round(m.moving?-Math.abs(step)*2:Math.sin(elapsed*2.65)*.77);
   const bend=tool||m.kind==='bush'?Math.round(4*pulse):use?-Math.round(pulse):0;
@@ -2457,7 +3015,7 @@ const survivorArt=(()=>{
   const svg='<svg class="bicon" viewBox="0 0 48 48" aria-hidden="true"><image href="'+canvas.toDataURL()+'" width="48" height="48" style="image-rendering:pixelated"/><path d="M1 9V1H9M39 47H47V39" stroke="'+edges[rank]+'" stroke-width="2" fill="none"/></svg>';
   icons.set(id,svg);return svg
  }
- return {pose,draw,icon,weapon,muzzle,lampPoint}
+ return {pose,edge,draw,icon,weapon,muzzle,lampPoint}
 })();
 let toolUntil=0,toolShown=null;
 function showTool(kind,source){
@@ -2475,9 +3033,9 @@ const infectedArt=(()=>{
   bright='#c6cbbc',bone='#ead29e',ivory='#fff1b4',blood='#752222',red='#c3432d',
   acid='#b5f332',green='#598723',skin='#a37a57',flesh='#da9970',dead='#82664d';
  const forms={
-  normal:  {w:42,h:54,top:47,step:6,cloth:'#95644a',lit:'#d6a87a'},
+  normal:  {w:50,h:58,top:47,step:6,cloth:'#95644a',lit:'#d6a87a'},
   advanced:{w:46,h:58,top:51,step:9,cloth:'#846327',lit:'#e7ab49'},
-  elite:   {w:48,h:61,top:54,step:5,cloth:slate,lit:steel},
+  elite:   {w:56,h:65,top:54,step:5,cloth:slate,lit:steel},
   runner:  {w:48,h:48,top:40,step:15,cloth:'#67396b',lit:'#bb7b9e'},
   brute:   {w:56,h:60,top:53,step:5,cloth:'#722d34',lit:'#c16061'},
   tank:    {w:62,h:68,top:59,step:3.5,cloth:'#514459',lit:'#94819c'},
@@ -2754,11 +3312,214 @@ const infectedArt=(()=>{
   box(17,y+15,3,6,green);dot(18,y+22,acid);
   for(let i=0;i<3;i++)stroke(1+i*3,y+6,2+i*3,y+16,2,ink)
  }
+ // Movement state is cosmetic. Neither save snapshots nor the pursuit graph
+ // ever acquire a sprite heading. Screen axes are east = 0, south = 2.
+ let gait=new WeakMap();
+ function bearing(dx,dy){
+  const x=Math.abs(dx),y=Math.abs(dy);
+  if(y<=x*.41421356237)return dx<0?4:0;
+  if(x<=y*.41421356237)return dy<0?6:2;
+  return dy<0?(dx<0?5:7):(dx<0?3:1)
+ }
+ function travel(z,dx,dy){
+  if(Math.abs(dx)+Math.abs(dy)<1e-7)return;
+  let state=gait.get(z);
+  if(!state){state={cycle:(z.phase||0)*4/Math.PI};gait.set(z,state)}
+  state.dir=bearing(dx,dy);state.time=elapsed;
+  // Distance locks the feet to movement even when slowed by light or wire.
+  state.cycle=(state.cycle+Math.sqrt(dx*dx+dy*dy)*(z.boss?5:7))%8
+ }
+ function visibleStrike(z){
+  const hit=motion.strikeAt(z);
+  return hit&&gait.get(z)?.time>hit.time?null:hit
+ }
+ function facing(z,strike=visibleStrike(z)){
+  if(strike)return (Math.round(strike.angle*4/Math.PI)+8)&7;
+  if(z.boss&&z.wind>0)return bearing(z.aimX-z.x,z.aimY-z.y);
+  if(z.climb){
+   const n=z.climb.tile;return bearing(n%W+.5-z.x,Math.floor(n/W)+.5-z.y)
+  }
+  const state=gait.get(z);
+  if(state)return state.dir;
+  const goal=z.boss||z.pursuing?p:brain.get(z)?.goal;
+  return bearing((goal?.x??z.campX??p.x)-z.x,(goal?.y??z.campY??p.y)-z.y)
+ }
+ function phaseFor(z,form,acting){
+  if(z.climb)return Math.floor((3-z.climb.left)*9)&7;
+  const state=gait.get(z);
+  if(!acting&&state&&elapsed-state.time<.075)return Math.floor(state.cycle)&7;
+  return 0
+ }
+ // Front, back and three-quarter views use the side sprites' palette and
+ // proportions. Far arms and rear equipment are drawn in depth order.
+ function frontWalker(b,k,step,lift,climbing,punch,back,diag){
+  const {box,dot,stroke,rod,plate,round,rivet,claw}=b,t=forms[k];
+  const run=k==='runner',heavy=k==='tank',brute=k==='brute',elite=k==='elite',climb=k==='climber',sick=k==='advanced';
+  const w=heavy?11:brute?9:elite?8:6,leg=heavy?7:elite||brute?6:4;
+  const hip=-(heavy?17:climb?11:run?13:16),y=-(heavy?40:brute?35:elite?34:sick?32:run||climb?23:29)-lift;
+  const x=diag?(run||climb?4:2):0,hx=x+(diag?(run?5:3):0),hy=y-(run||climb?5:heavy?8:7)+(back?-1:2);
+  const tone=climb?'#948d57':heavy?'#90605c':run||brute?'#a45940':dead;
+  for(const s of [-1,1]){
+   const stride=step*s,foot=s*(w-2)+(diag?stride:0),toe=-1+(back?-stride:stride)-(climbing&&stride>0?5:0);
+   const knee=s*(w-2)+(diag?2:0),v=hip+5+Math.round((back?-stride:stride)*.5);
+   rod(s*3,hip,knee,v,leg,'#41332b',tan,leg-1);
+   rod(knee,v,foot,toe-3,leg-1,iron,slate,leg-2);
+   plate(foot-(leg>>1)-1,toe-4,leg+3,5,climb?tone:hide,tan);
+   if(elite||heavy)plate(knee-3,v-2,7,5,iron,steel)
+  }
+  function arm(s){
+   const bend=(back?-1:1)*s*step,reach=climbing?5:punch?4:0;
+   const px=x+s*(w-1),ex=s*(w+(brute||heavy?4:3))+(diag?1:0),ey=y+8+bend;
+   const hand=clamp(ex+(diag?2+reach:0)-s*(punch?4:1),-t.w/2+8,t.w/2-8);
+   const end=climbing?y-12+bend:Math.min(-10,y+(run||climb?11:16)+bend+(back?-1:1)*reach);
+   rod(px,y+2,ex,ey,brute?10:heavy?9:6,t.cloth,t.lit,brute?9:heavy?7:4);
+   rod(ex,ey,hand,end,brute?9:heavy?7:4,tone,flesh,brute?7:heavy?6:3);
+   if(brute||heavy){
+    plate(hand-5,end-4,11,9,tone,skin);box(hand-4,end-2,8,2,blood);
+    for(let j=-3;j<=3;j+=3)box(hand+j,end,2,4,flesh);
+    if(brute)stroke(ex,ey,ex+s*6,ey-5,3,bone,1)
+   }else if(climbing)plate(hand-3,end-2,7,6,tone,bone);
+   else claw(hand,end,climb?5:3,tone,bone);
+   if(elite){plate(px-4,y-2,9,10,slate,steel);box(px-3,y+4,7,1,brass);rivet(px,y)}
+   if(sick&&s<0){round(ex,ey,3,3,blood);round(ex,ey-1,2,2,red);dot(ex,ey-1,gold)}
+   if(climb){box(hand-2,end,4,2,brass);stroke(px,y+2,ex+s*4,y,2,bone,1)}
+  }
+  if(back||diag)arm(1);if(back&&!diag)arm(-1);
+  rod(0,hip,x,y+3,w*2-3,t.cloth,t.lit,w*2);
+  plate(-w,hip-1,w*2+1,5,hide,tan);rivet(diag?2:0,hip+1);
+  if(elite||heavy){
+   plate(x-w,y,w*2,hip-y-1,slate,steel);
+   for(let j=y+4;j<hip-2;j+=4){box(x-w+2,j,2*w-4,2,iron);box(x-w+2,j,2*w-5,1,steel)}
+   stroke(x-w+2,y+1,w-2,hip-1,3,hide);rivet(x-w+2,y+1);
+   if(heavy){
+    plate(x-w-2,y-2,12,9,iron,steel);box(x-w,y+3,9,2,hide);
+    if(back){plate(x-6,y+3,13,16,iron,brass);box(x-3,y+6,7,8,hide)}
+    else{round(x,hip-8,9,8,ink);round(x,hip-8,8,7,'#845858');box(x-7,hip-7,14,2,blood);for(let i=-4;i<=4;i+=4)box(x+i,hip-9,1,6,bone)}
+   }
+  }else if(back){
+   stroke(x-1,y+2,-1,hip-1,2,hide);stroke(x+1,y+1,1,hip-2,1,t.lit);
+   for(let j=y+4;j<hip-2;j+=3)box(x-2,j,4,1,bone);
+   stroke(x-w+2,y+3,w-1,hip-2,2,hide)
+  }else{
+   stroke(x-2,y+1,3,hip-2,3,blood);stroke(x,y+2,2,hip-4,1,red);
+   for(let j=y+5;j<hip-2;j+=3)stroke(x-3,j,x+2,j+1,1,sick||brute?bone:t.lit)
+  }
+  if(sick||brute||run||heavy){
+   for(let i=0;i<3;i++){
+    const a=x-w+2-i*2,ey=y+i*3;
+    stroke(a,ey,a-4,ey-5,3,blood,1);dot(a-4,ey-5,ivory)
+   }
+   for(let i=0;i<(sick?4:1);i++){const a=x-w+2+(i%2)*5,v=y+2+(i>>1)*6;round(a,v,3,3,blood);round(a,v-1,2,2,red);dot(a,v-2,gold)}
+  }
+  if(climb){stroke(x-5,y-3,x-10,y-6,2,bone,1);box(-2,hip,5,2,brass)}
+  if(back){
+   round(hx,hy,7,7,ink);round(hx,hy,6,6,elite?slate:k==='normal'||sick?hair:tone);
+   if(elite){plate(hx-7,hy-5,15,9,slate,steel);box(hx-6,hy+1,13,2,hide);rivet(hx+3,hy)}
+   else{stroke(hx-4,hy-3,hx+1,hy-5,2,bone);box(hx-2,hy-2,2,5,blood);box(hx-3,hy+5,6,2,skin)}
+   if(diag){box(hx+5,hy-1,2,5,skin);dot(hx+6,hy,bone)}
+  }else if(diag)skull(b,hx,hy,k);
+  else{
+   round(hx,hy,7,7,ink);round(hx,hy,6,6,sick?'#ba7347':tone);
+   round(hx,hy-3,5,3,bone);plate(hx-4,hy+1,9,6,black,blood);
+   for(let i=-3;i<4;i+=2){dot(hx+i,hy+2,ivory);dot(hx+i,hy+5,bone)}
+   if(elite){plate(hx-8,hy-8,17,9,slate,bright);box(hx-7,hy-3,15,2,hide);rivet(hx,hy-5)}
+   else if(sick||k==='normal'){stroke(hx-6,hy-4,hx+3,hy-6,3,hair);box(hx-6,hy-4,2,4,hair)}
+   for(let i of [-5,1]){box(hx+i,hy-2,5,3,black);box(hx+i+1,hy-1,2,1,elite?gold:k==='normal'?ivory:'#ff612a')}
+   dot(hx,hy+1,ink);dot(hx+3,hy+6,red)
+  }
+  if(!back&&!diag)arm(1);if(!back||diag)arm(-1)
+ }
+ // Preserve the three silhouettes, including the Behemoth's cylinders,
+ // the Stalker's spines and the Revenant's glass reservoirs.
+ function frontBoss(b,k,step,lift,wind,back,diag){
+  const {box,dot,stroke,rod,plate,round,rivet,gear,claw}=b;
+  const big=k==='behemoth',fast=k==='stalker',engine=k==='revenant';
+  const w=big?19:fast?10:13,x=diag?(fast?6:3):0,y=-(big?56:fast?48:55)-lift;
+  const hx=x+(diag?5:0),hy=y+(back?-5:0),h=big?11:fast?9:10,glint=wind?whiteEye:gold;
+  for(const s of [-1,1]){
+   const u=s*(big?11:fast?12:9),v=(back?-1:1)*step*s-1,foot=u+(diag?s*step:0);
+   rod(s*6,-27,u+(diag?4:0),-16,big?13:8,fast?dead:iron,fast?skin:slate);
+   rod(u+(diag?4:0),-16,foot,v-6,big?10:6,fast?blood:hide,fast?flesh:steel);
+   plate(u-5,-20,10,8,fast?blood:slate,fast?red:brass);rivet(u,-17);
+   plate(foot-6,v-7,14,8,hide,tan);
+   if(!back)for(let j=-4;j<=4;j+=4)box(foot+j,v-3,2,4,fast||big?bone:brass)
+  }
+  function equipment(){
+   if(big)for(const s of [-1,1]){
+    const a=s*11-(diag?5:0);
+    plate(a-7,y-23,15,back?40:30,iron,steel);plate(a-4,y-28,9,7,slate,bright);
+    for(let j=y-18;j<y+(back?16:1);j+=11){box(a-7,j,15,4,hide);box(a-7,j,14,1,brass);rivet(a+3,j)}
+    box(a-4,y-13,2,6,steel)
+   }
+   if(fast)for(let s of [-1,1])for(let i=0;i<4;i++){
+    const a=x+s*5,v=y+i*4,ex=a+s*(6+i*2),ey=v-15+i*2;
+    const u=x+s*(14+i*5)-(diag?9:0);
+    stroke(a,v,ex,ey,5,blood,3);stroke(ex,ey,u,ey+5+i,3,'#a6462e',1);
+    stroke(a,v-2,ex,ey-1,1,red);stroke(ex,ey-1,u,ey+4+i,1,tan);dot(u,ey+4+i,glint)
+   }
+   if(engine){
+    const a=diag?-10:0;
+    plate(a-17,y-1,35,29,iron,steel);
+    for(let j=-1;j<=1;j++){
+     const u=a+j*11,v=y-25+Math.abs(j)*6;
+     rod(u,y+10,u,v,8,green,wind?whiteEye:acid);
+     plate(u-5,v-3,11,6,bronzeTone,brass);plate(u-5,y+6,11,6,iron,brass);
+     box(u-1,v+4,2,12,ivory);dot(u+2,y+1,whiteEye)
+    }
+    plate(a-13,y+12,27,11,green,acid);box(a-12,y+18,24,3,iron);gear(a,y+17)
+   }
+  }
+  function arm(s){
+   const sx=x+s*w,ex=s*(big?28:fast?23:20),ey=y+20+s*step;
+   const hand=ex+(diag?3:0)+s*(fast?6:1),v=-17-step*s-(wind?10:0);
+   rod(sx,y+8,ex,ey,big?15:8,engine?hide:dead,engine?brass:flesh,big?12:6);
+   rod(ex,ey,hand,v,big?12:6,fast?blood:skin,fast?red:flesh,big?9:4);
+   if(big){
+    plate(hand-7,v-6,15,8,iron,steel);rivet(hand-3,v-4);rivet(hand+4,v-4);
+    plate(hand-6,v+1,14,9,dead,flesh);for(let i=-4;i<=5;i+=3)box(hand+i,v+5,2,5,bone);
+    round(sx,y+7,11,10,ink);round(sx,y+7,10,9,'#554c43');
+    plate(sx-10,y+8,21,5,hide,brass);gear(sx-2,y+6)
+   }else{
+    claw(hand,v,fast?8:6,fast?blood:dead,fast?flesh:bone);
+    if(fast){stroke(ex,ey,ex+s*7,ey-8,3,bone,1);for(let j=-1;j<=1;j++)stroke(hand+j*3,v+5,hand+j*4+1,v+12,2,ivory,1)}
+    else{plate(hand-4,v-6,9,6,iron,brass);plate(sx-5,y+5,10,10,hide,brass);rivet(sx,y+9)}
+   }
+  }
+  if(!back)equipment();
+  if(back||diag)arm(1);if(back&&!diag)arm(-1);
+  rod(0,-26,x,y+5,w*2-5,iron,slate,w*2);
+  for(let j=0;j<3;j++)plate(-w+3,y+8+j*6,w*2-5,8,fast?blood:iron,fast?flesh:slate);
+  for(const s of [-1,1])rod(x+s*(w-2),y+3,s*5,-27,4,hide,tan);
+  plate(-w,-31,2*w+1,8,hide,tan);gear(0,-27);
+  if(engine)for(let s of [-1,1])for(let i=0;i<3;i++)stroke(s*9,-28+i,s*(15+i*2),-8-i*2,5,hide,2);
+  round(hx,hy,h+1,h+2,ink);round(hx,hy,h,h+1,engine?slate:big?'#985644':skin);
+  if(back){
+   stroke(hx-6,hy-5,hx+2,hy-9,2,engine?steel:bone);
+   stroke(hx-1,hy-6,hx+2,hy+5,3,engine?hide:blood);
+   equipment();if(fast)for(let j=0;j<5;j++)plate(x-2,y+j*4,5,4,bone,tan)
+  }else{
+   const a=hx+(diag?3:0);
+   if(engine){
+    box(hx-10,hy-5,21,3,hide);
+    for(let s of [-1,1]){const u=a+s*5;round(u,hy,6,6,black);round(u,hy,5,5,brass);round(u,hy,4,4,iron);round(u,hy,2,2,wind?whiteEye:acid);dot(u-1,hy-1,ivory)}
+    plate(a-6,hy+5,13,10,iron,steel);for(let j=-4;j<=4;j+=3)box(a+j,hy+7,1,7,black);
+    rod(a+4,hy+6,a+10,hy+17,5,bronzeTone,gold,2);dot(a+10,hy+18,acid)
+   }else{
+    stroke(hx-6,hy-7,hx+2,hy-3,3,blood);stroke(hx+2,hy-9,hx+6,hy-7,2,bone);
+    for(const s of [-1,1]){box(a+s*5-3,hy-3,7,5,black);box(a+s*5-1,hy-1,3,2,wind?ivory:big?'#ff6429':gold)}
+    plate(a-7,hy+4,15,10,black,blood);
+    for(let j=-5;j<=5;j+=2){box(a+j,hy+5,1,j%3?3:2,bone);dot(a+j,hy+11,ivory)}
+    box(a-2,hy+9,4,2,red);if(fast)stroke(hx-6,hy-6,hx-11,hy-13,3,bone,1)
+   }
+  }
+  if(!back&&!diag)arm(1);if(!back||diag)arm(-1)
+ }
  // Cache small pose sets for every class. Normal and special zombies
  // follow the same draw path even in large crowds.
  const cache=new Map(),labels=new Map();
- function frame(kind,phase,flip,climb=false,wind=false,punch=0){
-  const form=forms[kind],index=phase+(flip?8:0)+(climb?16:0)+(wind?32:0)+punch*64;
+ function frame(kind,phase,dir,climb=false,wind=false,punch=0){
+  const flip=dir>=3&&dir<=5,back=dir>=5,diag=!!(dir&1);
+  const form=forms[kind],index=phase+dir*8+(climb?64:0)+(wind?128:0)+punch*256;
   let strip=cache.get(kind);if(!strip){strip=[];cache.set(kind,strip)}
   if(strip[index])return strip[index];
   const surface=document.createElement('canvas');
@@ -2766,9 +3527,12 @@ const infectedArt=(()=>{
   const g=surface.getContext('2d'),wave=Math.sin(phase*Math.PI/4),
    step=Math.round(wave*2),lift=Math.round(Math.abs(wave)*(kind==='runner'?2:1));
   g.translate(form.w/2,form.h-5);if(flip)g.scale(-1,1);
-  g.fillStyle='#0c180f88';g.beginPath();g.ellipse(0,0,Math.floor(form.w*.31),4,0,0,2*Math.PI);g.fill();
+  g.fillStyle='#0c180f88';g.beginPath();g.ellipse(0,0,Math.floor((kind==='normal'?42:kind==='elite'?48:form.w)*.31),4,0,0,2*Math.PI);g.fill();
   const b=brush(g);
-  if(kind==='behemoth')giant(b,step,lift,wind);
+  if(dir!==0&&dir!==4){
+   if(bosses[kind])frontBoss(b,kind,step,lift,wind,back,diag);
+   else frontWalker(b,kind,step,lift,climb,punch,back,diag)
+  }else if(kind==='behemoth')giant(b,step,lift,wind);
   else if(kind==='stalker')hunter(b,step,lift,wind);
   else if(kind==='revenant')engineer(b,step,lift,wind);
   else walker(b,kind,step,lift,climb,punch);
@@ -2856,16 +3620,16 @@ const infectedArt=(()=>{
   const climbing=!!z.climb,wind=isBoss&&z.wind>0;
   const lift=climbing?Math.round(Math.sin(z.climb.left*Math.PI/3)*21):0;
   const feet=y+14-lift,top=feet-(climbing?53:form.top);
-  const goal=isBoss||z.pursuing?p:brain.get(z)?.goal;
-  const strike=motion.strikeAt(z),u=strike?(elapsed-strike.time)/strike.life:0;
-  const flip=strike?Math.cos(strike.angle)<0:(wind?z.aimX:goal?.x??z.campX??p.x)<z.x;
-  const phase=Math.floor((elapsed*form.step+(z.phase||0))*4/Math.PI)&7;
+  const strike=visibleStrike(z),dir=facing(z,strike);
+  const u=strike?(elapsed-strike.time)/strike.life:0;
+  const flip=dir>=3&&dir<=5;
+  const phase=phaseFor(z,form,wind||strike);
   const thrust=strike?Math.sin(Math.PI*Math.sqrt(u)):0,side=flip?-1:1;
   const kick=z.hit>0&&!(z.burnLeft>0)?Math.round(3*z.hit/.16):0;
   const lean=strike?Math.round(Math.cos(strike.angle)*thrust*(strike.ranged?-5:kind==='stalker'?13:7)):0;
   const dip=strike?Math.round(thrust*(kind==='behemoth'?6:2)+Math.sin(strike.angle)*thrust*5):0;
   const xx=x-form.w/2+lean-kick*side,yy=feet+5-form.h+dip;
-  const image=frame(kind,phase,flip,climbing,wind||isBoss&&thrust>.5,!isBoss&&thrust>.44?1:0);
+  const image=frame(kind,phase,dir,climbing,wind||isBoss&&thrust>.5,!isBoss&&thrust>.44?1:0);
   if(z.shock>0)ell(x,y+10,14,6,'#be93ff9c');
   ctx.drawImage(image,xx,yy);
   if(z.hit>0){
@@ -2891,7 +3655,7 @@ const infectedArt=(()=>{
    rect(x-13,top-5,26,4,'#292420');rect(x-13,top-5,26*clamp(z.hp/z.max,0,1),4,t.color)
   }
  }
- return {draw,frame,forms,collapse}
+ return {draw,frame,forms,collapse,travel,facing,reset(){gait=new WeakMap()}}
 })();
 function drawZombie(z){
  if(z.boss)return drawBoss(z);
@@ -3073,8 +3837,8 @@ const lighting=(()=>{
  function combat(strength){
   const a=.32+.68*strength;
   let count=0;
-  for(let i=shots.length-1;i>=0;i--){
-   const s=shots[i];if(!s.weapon&&count>=32)continue;
+  for(let i=shots.length+stream.length-1;i>=0;i--){
+   const s=i<shots.length?shots[i]:stream[i-shots.length];if(!s.weapon&&count>=32)continue;
    const x=s.x*T-cam.x,y=s.y*T-cam.y,u=s.tx*T-cam.x,v=s.ty*T-cam.y-8;
    if(!visible(x,y,90)&&!visible(u,v,90))continue;
    const col=s.effect==='arc'||s.effect==='ballistic'?arc:s.flame?fire:lamp;
@@ -3253,17 +4017,17 @@ const combatArt=(()=>{
   for(let j=-1;j<=1;j++)line(0,0,size*(j?.52:1),j*size*.36,j?2:4,col);
   rect(-1,-2,5,5,white);rect(1,-1,size*.72,2,white);ctx.restore()
  }
- function fireJet(x,y,X,Y,u,small){
-  const dx=X-x,dy=Y-y,len=Math.hypot(dx,dy)||1,n=small?6:13;
-  const tip=Math.min(1,.2+u*3),tail=Math.max(0,(u-.62)*2.5);
+ function fireJet(x,y,X,Y,u,small,continuous=false){
+  const dx=X-x,dy=Y-y,len=Math.hypot(dx,dy)||1,n=continuous?Math.max(small?6:13,Math.ceil(len/(small?7:4))):small?6:13;
+  const tip=continuous?1:Math.min(1,.2+u*3),tail=continuous?0:Math.max(0,(u-.62)*2.5);
   for(let i=n;i>=0;i--){
-   const f=tail+(tip-tail)*i/n,r=(2+f*7)*(1-.45*u);
-   const a=Math.sin(i*8+u*14)*f*4;
-   const px=x+dx*f-a*dy/len,py=y+dy*f+a*dx/len-6*f*u;
+   const f=tail+(tip-tail)*i/n,r=(2+f*7)*(continuous?.96+.08*Math.cos(i+elapsed*33):1-.45*u);
+   const a=continuous?Math.sin(f*32+elapsed*24)*f*(1-f)*12:Math.sin(i*8+u*14)*f*4;
+   const px=x+dx*f-a*dy/len,py=y+dy*f+a*dx/len-(continuous?0:6*f*u);
    ell(px,py,r*1.38,r*1.28,'#ff512964');rect(px-r*.7,py-r*.7,r*1.55,r*1.55,'#ff8a2db8');
    rect(px-r*.46,py-r*.33,r,r*.89,i%3?'#ffdd69':'#fff3bf')
   }
-  if(!small){sparks(X,Y,u,amber,5);smoke(X,Y-8,u)}
+  if(!small){if(continuous)u=elapsed*3%1;sparks(X,Y,u,amber,5);smoke(X,Y-8,u)}
  }
  function blast(x,y,u){
   const r=1.5*T*Math.sqrt(u);
@@ -3279,7 +4043,7 @@ const combatArt=(()=>{
  function shotGeometry(s){
   const key=s.weapon||s.effect||s.source||'turret',tower=!!s.effect;
   const duration=s.effect==='flametower'?.32:s.flame?.28:tower?.18:.14;
-  const u=clamp(1-s.life/duration,0,1);
+  const u=s.stream?.18:clamp(1-s.life/duration,0,1);
   const x=s.x*T-cam.x,y=s.y*T-cam.y,X=s.tx*T-cam.x,Y=s.ty*T-cam.y-8;
   const a=Math.atan2(s.ty-s.y,s.tx-s.x),len=barrels[key]||0;
   const ox=x+(s.offset?.x??Math.cos(a)*len),oy=y+(s.offset?.y??(key==='arc'?(s.chain?-8:-32):key==='flametower'?-26:tower?-7:-3)+Math.sin(a)*len);
@@ -3288,7 +4052,7 @@ const combatArt=(()=>{
  function shot(s,small){
   const {key,u,ox,oy,X,Y,a}=shotGeometry(s);
   const dx=X-ox,dy=Y-oy;
-  if(s.flame){fireJet(ox,oy,X,Y,u,small);return}
+  if(s.flame){fireJet(ox,oy,X,Y,u,small,s.stream);return}
   if(key==='arc'){
    let px=ox,py=oy;
    for(let j=1;j<=8;j++){
@@ -3315,6 +4079,7 @@ const combatArt=(()=>{
   const s=survivorArt.pose(p);
   if(s.fall!==null)return;
   const x=p.x*T-cam.x,y=p.y*T-cam.y;
+  if(s.held==='flame')return;
   if(weaponFamilies[s.held]?.ranged||s.held==='minigun'){
    const m=survivorArt.muzzle(s),a=s.face<0?Math.PI-s.angle:s.angle;
    const size=({shotgun:24,rifle:15,sniper:21,pistol:10,minigun:18,flame:8})[s.held];
@@ -3329,11 +4094,12 @@ const combatArt=(()=>{
   const r=blade?52:bat?37:fist?22:36,u=s.u;
   if(u>.85)return;
   if(fist){sparks(x+Math.cos(s.aim)*r,y-6+Math.sin(s.aim)*r,u*1.4,amber,4,.46);return}
-  const sweep=(bat?-1:1)*s.face,front=Math.min(1,u*2.6),back=Math.max(0,(u-.18)*1.53);
+  // Draw the same local arc as the item, including its actual edge offset.
+  const from=Math.max(-.21,u-.27);
   let lastX,lastY;
   for(let i=0;i<18;i++){
-   const a=s.aim+sweep*(2.1*(back+(front-back)*i/17)-1.05);
-   const X=x+Math.cos(a)*r,Y=y-6+Math.sin(a)*r;
+   const point=survivorArt.edge(s,from+(u-from)*i/17);
+   const X=Math.round(x)+point.x,Y=Math.round(y)+point.y;
    if(i)line(lastX,lastY,X,Y,.5+i*.21,blade?i>10?white:'#ffe89ba0':bat?'#ebb16d9c':'#ffb957cd');
    lastX=X;lastY=Y
   }
@@ -3341,6 +4107,7 @@ const combatArt=(()=>{
  }
  function draw(){
   ctx.save();let n=0;
+  for(const jet of stream)shot(jet,false);
   for(let i=shots.length-1;i>=0;i--){
    const s=shots[i];
    if(s.weapon){shot(s,false);continue}
@@ -3408,13 +4175,17 @@ if(r?.upgradeable&&!isTurret(r.type)){ctx.beginPath();ctx.arc(mid.x*T-cam.x,mid.
  ctx.fillStyle='#18261e';ctx.fillText('YOU',ux+1,uy+1);ctx.fillStyle='#f5e7ba';ctx.fillText('YOU',ux,uy);ctx.restore();
  if(p.hit>0){ctx.strokeStyle='#d35e5588';ctx.lineWidth=12;ctx.strokeRect(0,0,vw,vh)}drawStatus49();mini()}
 const SAVE_KEY='deadhold.world.v015';let fallbackSave=null,saveStatus='',lastSaveTime=0,infoOpen=false,setupOpen=false;
-function snapshot(){return {format:'DEADHOLD',schema:1,version:'0.50',daySeconds:DAY_SECONDS,dawnPaid,challenge,savedAt:new Date().toISOString(),worldSeed,seed,mode,elapsed,spawnTime,nightBefore,nights,p,inv,objects,buildings,zombies,piles,wrecks}}
+function snapshot(){return {format:'DEADHOLD',schema:1,version:'0.50.1',daySeconds:DAY_SECONDS,dawnPaid,challenge,savedAt:new Date().toISOString(),worldSeed,seed,mode,elapsed,spawnTime,nightBefore,nights,p,inv,objects,buildings,zombies,piles,wrecks}}
 function validateSave(s){const finite=(v,min=0,max=1e12)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;const pos=o=>o&&finite(o.x,.01,W-.01)&&finite(o.y,.01,H-.01);const mapKeys=[...specialKeys,'components','cores','blueprints','wood','stone','scrap','food','fiber',...metals,'grain','bread','fuel','pie'];const bag=o=>o&&Object.keys(o).every(k=>mapKeys.includes(k)&&finite(o[k]));if(!s||s.format!=='DEADHOLD'||s.schema!==1||(s.daySeconds!==undefined&&s.daySeconds!==DAY_SECONDS)||(s.dawnPaid!==undefined&&typeof s.dawnPaid!=='boolean')||typeof s.worldSeed!=='string'||!s.worldSeed.trim()||s.worldSeed.length>64||!integer(s.seed,0,4294967295)||!['easy','normal','hard'].includes(s.mode)||!finite(s.elapsed)||!finite(s.spawnTime)||!integer(s.nights,0,1e9)||typeof s.nightBefore!=='boolean'||!pos(s.p)||!finite(s.p.pieTime??0,0,PIE_DURATION)||!finite(s.p.hp,.00001,100+((s.p.pieTime??0)>0?PIE_MAX_HP:0))||!finite(s.p.food,0,100)||(s.p.thirst!==undefined&&!finite(s.p.thirst,0,100))||(s.p.flaskTier!==undefined&&!integer(s.p.flaskTier,0,4))||(s.p.sips!==undefined&&!integer(s.p.sips,0,flaskMax(s.p)))||!integer(s.p.level,1,1e9)||!integer(s.p.points,0,1e9)||!integer(s.p.kills,0,1e9)||!finite(s.p.xp)||!integer(s.p.kit,0,5)||!integer(s.p.weapon,0,5)||(s.p.loadout!==undefined&&(!s.p.loadout||!weaponKeys.every(k=>integer(['flame','sniper'].includes(k)?(s.p.loadout[k]??0):s.p.loadout[k],0,5))||!(s.p.equipped==='unarmed'||weaponKeys.includes(s.p.equipped)&&s.p.loadout[s.p.equipped]>0)))||(s.p.armorRank!==undefined&&(!integer(s.p.armorRank,0,5)||!finite(s.p.armorHP,0,armors[s.p.armorRank].hp)))||(s.p.gear!==undefined&&(!s.p.gear||!gearSlots.filter(k=>k!=='chest').every(k=>s.p.gear[k]&&integer(s.p.gear[k].rank,0,5)&&finite(s.p.gear[k].hp,0,gearMax(k,s.p.gear[k].rank)))))||!s.p.tools||!s.p.skills||!['gather','combat','speed','build','ballistics'].every(k=>integer(s.p.skills[k],0,10))||!bag(s.inv)||!mapKeys.every(k=>finite([...specialKeys,'components','cores','blueprints','fuel','pie'].includes(k)?(s.inv[k]??0):s.inv[k]))||!Array.isArray(s.objects)||s.objects.length>W*H||!Array.isArray(s.buildings)||s.buildings.length>W*H||!Array.isArray(s.zombies)||!validChallenge(s))return false;
 if(s.wrecks!==undefined&&(!Array.isArray(s.wrecks)||s.wrecks.length>60||!s.wrecks.every(q=>pos(q)&&integer(q.kind,0,6)&&integer(q.dir,0,3)&&integer(q.left,1,wreckTypes[q.kind][4])&&integer(q.seed,0,4294967295)&&wreckTiles(q).every(pos))))return false;
 if(s.piles!==undefined&&(!Array.isArray(s.piles)||s.piles.length>W*H||!s.piles.every(q=>pos(q)&&(q.dropped===undefined||finite(q.dropped,0,s.elapsed))&&typeof q.items==='object'&&!Array.isArray(q.items)&&bag(q.items)&&Object.values(q.items).every(Number.isInteger)&&loadSize(q.items)>0)))return false;
 if((s.p.lampOn!==undefined&&typeof s.p.lampOn!=='boolean')||(s.p.lampTier!==undefined&&!integer(s.p.lampTier,0,4)))return false;if(s.p.manualSlots!==undefined&&!integer(s.p.manualSlots,0,511))return false;if(s.p.hotbar!==undefined){const h=s.p.hotbar;if(!Array.isArray(h)||h.length!==9||!h.every(k=>k===null||k==='unarmed'||quickItems.includes(k)||(weaponKeys.includes(k)&&s.p.loadout?.[k]>0))||new Set(h.filter(Boolean)).size!==h.filter(Boolean).length)return false}
+if(s.p.oreThirds!==undefined){
+ const r=s.p.oreThirds;
+ if(!Array.isArray(r)||r.length!==4||![0,1,2,3].every(i=>integer(r[i],0,2)))return false
+}
 if(s.p.packRank!==undefined&&!integer(s.p.packRank,0,packSizes.length-1))return false;if(s.p.pack!==undefined&&(!bag(s.p.pack)||Array.isArray(s.p.pack)||typeof s.p.pack!=='object'||loadSize(s.p.pack)>packLimit(s.p)||!Object.values(s.p.pack).every(Number.isInteger)))return false;
-const towns=s.buildings.filter(b=>b?.type==='town');if(towns.length>1||(['0.27','0.28','0.29','0.30','0.31','0.32','0.33','0.34','0.35','0.36','0.37','0.38','0.39','0.40','0.41','0.42','0.43','0.44','0.45','0.46','0.47','0.48','0.48.1','0.48.2','0.48.3','0.49','0.49.1','0.50'].includes(s.version)&&towns.length!==1)||towns.some(b=>b.x<1.5||b.y<1.5||b.x>W-1.5||b.y>H-1.5))return false;
+const towns=s.buildings.filter(b=>b?.type==='town');if(towns.length>1||(['0.27','0.28','0.29','0.30','0.31','0.32','0.33','0.34','0.35','0.36','0.37','0.38','0.39','0.40','0.41','0.42','0.43','0.44','0.45','0.46','0.47','0.48','0.48.1','0.48.2','0.48.3','0.49','0.49.1','0.50','0.50.1'].includes(s.version)&&towns.length!==1)||towns.some(b=>b.x<1.5||b.y<1.5||b.x>W-1.5||b.y>H-1.5))return false;
 return s.objects.every(o=>pos(o)&&['tree','rock','bush','scrap'].includes(o.type)&&integer(o.tier,0,4)&&finite(o.hp,1,100))&&s.buildings.every(b=>pos(b)&&[...techTypes,'town','warehouse','wall','gate','trap','turret','flameturret',...towerKeys,'fire','bench','bed','roast','wire','sandbag','watchtower','pump',...stations,...productionTypes].includes(b.type)&&(b.turned===undefined||typeof b.turned==='boolean')&&footprint(b).every(pos)&&integer(b.tier,0,4)&&finite(b.hp,.00001)&&finite(b.max,b.hp)&&bag(b.invested)&&finite(b.productionClock||0)&&(b.stoneCycles===undefined||integer(b.stoneCycles,0,9)))&&s.zombies.every(z=>pos(z)&&finite(z.hp,.00001)&&finite(z.max,z.hp)&&(z.kind===undefined||Object.hasOwn(zombieTypes,z.kind))&&finite(z.shock??0,0,1.5)&&finite(z.burnLeft??0,0,3)&&finite(z.burnDps??0,0,10000))}
 function readSave(){if(fallbackSave&&validateSave(fallbackSave))return fallbackSave;try{let s=JSON.parse(localStorage.getItem(SAVE_KEY));if(validateSave(s))return s}catch(e){}return fallbackSave&&validateSave(fallbackSave)?fallbackSave:null}
 function persist(s){fallbackSave=JSON.parse(JSON.stringify(s));try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));saveStatus='Saved on this browser.';return true}catch(e){saveStatus='Browser storage unavailable or full. Export your save to keep it.';return false}}
@@ -3452,24 +4223,30 @@ $('quitGame').onclick=()=>{
 function downloadText(filename,value,type='application/json'){let url=URL.createObjectURL(new Blob([value],{type}));let a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportSave').onclick=()=>{let s=started&&!dead?snapshot():readSave();if(s)downloadText('deadhold-save.json',JSON.stringify(s))};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async()=>{let f=$('saveFile').files[0];$('saveFile').value='';if(!f)return;try{if(f.size>15000000)throw Error('Save file is too large.');let s=JSON.parse(await f.text());if(!validateSave(s))throw Error('Invalid or unsupported save file.');if((readSave()||started&&!dead)&&!confirm('Replace the current world with this imported save?'))return;persist(s);restoreWorld(s)}catch(e){saveStatus=e.message||'Import failed.';updateSaveInfo()}};
 const changes=[
+ ['0.50.1 · Immerse — Clockwork Core','Open Skills to compare your current and next bonuses, review all ten ranks on each spoke and spend skill points. Your existing levels carry over.'],
+ ['0.50.1 · Flame reach','The player flame stream now reaches seven tiles at every tier. Defensive range and fuel use are unchanged.'],
+ ["0.50.1 — Immerse hotfix","Holding attack with no ranged target keeps your aim steady. Flame effects continue while a target is in range, without spending player fuel. Flame defenses still use fuel. Melee trails follow each swing."],
+ ["0.50.1 · Movement and mining","Infected and bosses face eight directions and follow their movement around obstacles. Drill flights rotate around the shaft. With room for both resources, manual ore deposits now average two ore per stone. The combined amount stays the same."],
+ ["0.50.1 · Crafting","Find all eight weapon families under Weapons. In Armor, review the total material cost and repair every damaged piece at a nearby armor bench. Individual repairs are still available."],
+ ["0.50.1 · Building upgrades","All building upgrades now take time. Inspect a building to see the cost and duration. Its previous tier remains active until work finishes. Close menus to resume the clock. Existing work retains its saved countdown."],
  ['0.50 — Immerse','Explore a layered world with six zoom levels, seasonal terrain, moving shadows and a handheld lantern. Day and night each last ten minutes. Use Settings for audio and key bindings.'],
  ['0.50 · Combat and salvage','New animations and sounds distinguish weapons, enemies and machinery. Aiming at empty ground no longer repeats the firing animation. Common loot expires after six game hours. Components, cores, rare and legendary gear and blueprints stay until collected, even in mixed crates.'],
  ['0.49.1 · Hotfix and Balance Update','Nearby zombies break away from settlement attacks to chase you. Lose them beyond 1.5× their detection range. Runners, Tanks, Brutes and Climbers independently roll for 1–3 components (1%) and 1–3 power cores (0.5%).'],['0.49 · Challenge','Nightfall hordes begin Day 5, then every two days. Bosses hunt you from Day 13. Recover their plans for radar, repair and shield technology. Check power capacity, drag out defensive lines and guard your gates. Existing worlds skip past waves.'],['0.48.3 · Inventory, miners and aiming','Deposit All keeps bread and berry pies in your backpack. Use Store and Take at the Town Center to move them manually. Each drill yields one stone every ten completed cycles. Scrap and metal rates are unchanged. Aim with the cursor to attack zombies in that direction.'],['0.48.2 · Scrap storage hotfix','New scrap from harvesting, wrecks, ore bonuses, pickups and kills fills main storage first. Full resources stop producing. Other outputs keep running. No excess scrap enters the backpack or drops on the ground.'],['0.48.1 · Lantern hotfix','Press L or use the lantern in Inventory. Upgrade at a workbench under Tools. Watchtower slow takes priority. Light cannot cross walls, gates, cliffs, ruins or wrecks.'],['0.48 · Pre-Alpha Playtest 1','Day 1 starts with scattered infected. After midnight new arrivals come from the outer five tiles. Towers and Town Centers protect their light radius. Defenses can fire over water.'],['0.48 · Survival','Town Centers restore health, hunger and thirst. Endurance reduces both drains. Common dropped loot expires after six in-game hours.'],['0.48 · Salvage','Hold Space beside seven types of wrecks. Recover metals, fuel, components, cores and blueprints. Mining drills add scrap and ore has a 4–20% scrap bonus.'],['0.48 · Workshop','Batch crafting for consumables. New Katana, Diamond tier, Pit Cooker, warehouse, equipment and bench visuals.'],['0.47 | Construction menu','All 27 structures in one grid. Filter by Camp, Workbenches, Production or Defense. Upgrade placed buildings by clicking them.'],['0.46 | Storage balance','Diamond caps are 5,000 per resource for the Town Center, 1,000 per resource per warehouse and 500 total for the backpack. Existing excess stock is preserved.'],['0.45 | Town Center capacity','Town Center storage now scales from 100 to 10,000 per resource. Warehouse and backpack capacities are unchanged.'],['0.44 | Canteen hydration','Basic through Gold restore 40%, 50%, 60% and 70%. Diamond fully restores hydration.'],['0.42 | Water pump and canteen','Build a water pump under Utilities. Upgrade your canteen in Crafting > Tools. Press G near a pump to drink and refill.'],['0.41 | Flame Tower','A 2×2 tower burns up to five zombies per burst. Lighting remains active without fuel.'],['0.40 | Tower lighting','Explosive, ballistic and electric towers illuminate 3 to 7 tiles at night. Turrets do not light the ground.'],['0.39 | Heavy defenses','Construction > Towers adds rapid-fire, explosive, ballistic and electric defenses. Each has five tiers.'],['0.38 | Building rotation','Scroll during placement to turn rectangular buildings. Existing buildings keep their original footprint.'],['0.37 | Flexible hotbar','Drag any two slots to swap them. Cleared slots stay empty. Drag to swap or right-click to assign any item.'],['0.36 | Nine-slot hotbar','Use 1-9 or click a slot. Drag to swap or right-click to assign, or open Inventory > Hotbar.'],['0.35 | Town Center damage','Each upgrade adds 2 damage, from 6 to 14. Range and speed stay fixed.'],['0.34 | Town Center defense','The Town Center automatically attacks one nearby zombie at a time. Its attack stays at the same strength across all tiers.'],['0.33 | Water and upgrades','Drink with G. Refill at the Town Center, pump or shore. Click a structure to inspect and upgrade it.'],['0.32 | Inventory','Manage stacks and equipment with I. Pick up gold crates with Space or use Nearby.'],['0.31 | Controls','Move with WASD, harvest with Space and attack with left click. Click-to-move removed.'],['0.30 | Save & Exit','Pause to save and return to the title screen. Continue saved world resumes your game.'],['0.29 | Backpack upgrades','Craft larger packs in Tools. Five upgrades increase carrying capacity from 50 to 200.'],['0.28 | Upgrade menus','Purchased ranks disappear. Building upgrades appear when a matching structure is available.'],['0.27 | Town Center','Protect the Town Center. Gather into your backpack and deposit nearby. Open Backpack to review cargo and take provisions.'],['0.26 | Warehouses','100 per resource, +100 per warehouse. Select to resume and place. Right-click cancels. Daily infected growth is now 5% of baseline.'],['0.25 • Watchtowers','Five upgradeable watchtower tiers illuminate the night and slow zombies within their light radius.'],['0.24 • Food Progression','New worlds start without bread or grain. Build a farm and cooking bench to produce your first food. Berries remain crafting ingredients.'],['0.23 • Looms & Provisions','Five loom tiers, berry pies with temporary max HP and regeneration, berries are ingredients, and reorganized HUD.'],['0.22 • Fortifications','Pit Cookers, sniper rifles, four armor slots, barbed wire and sandbags.'],['0.21 • Fire & Fuel','Vertical right-side menus, five flamethrower and flame turret tiers, shared fuel crafting, burning status and compatible saves.'],['0.20 • Arsenal & Outposts','Six weapon families, five tiers each, campfire XP and shelter regeneration auras, 55-tile construction range and planning camera pan.'],['0.19 • Ballistics','Turret damage now increases linearly by 10% of base damage per Ballistics rank, up to +100% at rank 10. Fire rate and range unchanged.'],['0.18 • Horde','50% more zombie spawning across all classes and difficulties, including day and night spawn frequency, nightfall waves and active population cap. Linear 4% daily growth retained.'],['0.17 • Infected','Four zombie classes, three specialized variants, elite armor, distinct visual identifiers and linear 4% daily horde growth.'],['0.16 • Siege','Five armor tiers and repair, specialized armor/weapons/cooking benches, campfire raids, linear 2% daily zombie pressure and terrain-aware zombie navigation.'],['0.15 • Foundation','Local save/load, autosaving, export/import, seeded worlds, main menu, credits and bug reports. Resource rendering uses the visible tile grid and cached minimap markers.'],['0.14 • Wasteland','160 × 110 world, cliffs, waterways, ruins, military vehicles, ten skill ranks per branch and demolition.'],['0.13 • Industry','Farms, grain and bread, mining drills and sawmills with five production tiers.'],['0.12–0.8 • Interface','Compact resource HUD, right-side planning menus, bottom RPG bars and menu overlap fixes.'],['0.7–0.4 • Progression','Five turret tiers, Ballistics, material and toolkit progression, Engineering expansion.'],['0.3–0.1 • Prototype','Skill tree, planning pause, keybinds, fullscreen, survival, crafting and construction.']];
 function info(title,html){sound.ui('open');infoOpen=true;keys.clear();touch.clear();$('infoTitle').textContent=title;$('infoContent').innerHTML=html;$('infoOverlay').hidden=false;$('closeInfo').focus()}function closeInfo(){sound.ui('close');infoOpen=false;$('infoOverlay').hidden=true;$('start').focus()}$('closeInfo').onclick=closeInfo;$('showChanges').onclick=()=>info('Changelog',changes.map(([v,d])=>`<h3>${v}</h3><p>${d}</p>`).join(''));$('showCredits').onclick=()=>info('Credits','<h3>Game concept & design direction</h3><p>Patrick</p><h3>Prototype programming & interface</h3><p>ChatGPT (OpenAI), developed iteratively with Patrick.</p><h3>Art & audio</h3><p>Procedural canvas artwork, interface graphics and synthesized Web Audio effects. No external recordings. See AUDIO.md for the sound register.</p><h3>Playtesting</h3><p>Community playtesting and feedback. Thank you for helping shape DEADHOLD.</p>');
 function issueUrl(){if(!location.hostname.endsWith('.github.io'))return null;let owner=location.hostname.split('.')[0],repo=location.pathname.split('/').filter(Boolean)[0]||owner+'.github.io';if(repo.endsWith('.html'))return null;return 'https://github.com/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/issues/new'}
-$('showBug').onclick=()=>{let url=issueUrl();info('Report a bug','<p>Describe what happened, what you expected, and how to reproduce it. The report includes game version, seed and screen size, not your saved inventory or personal files.</p><label for="bugText">Your report</label><textarea id="bugText" placeholder="Steps to reproduce, expected result, actual result…"></textarea><div class="report-actions"><button id="reportDownload">Download report</button><button id="reportCopy">Copy report</button>'+(url?'<button id="reportGithub">Open GitHub issue</button>':'')+'</div><p id="reportStatus" role="status">'+(url?'GitHub Issues must be enabled on the repository.':'Send the downloaded report to the developer. A GitHub issue link appears when hosted on GitHub Pages.')+'</p>');let report=()=>`DEADHOLD v0.50 bug report\nWorld seed: ${worldSeed}\nScreen: ${innerWidth} × ${innerHeight}\nBrowser: ${navigator.userAgent}\n\n${$('bugText').value}`;$('reportDownload').onclick=()=>downloadText('deadhold-bug-report.txt',report(),'text/plain');$('reportCopy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('reportStatus').textContent='Report copied.'}catch(e){$('reportStatus').textContent='Clipboard unavailable. Download the report instead.'}};if(url)$('reportGithub').onclick=()=>window.open(url+'?title='+encodeURIComponent('DEADHOLD v0.50 bug')+'&body='+encodeURIComponent(report()),'_blank','noopener,noreferrer')};
+$('showBug').onclick=()=>{let url=issueUrl();info('Report a bug','<p>Describe what happened, what you expected, and how to reproduce it. The report includes game version, seed and screen size, not your saved inventory or personal files.</p><label for="bugText">Your report</label><textarea id="bugText" placeholder="Steps to reproduce, expected result, actual result…"></textarea><div class="report-actions"><button id="reportDownload">Download report</button><button id="reportCopy">Copy report</button>'+(url?'<button id="reportGithub">Open GitHub issue</button>':'')+'</div><p id="reportStatus" role="status">'+(url?'GitHub Issues must be enabled on the repository.':'Send the downloaded report to the developer. A GitHub issue link appears when hosted on GitHub Pages.')+'</p>');let report=()=>`DEADHOLD v0.50.1 bug report\nWorld seed: ${worldSeed}\nScreen: ${innerWidth} × ${innerHeight}\nBrowser: ${navigator.userAgent}\n\n${$('bugText').value}`;$('reportDownload').onclick=()=>downloadText('deadhold-bug-report.txt',report(),'text/plain');$('reportCopy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('reportStatus').textContent='Report copied.'}catch(e){$('reportStatus').textContent='Clipboard unavailable. Download the report instead.'}};if(url)$('reportGithub').onclick=()=>window.open(url+'?title='+encodeURIComponent('DEADHOLD v0.50.1 bug')+'&body='+encodeURIComponent(report()),'_blank','noopener,noreferrer')};
 window.addEventListener('pagehide',()=>{if(started&&!dead)saveWorld(true)});
 function action(a){if(a==='fullscreen'){full();return}if(a==='pause'){if(planning()&&!paused&&!settingsOpen)closePanel();else togglePause();return}if(!started||paused||dead||settingsOpen)return;if(a==='lamp'&&!planning()){toggleLamp();return}if(a==='drink'&&!planning()){drink();return}if(a==='pack'){openPack();return}if(a==='unload'&&!planning()){unloadPack();return}if(a==='craft'||a==='build'||a==='skills'){selectTab(a);return}if(a==='panel'){togglePanel();return}if(a==='cancel'){dragLine=null;if(buildMode){buildMode=null;target=null;drawPanel();message('Placement canceled.')}else if(planning())closePanel();return}if(a==='eat'&&!planning())eat()}
-window.addEventListener('keydown',e=>{if(e.code==='Escape'&&dragLine){e.preventDefault();action('cancel');return}if($('buildingInfo').open){if(e.code==='Escape'){e.preventDefault();$('buildingInfo').close()}else if(e.shiftKey&&e.code==='KeyM')$('buildingInfo').close();else return;if(e.code==='Escape')return}if(e.shiftKey&&!e.ctrlKey&&!e.altKey&&e.code==='KeyM'&&started&&!dead&&!settingsOpen&&!infoOpen&&!setupOpen){e.preventDefault();if(e.repeat)return;if($('cargo').open)$('cargo').close();if(planning())closePanel();if(!paused)togglePause();returnToMenu(false);return}if($('cargo').open){if(e.code===binds.lamp){e.preventDefault();if(!e.repeat)$('lampUse').click();return}if(e.code===binds.pack||e.code===binds.unload){e.preventDefault();if(!e.repeat){if(e.code===binds.pack)$('cargo').close();else unloadPack()}}return}if(settingsOpen){if(capture){e.preventDefault();e.stopPropagation();if(e.code==='Escape'){capture=null;drawBinds();return}if(/^Digit[1-9]$/.test(e.code)){capture=null;drawBinds();return}if(!e.code||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;let old=binds[capture],other=Object.keys(binds).find(k=>k!==capture&&binds[k]===e.code);if(other&&old==='Mouse1')return;if(other)binds[other]=old;binds[capture]=e.code;capture=null;saveBinds();drawBinds()}else if(e.code==='Escape'){e.preventDefault();closeSettings()}return}if(infoOpen){if(e.code==='Escape'){e.preventDefault();closeInfo()}return}if(setupOpen&&e.code==='Escape'){e.preventDefault();showSetup(false);return}if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^Digit[1-9]$/.test(e.code)&&started){e.preventDefault();if(!e.repeat)activateQuick(Number(e.code.slice(-1))-1);return}let a=Object.keys(binds).find(k=>binds[k]===e.code);if(!a)return;if(!started&&a!=='fullscreen')return;e.preventDefault();if(!frozen()||(planning()&&tab==='build'&&['up','down','left','right'].includes(a)))keys.add(e.code);if(!e.repeat){if(a==='gather')gather();else action(a)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{dragLine=null;keys.clear();touch.clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!dead&&!settingsOpen)togglePause()});function pointer(e){return worldPoint(viewPoint(e))}
+window.addEventListener('keydown',e=>{if(clockCore.visible()&&clockCore.navigate(e))return;if(e.code==='Escape'&&dragLine){e.preventDefault();action('cancel');return}if($('buildingInfo').open){if(e.code==='Escape'){e.preventDefault();$('buildingInfo').close()}else if(e.shiftKey&&e.code==='KeyM')$('buildingInfo').close();else return;if(e.code==='Escape')return}if(e.shiftKey&&!e.ctrlKey&&!e.altKey&&e.code==='KeyM'&&started&&!dead&&!settingsOpen&&!infoOpen&&!setupOpen){e.preventDefault();if(e.repeat)return;if($('cargo').open)$('cargo').close();if(planning())closePanel();if(!paused)togglePause();returnToMenu(false);return}if($('cargo').open){if(e.code===binds.lamp){e.preventDefault();if(!e.repeat)$('lampUse').click();return}if(e.code===binds.pack||e.code===binds.unload){e.preventDefault();if(!e.repeat){if(e.code===binds.pack)$('cargo').close();else unloadPack()}}return}if(settingsOpen){if(capture){e.preventDefault();e.stopPropagation();if(e.code==='Escape'){capture=null;drawBinds();return}if(/^Digit[1-9]$/.test(e.code)){capture=null;drawBinds();return}if(!e.code||['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight','MetaLeft','MetaRight'].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;let old=binds[capture],other=Object.keys(binds).find(k=>k!==capture&&binds[k]===e.code);if(other&&old==='Mouse1')return;if(other)binds[other]=old;binds[capture]=e.code;capture=null;saveBinds();drawBinds()}else if(e.code==='Escape'){e.preventDefault();closeSettings()}return}if(infoOpen){if(e.code==='Escape'){e.preventDefault();closeInfo()}return}if(setupOpen&&e.code==='Escape'){e.preventDefault();showSetup(false);return}if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^Digit[1-9]$/.test(e.code)&&started){e.preventDefault();if(!e.repeat)activateQuick(Number(e.code.slice(-1))-1);return}let a=Object.keys(binds).find(k=>binds[k]===e.code);if(!a)return;if(!started&&a!=='fullscreen')return;e.preventDefault();if(!frozen()||(planning()&&tab==='build'&&['up','down','left','right'].includes(a)))keys.add(e.code);if(!e.repeat){if(a==='gather')gather();else action(a)}});window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code===binds.attack&&!down('attack'))stopStream()});window.addEventListener('blur',()=>{stopStream();dragLine=null;keys.clear();touch.clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!dead&&!settingsOpen)togglePause()});function pointer(e){return worldPoint(viewPoint(e))}
 c.addEventListener('pointerdown',e=>{if(!started||paused||settingsOpen||dead||e.button!==0)return;c.focus();trackCursor(e);let q=pointer(e);if(planning())return;if(buildMode){if(startLine(e,q))return;place(q.x,q.y);return}const hit=buildings.find(b=>occupies(b,q.x,q.y,.50001));if(hit){inspectBuilding(hit);return}
 if(binds.attack==='Mouse1'&&!frozen()&&e.pointerType!=='touch'){
  e.preventDefault();keys.add('Mouse1');if(c.hasPointerCapture(e.pointerId)===false&&e.isTrusted)c.setPointerCapture(e.pointerId);attack()
 }});
-function releaseAttack(e){endLine(e);if(e.button===0||e.type!=='pointerup')keys.delete('Mouse1')}
+function releaseAttack(e){endLine(e);if(e.button===0||e.type!=='pointerup')keys.delete('Mouse1');if(!down('attack'))stopStream()}
 window.addEventListener('pointerup',releaseAttack,true);
 window.addEventListener('pointercancel',releaseAttack,true);
 c.addEventListener('lostpointercapture',releaseAttack);
-c.addEventListener('pointermove',e=>{if(!(e.buttons&1))keys.delete('Mouse1')});c.addEventListener('pointermove',e=>{trackCursor(e);hover=worldPoint(cursor);if(dragLine)dragLine.end=hover});c.addEventListener('pointerleave',()=>hover=null);c.addEventListener('contextmenu',e=>{e.preventDefault();action('cancel')});document.querySelectorAll('[data-move]').forEach(b=>{let a=b.dataset.move;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)});document.querySelectorAll('[data-action]').forEach(b=>{let a=b.dataset.action;if(a==='eat')b.onclick=eat;else{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>touch.delete(a)}});function panConstruction(dt){let dx=Number(down("right"))-Number(down("left")),dy=Number(down("down"))-Number(down("up"));if(!dx&&!dy)return;let l=Math.hypot(dx,dy);if(vw<W*T)cam.x=clamp(cam.x+dx/l*dt*T*18,0,Math.max(0,W*T-vw));if(vh<H*T)cam.y=clamp(cam.y+dy/l*dt*T*18,0,Math.max(0,H*T-vh));hover=null;}function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;sound.tick();if(dead)motion.advance(dt);if(started&&!frozen()&&!dead){update(dt);if(!dead&&elapsed-lastSaveTime>=30)saveWorld(true)}else if(planning()&&tab==='build'&&!paused&&!settingsOpen)panConstruction(dt);render();requestAnimationFrame(frame)}
+c.addEventListener('pointermove',e=>{if(!(e.buttons&1)){keys.delete('Mouse1');if(!down('attack'))stopStream()}});c.addEventListener('pointermove',e=>{trackCursor(e);hover=worldPoint(cursor);if(dragLine)dragLine.end=hover});c.addEventListener('pointerleave',()=>hover=null);c.addEventListener('contextmenu',e=>{e.preventDefault();action('cancel')});document.querySelectorAll('[data-move]').forEach(b=>{let a=b.dataset.move;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>{touch.delete(a);if(a==='attack'&&!down('attack'))stopStream()}});document.querySelectorAll('[data-action]').forEach(b=>{let a=b.dataset.action;if(a==='eat')b.onclick=eat;else{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(!frozen())touch.add(a)};b.onpointerup=b.onpointercancel=()=>{touch.delete(a);if(a==='attack'&&!down('attack'))stopStream()}}});function panConstruction(dt){let dx=Number(down("right"))-Number(down("left")),dy=Number(down("down"))-Number(down("up"));if(!dx&&!dy)return;let l=Math.hypot(dx,dy);if(vw<W*T)cam.x=clamp(cam.x+dx/l*dt*T*18,0,Math.max(0,W*T-vw));if(vh<H*T)cam.y=clamp(cam.y+dy/l*dt*T*18,0,Math.max(0,H*T-vh));hover=null;}function frame(t){let dt=Math.min(.05,(t-last)/1000||0);last=t;if(stream.length&&(!down('attack')||p.equipped!=='flame'||frozen()||dead||!started||document.hidden))stopStream();sound.tick();if(dead)motion.advance(dt);if(started&&!frozen()&&!dead){update(dt);if(!dead&&elapsed-lastSaveTime>=30)saveWorld(true)}else if(planning()&&tab==='build'&&!paused&&!settingsOpen)panConstruction(dt);render();requestAnimationFrame(frame)}
 // Challenge • infrastructure, power networks and persistent world state
 const tech={
  generator:{name:'Power Station',grade:'A',shape:[2,3],hp:[300,480,720,1050,1500],seconds:30},
@@ -3481,7 +4258,7 @@ const techCosts=[[[100,40,50,65,80],[30,0,0,0,0],[0,20,0,0,0],[0,0,25,0,0],[0,0,
 const techTypes=Object.keys(tech),shieldRanges=[125,188,250,313,375];
 function techStats(type,i){
  const n=i+1;
- return ({generator:(100+50*i)+' power · '+100*n+' tiles',radar:'Full map · scan every '+(45-i*9)+'s',repair:2*n+' HP/s · '+10*n+' tiles · 1 scrap/10 HP',shield:2000*n+' shield · '+shieldRanges[i]+' tiles · +'+20*n+'/s · '+5*n+'% slow'})[type]+(type==='generator'?'':' · ⚡ '+5*n)+' · '+tech[type].seconds*n+'s build'
+ return ({generator:(100+50*i)+' power · '+100*n+' tiles',radar:'Full map · scan every '+(45-i*9)+'s',repair:2*n+' HP/s · '+10*n+' tiles · 1 scrap/10 HP',shield:2000*n+' shield · '+shieldRanges[i]+' tiles · +'+20*n+'/s · '+5*n+'% slow'})[type]+(type==='generator'?'':' · ⚡ '+5*n)+(i?'':' · '+tech[type].seconds+'s build')
 }
 techTypes.forEach((type,j)=>{
  const t=tech[type];structureNames.push(t.name);buildCats[0].types.push(type);
@@ -3508,17 +4285,50 @@ function resetChallenge(saved){
  navDirty=true;gridDirty=true;rebuildGrid();resetRoutes();indexZombies();
 }
 function invalidate(){gridDirty=navDirty=true;routeCache.clear()}
-function beginSite(b,r,initial){
- const duration=tech[r.type].seconds*(1+r.tier);
+// Upgrade seconds are independent of the original construction clocks.
+// A saved site owns its countdown, including sites started in the previous release.
+function upgradeSeconds(type,tier){return upgradeTimes[type][tier-1]}
+function beginSite(b,r,initial,hp){
+ if(b.site)return;
+ const duration=initial?tech[b.type].seconds*(1+r.tier):upgradeSeconds(b.type,r.tier);
  b.site={initial,tier:r.tier,duration,left:duration};
- if(!initial)for(const [k,n] of Object.entries(r.cost))b.invested[k]=(b.invested[k]||0)+n;
+ if(!initial){
+  // Save the quoted, skill-adjusted HP so later skill changes cannot alter it.
+  if(!tech[b.type])b.site.targetHP=hp;
+  b.invested??={};
+  for(const [k,n] of Object.entries(r.cost))b.invested[k]=(b.invested[k]||0)+n
+ }
  invalidate()
 }
 function finishSite(b){
- const s=b.site,hp=tech[b.type].hp[s.tier],ratio=b.hp/b.max;
- b.tier=s.tier;b.max=hp;b.hp=hp*ratio;delete b.site;
- if(b.type==='shield')b.charge=undefined;
- invalidate();sound.ui('upgrade');message(tech[b.type].name+' online · '+tiers[b.tier].name)
+ const s=b.site,t=tech[b.type];
+ if(t){
+  const ratio=b.hp/b.max;
+  b.max=t.hp[s.tier];b.hp=b.max*ratio;
+  if(b.type==='shield')b.charge=undefined
+ }else{
+  b.hp=b.max=s.targetHP;b.productionClock=0
+ }
+ b.tier=s.tier;delete b.site;
+ const name=t?.name||(b.type==='town'?'Town Center':structureNames[buildCats[0].types.indexOf(b.type)]);
+ invalidate();sound.ui('upgrade');message(name+' online · '+tiers[b.tier].name)
+}
+function validSite(b){
+ const s=b.site;
+ if(!s)return true;
+ if(typeof s.initial!=='boolean'||!Number.isFinite(s.duration)||s.duration<=0||
+    !Number.isFinite(s.left)||s.left<0||s.left>s.duration||!Number.isInteger(s.tier)||
+    s.tier<0||s.tier>4||s.tier!==b.tier+(s.initial?0:1))return false;
+ // Preserve old technology countdowns, including longer repair and shield upgrades.
+ if(techTypes.includes(b.type))return true;
+ if(s.initial||!Object.hasOwn(upgradeTimes,b.type)||s.duration!==upgradeSeconds(b.type,s.tier))return false;
+ const plan=nextPlan(b);
+ if(!plan||!Number.isFinite(s.targetHP))return false;
+ for(let skill=0;skill<=10;skill++){
+  const hp=plan.hp*(1+skill*.25);
+  if(s.targetHP===hp||s.targetHP===Math.round(hp))return true
+ }
+ return false
 }
 function rebuildGrid(){
  const sources=[],consumers=[];shields=[];repairs=[];radars=[];grid={supply:0,demand:0,deficit:0};
@@ -3577,7 +4387,7 @@ function damageStructure(b,n){
  invalidate();rebuildGrid()
 }
 function upkeep(dt){
- for(const b of buildings)if(b.site&&(b.site.left-=dt)<=0)finishSite(b);
+ for(const b of buildings)if(b.site&&(b.site.left-=dt)<=1e-9)finishSite(b);
  if(gridDirty)rebuildGrid();
  for(const b of shields){
   const active=Math.max(0,dt-b.wait);b.wait=Math.max(0,b.wait-dt);
@@ -3889,7 +4699,7 @@ function walkRoute(z,f,speed,independent=false){
   if(Math.abs(n-k)===W&&Math.abs(z.x-x)>.08)y=Math.floor(k/W)+.5
  }
  const dx=x-z.x,dy=y-z.y,len=Math.hypot(dx,dy)||1,m=Math.min(speed,len)/len;
- z.x+=dx*m;z.y+=dy*m
+ z.x+=dx*m;z.y+=dy*m;infectedArt.travel(z,dx*m,dy*m)
 }
 function pace(z){
  const slow=Math.max(z.shock>0?.3:0,lightSlow(z,litWatch),shieldSlow(z));
@@ -3983,7 +4793,7 @@ function defensiveSight(z,o,source){
 
 function validChallenge(s){
  if(s.p.spares&&!['rare','legendary'].every(k=>Number.isSafeInteger(s.p.spares[k])&&s.p.spares[k]>=0))return false;
- const v=s.challenge;if(!v)return !['0.49','0.49.1','0.50'].includes(s.version);
+ const v=s.challenge;if(!v)return !['0.49','0.49.1','0.50','0.50.1'].includes(s.version);
  const non=n=>Number.isFinite(n)&&n>=0,arr=Array.isArray;
  if(!Number.isSafeInteger(v.next)||v.next<1||!Number.isSafeInteger(v.wins)||v.wins<0||!v.waves||!arr(v.rotation)||!v.rotation.every(k=>Object.hasOwn(bosses,k))||!arr(v.learned)||!v.learned.every(k=>techTypes.includes(k))||!arr(v.bolts)||!v.bolts.every(a=>a&&[a.x,a.y,a.dx,a.dy,a.left,a.damage].every(Number.isFinite))||!non(v.scan)||!arr(v.radar)||!v.radar.every(a=>arr(a)&&non(a[0])&&non(a[1])&&Object.hasOwn(zombieTypes,a[2])))return false;
  const f=v.forecast;if(f&&(f.n!==v.next||!arr(f.sides)||!f.sides.length||!f.sides.every(i=>[0,1,2,3].includes(i))||!arr(f.counts)||f.counts.length!==5||!f.counts.every(n=>Number.isSafeInteger(n)&&n>=0)||f.total!==f.counts.reduce((a,b)=>a+b,0)||f.total!==(150+25*(f.n-1))*(['easy','normal','hard'].indexOf(s.mode)+1)))return false;
@@ -3993,7 +4803,7 @@ function validChallenge(s){
   if(z.wave){if(!Number.isSafeInteger(z.wave)||z.wave<1)return false;counts[z.wave]=(counts[z.wave]||0)+1}
  }
  if(Object.keys(counts).length!==Object.keys(v.waves).length||Object.keys(counts).some(k=>counts[k]!==v.waves[k]))return false;
- return s.buildings.every(b=>b&&non(b.credit??0)&&non(b.charge??0)&&non(b.wait??0)&&(!b.site||techTypes.includes(b.type)&&non(b.site.left)&&b.site.duration>0&&b.site.left<=b.site.duration&&b.site.tier===b.tier+(b.site.initial?0:1)&&b.site.tier<=4))
+ return s.buildings.every(b=>b&&non(b.credit??0)&&non(b.charge??0)&&non(b.wait??0)&&validSite(b))
 }
 function spareButtons(info,button){
  for(const key of ['rare','legendary'])if(p.spares?.[key]){
@@ -4366,7 +5176,7 @@ function createSound(levels){
   }
   gates.set(group,now+gap);
   const src=ac.createBufferSource(),g=node(world?room[bus]:buses[bus],amp);
-  src.buffer=buffer(key);src.playbackRate.value=rate*(.955+jitter()*.09);
+  src.buffer=opt.loopBuffer||buffer(key);src.loop=!!opt.loopBuffer;src.playbackRate.value=rate*(.955+jitter()*.09);
   let pan;
   if(at&&ac.createStereoPanner){
    pan=ac.createStereoPanner();pan.pan.value=clamp((at.x-p.x)/10,-.9,.9);src.connect(pan).connect(g)
@@ -4378,7 +5188,7 @@ function createSound(levels){
  }
  function ui(key){return play(key,uiLevel[key]??.17,{bus:'ui',group:'ui'+key,gap:key==='select'?.09:.19})}
  function notice(s){
-  if(/^(Crafted |Built |Upgraded |Started |Select a |Choose a skill|Equipped )/.test(s))return;
+  if(/^(Crafted |Built |Upgraded |Started |Select a |Choose a skill|Equipped |Repaired )/.test(s))return;
   ui(/(full|cannot|can't|need |requires |out of |not enough|invalid|failed|move closer|empty|choose an empty|no |already |dehydrated|low water|blocked)/i.test(s)?'error':'note')
  }
  function patch(key,bus){
@@ -4394,6 +5204,29 @@ function createSound(levels){
   if(v&&z.kind==='elite'&&event==='shuffle')play('metal',.13,{at:z,rate:.72,group:'plate',gap:.6});
   return v
  }
+ // One continuous player voice, independent of the defensive burst sounds.
+ // Overlap the ends of the steady portion of the existing flame patch.
+ let streamVoice=null,streamBuffer=null;
+ function jet(on){
+  if(streamVoice&&!voices.has(streamVoice))streamVoice=null;
+  if(!on||!active||!levels.effects||!levels.master||document.hidden){
+   if(streamVoice)stop(streamVoice);
+   streamVoice=null;return
+  }
+  if(streamVoice||!ac)return;
+  if(!streamBuffer){
+   const src=buffer('flame'),data=src.getChannelData(0),rate=src.sampleRate;
+   const start=Math.round(rate*.055),len=Math.round(rate*.32),over=Math.round(rate*.075);
+   streamBuffer=ac.createBuffer(1,len,rate);
+   const samples=streamBuffer.getChannelData(0);
+   for(let i=0;i<len;i++){
+    const f=Math.min(1,i/over)*Math.PI/2;
+    samples[i]=data[start+i]*Math.sin(f)+(i<over?data[start+len+i]*Math.cos(f):0)
+   }
+  }
+  const voice=play('flame',.46,{group:'weapon',gap:0,loopBuffer:streamBuffer});
+  if(voice)streamVoice=voice
+ }
  function weapon(key){
   if(!active)return;
   const melee=['unarmed','sword','axe','bat'].includes(key);
@@ -4405,7 +5238,7 @@ function createSound(levels){
    {at:s,group:s.flame?'jet':'defense',gap:s.flame?.23:.085,reach:21});
   if(!s.flame){
    const blast=s.effect==='blast';
-   play(blast?'blast':s.metal?'metal':'flesh',blast?.57:.26,{at:{x:s.tx,y:s.ty},delay:.045,reach:blast?26:14,
+   play(blast?'blast':s.metal?'metal':'flesh',blast?.57:.26,{at:{x:s.tx,y:s.ty},delay:s.weapon?0:.045,reach:blast?26:14,
     group:blast?'blast':'hit',gap:blast?.24:.076})
   }
  }
@@ -4502,7 +5335,7 @@ function createSound(levels){
   active=on;
   for(const g of Object.values(room))g.gain.setTargetAtTime(on?1:0,ac.currentTime,on?.095:.014);
   if(!on){
-   for(const v of voices)if(v.world)stop(v);
+   jet(false);for(const v of voices)if(v.world)stop(v);
    thunder=0;nextScene=0;gates.clear()
   }
  }
@@ -4532,7 +5365,7 @@ function createSound(levels){
    nextStep=elapsed+.29;play('step',.116,{rate:.89+.23*jitter()})
   }
  }
- return {arm,connect,reset,tick,volume,levels,ui,notice,enemy,weapon,work,trace,warning,play,patch}
+ return {arm,connect,reset,tick,volume,levels,ui,notice,enemy,weapon,jet,work,trace,warning,play,patch}
 }
 const sound=createSound(audioPrefs());
 
@@ -4575,7 +5408,7 @@ function setupAudio(){
   const b=e.target.closest('button');if(!b||b.disabled||b.closest('.mixRow'))return;
   if(!['pause','menuControls','controlsBtn','closeSettings','start','audioTab','keysTab'].includes(b.id))sound.ui('select')
  },true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.tick()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopStream();sound.tick()}});
  return page
 }
 const mixPage=setupAudio();
